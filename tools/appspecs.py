@@ -342,11 +342,11 @@ SC_CSS = r'''
 '''
 SC_PLAY = '''<section class="sec demo" id="limits"><div class="wrap"><div class="scplay">
 <div><h2>Know how many days you have left.</h2><p class="sub">Set a limit, like 183 days in New York. Statecount counts days used and days left, and gives you a heads-up at 30, 14 and 7 days left.</p></div>
-<div class="limits" id="lims" aria-label="Example limits: New York 165 of 183 days, Florida 121 of 183 days">
+<div class="limits" id="lims" aria-label="Example limits: New York 173 of 183 days, Florida 121 of 183 days">
   <h3>This year</h3>
-  <div class="lim"><div class="lt"><span>New York</span><span class="left"><b data-to="18">18</b> days left</span></div><i><u style="background:#F08A3C" data-w="90"></u></i><small><span data-to="165">165</span> of 183 days</small></div>
+  <div class="lim"><div class="lt"><span>New York</span><span class="left"><b data-to="10">10</b> days left</span></div><i><u style="background:#F08A3C" data-w="95"></u></i><small><span data-to="173">173</span> of 183 days</small></div>
   <div class="lim"><div class="lt"><span>Florida</span><span class="left"><b data-to="62">62</b> days left</span></div><i><u style="background:#2F6FD0" data-w="66"></u></i><small><span data-to="121">121</span> of 183 days</small></div>
-  <ul class="others"><li><span style="--c:#3BB273">Canada</span><b>7 days</b></li><li><span style="--c:#E0559A">Massachusetts</span><b>2 days</b></li><li><span style="--c:#8E6BE0">New Jersey</span><b>1 day</b></li></ul>
+  <ul class="others"><li><span style="--c:#3BB273">Canada</span><b>7 days</b></li><li><span style="--c:#E0559A">Massachusetts</span><b>2 days</b></li><li><span style="--c:#8E6BE0">New Jersey</span><b>3 days</b></li></ul>
   <p class="scnote">Example data. You choose each limit. Statecount doesn't know which rules apply to you.</p>
 </div></div></div></section>'''
 SC_JS = r'''
@@ -365,7 +365,7 @@ STATECOUNT = dict(
  h1=["Count your days", "in every state."],
  lede="If you split your year between places, Statecount keeps a day-by-day record of where you were, and warns you before you reach a day limit you set, like 183 days.",
  note="iPhone. No account, no servers, no analytics.",
- screens=["home.jpg", "calendar.jpg"],
+ screens=["home.jpg", "limits.jpg", "calendar.jpg"],
  trust=["Your location never leaves your phone", "Data Not Collected", "Alerts at 30, 14 and 7 days left", "A PDF and CSV report"],
  css=SC_CSS, js=SC_JS,
  blocks=[
@@ -376,7 +376,7 @@ STATECOUNT = dict(
    sub="Many states and countries use the number of days you spend there to decide whether you count as a resident for tax purposes. The rules differ from place to place, and you may be asked to show where you were on particular days. Memory and a rough spreadsheet are hard to rely on. A day-by-day record, with where each entry came from, is much easier to stand behind.",
    html='<p style="margin-top:18px;font-size:1.1rem">Statecount keeps that record for you on your phone, tells you how many days you have left before a limit you set, and never sends your location anywhere.</p><p class="fine">Statecount doesn\'t know which rules apply to you. Ask a tax professional about your situation.</p>')),
   ("stories", dict(items=[
-   dict(h="Days used, days left.", p=["Every limit shows days used and days left, with alerts at 30, 14 and 7 days left, before you reach it."], screens=["home.jpg"], alt="Days tab: New York 165 of 183 days with 18 days left, Florida 121 of 183 (example data)"),
+   dict(h="Days used, days left.", p=["Every limit shows days used and days left, with alerts at 30, 14 and 7 days left, before you reach it."], screens=["limits.jpg"], alt="Two limits drawn as measuring rules, with the days used and days left (example data)"),
    dict(h="Every day, with its source.", p=["Each record shows whether it came from your phone's location or was entered or edited by you. Days with no record are flagged so you can fill them in. A week in Canada shows as Canada."], screens=["calendar.jpg"], alt="Calendar: July, each day colored by state, with a week in Canada (example data)"),
   ])),
   ("feats", dict(alt=True, h="Built to stand behind.", items=[
@@ -403,9 +403,7 @@ SPECS = {"mvn": MVN, "mackro": MACKRO, "stashday": STASHDAY, "statecount": STATE
 # MVN is left out until 2.0 is live: its preview shows 2.0, and the page describes the live 1.1.
 PREVIEWS = {
     "fantasyqueens": (20, "Track records, the lip sync call and the house judges scoring the runway, on a watch-party night."),
-    "statecount": (18, "A day logged to the right place, where every record came from, and the count against your limit."),
     "pocketarr": (16, "The dashboard, what's playing on Plex and the week ahead, shown in the app's demo mode with sample servers."),
-    "sitout": (18, "A fair round with sit-outs, scores in two taps, the court board and the standings at the end."),
     "stashday": (19, "One number every payday, the heavy months in the year view, and a paid bill rolling to next year."),
     "tabbed": (18, "An electrician question with its NEC section, a switch to plumbing, a UPC answer and an offset worked step by step."),
 }
