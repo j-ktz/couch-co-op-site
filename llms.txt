@@ -1,0 +1,22 @@
+# Couch Co-Op Studios
+
+> A small independent studio making iPhone apps with fair prices, clear privacy and real support.
+
+Contact: support@couchcoopstudios.com
+
+## On the App Store
+
+- [Music Video Night](https://couchcoopstudios.com/mvn/): A party game. Everyone picks a music video, everyone votes blind, one person wins the Night. App Store: https://apps.apple.com/app/id6811704618
+- [Mackro](https://couchcoopstudios.com/mackro/): A macro tracker with a squirrel named Mack who keeps score and never judges. App Store: https://apps.apple.com/app/id6771991453
+- [TankLog](https://couchcoopstudios.com/tanklog/): A free, offline journal for planted tank and shrimp keepers. Log water tests, watch the trends and know when your CO₂ drifts. App Store: https://apps.apple.com/app/id6762062161
+
+## Coming soon (not yet available to download)
+
+- [Stashday](https://couchcoopstudios.com/stashday/): Tells you exactly what to set aside each payday so the irregular bills stop being a surprise.
+- [Tabbed](https://couchcoopstudios.com/tabbed/): Exam prep for journeyman electricians and plumbers. Every answer cites the code section.
+- [Fantasy Queens](https://couchcoopstudios.com/fantasyqueens/): Fantasy leagues for your Drag Race watch party. Pick your queens, vote on the rules, see who leads after every episode.
+- [Sitout](https://couchcoopstudios.com/sitout/): Runs a pickleball round robin from one phone. Fair sit-outs, rotating partners, standings at the end of the night.
+- [Statecount](https://couchcoopstudios.com/statecount/): For snowbirds, remote workers and second-home owners who need to know, and be able to show, how many days they spent where. Your location never leaves your phone.
+- [Pocketarr](https://couchcoopstudios.com/pocketarr/): For people who run their own media server. Your Sonarr, Radarr, Lidarr and Plex servers on your Lock Screen and Home Screen. No account. Pay once.
+- [Wishmallow](https://couchcoopstudios.com/wishmallow/): A cozy 3D dollhouse. Build a little house, wish for any piece of furniture, and watch your pals cook, nap and chat in it.
+- [Terrabook](https://couchcoopstudios.com/terrabook/): A simple care log for people who keep snakes, geckos, bearded dragons and other reptiles. Log a feeding in one tap and see who is due today. No ads, no account.

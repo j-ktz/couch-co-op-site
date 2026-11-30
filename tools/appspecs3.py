@@ -3,9 +3,9 @@ import landing
 
 NAVY = "#0B1A4A"
 URL = "https://couchcoopstudios.com/wishmallow/"
-TITLE = "Wishmallow: Cozy Dollhouse Life Sim for iPhone | Couch Co-Op Studios"
-DESC = ("Wishmallow is a cozy 3D dollhouse for iPhone. Build a little house, make a wish for any piece of furniture, "
-        "and watch your pals cook, nap and chat. Pay once. No ads, no timers.")
+TITLE = "Wishmallow: Cozy Dollhouse Life Sim for iPhone"
+DESC = ("A cozy 3D dollhouse for iPhone: build a little house, wish for furniture and watch your pals "
+        "cook, nap and chat. No ads, no timers.")
 
 WISHMALLOW = dict(
  name="Wishmallow", live=False, soon="Coming soon on the App Store",
@@ -19,7 +19,11 @@ WISHMALLOW = dict(
         '<meta property="og:type" content="website">',
         f'<meta property="og:image" content="{URL}img/icon.png">',
         '<meta name="twitter:card" content="summary">'],
-  ld=[], js=[]),
+  ld=[
+    '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Wishmallow", "operatingSystem": "iOS", "applicationCategory": "GameApplication", "description": "A cozy 3D dollhouse for iPhone: build a little house, wish for furniture and watch your pals cook, nap and chat. No ads, no timers.", "url": "https://couchcoopstudios.com/wishmallow/", "image": "https://couchcoopstudios.com/wishmallow/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script>',
+    '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do wishes work?", "acceptedAnswer": {"@type": "Answer", "text": "You type a few words. They go to our wish helper, where Claude, an AI from Anthropic, picks the shape, colors and pattern from the game\'s own pieces. If the helper can\'t be reached, the game designs the piece on your phone instead."}}, {"@type": "Question", "name": "Is it safe for kids?", "acceptedAnswer": {"@type": "Answer", "text": "Wishmallow is made for all ages. The wish helper keeps everything cute and turns down wishes that aren\'t, and every wished item has a Report button."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There\'s no sign-up and nothing to log in to. Your house is saved on your phone."}}, {"@type": "Question", "name": "Is it a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mallow Magic is a one-time $6.99, and the free game never runs out or makes you wait."}}]}</script>',
+    '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Apps", "item": "https://couchcoopstudios.com/"}, {"@type": "ListItem", "position": 2, "name": "Wishmallow", "item": "https://couchcoopstudios.com/wishmallow/"}]}</script>'],
+  js=[]),
  bg="#FBF3E4", bg2="#F4E6CF", a="#F6A9B8", ink=NAVY, a2="#FFD25E", a3="#7DB36A", band="#2C2A4A",
  nav=[("Wishes", "#wish"), ("Pricing", "#pricing")],
  status="A cozy 3D dollhouse",

@@ -175,7 +175,7 @@
   "js": []
  },
  "sitout": {
-  "title": "Sitout: Pickleball Round Robin with Fair Rotations and Even Sit-Outs",
+  "title": "Sitout: Pickleball Round Robin App with Even Sit-Outs",
   "meta": [
    "<meta name=\"description\" content=\"Run pickleball round robins and open play from one phone: fair sit-outs, rotating partners, fast scoring and standings. Players never pay or need the app.\">",
    "<link rel=\"canonical\" href=\"https://couchcoopstudios.com/sitout/\">",
@@ -196,9 +196,9 @@
   "js": []
  },
  "pocketarr": {
-  "title": "Pocketarr: Home Media Widgets for Sonarr and Radarr | Couch Co-Op Studios",
+  "title": "Pocketarr: Sonarr, Radarr and Plex Widgets for iPhone",
   "meta": [
-   "<meta name=\"description\" content=\"Pocketarr puts your own Sonarr, Radarr, Lidarr and Plex servers on your iPhone's Lock Screen and Home Screen: what's airing, how the queue is moving, and whether a server needs attention. No account. Pay once.\">",
+   "<meta name=\"description\" content=\"See your Sonarr, Radarr, Lidarr and Plex servers on your iPhone Lock Screen and Home Screen: what airs, the queue and server health. No account.\">",
    "<link rel=\"canonical\" href=\"https://couchcoopstudios.com/pocketarr/\">",
    "<meta property=\"og:title\" content=\"Pocketarr: your server, at a glance\">",
    "<meta property=\"og:description\" content=\"Lock Screen and Home Screen widgets for the Sonarr, Radarr, Lidarr and Plex servers you already run. No account. Pay once.\">",
@@ -207,13 +207,17 @@
    "<meta property=\"og:image\" content=\"https://couchcoopstudios.com/pocketarr/img/icon.png\">",
    "<meta name=\"twitter:card\" content=\"summary\">"
   ],
-  "ld": [],
+  "ld": [
+   "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Pocketarr\", \"operatingSystem\": \"iOS\", \"applicationCategory\": \"UtilitiesApplication\", \"description\": \"See your Sonarr, Radarr, Lidarr and Plex servers on your iPhone Lock Screen and Home Screen: what airs, the queue and server health. No account.\", \"url\": \"https://couchcoopstudios.com/pocketarr/\", \"image\": \"https://couchcoopstudios.com/pocketarr/img/icon.png\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Couch Co-Op Studios\", \"url\": \"https://couchcoopstudios.com/\"}, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+   "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does Pocketarr get shows or movies for me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It's a window onto the Sonarr, Radarr, Lidarr and Plex servers you already run. Your servers do the work, and anything that changes a server asks you first.\"}}, {\"@type\": \"Question\", \"name\": \"Do I need my own server?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"To see your own media, yes: a Sonarr or Radarr server your iPhone can reach. To look around first, tap Try the Demo.\"}}, {\"@type\": \"Question\", \"name\": \"Can it notify me?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Pocketarr has no server of its own, so it can't notify you while it's closed. Settings has a step-by-step guide to the notifications Sonarr and Radarr can send you themselves.\"}}, {\"@type\": \"Question\", \"name\": \"Is it a subscription?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. Pro is a one-time $14.99 with a 7-day free trial, and Family Sharing is included.\"}}]}</script>",
+   "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Apps\", \"item\": \"https://couchcoopstudios.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Pocketarr\", \"item\": \"https://couchcoopstudios.com/pocketarr/\"}]}</script>"
+  ],
   "js": []
  },
  "terrabook": {
-  "title": "Terrabook: Reptile Care Log for Feeding, Sheds and Weights | Couch Co-Op Studios",
+  "title": "Terrabook: Reptile Feeding, Shed and Weight Log",
   "meta": [
-   "<meta name=\"description\" content=\"Terrabook is a simple care log for snakes, geckos, bearded dragons and other reptiles. Log a feeding in one tap, see the last 28 days at a glance and know what is due. No ads. No account.\">",
+   "<meta name=\"description\" content=\"A care log for snakes, geckos and other reptiles: one-tap feedings, sheds, weights and what is due. No ads, no account.\">",
    "<link rel=\"canonical\" href=\"https://couchcoopstudios.com/terrabook/\">",
    "<meta property=\"og:title\" content=\"Terrabook: who ate, who shed, who's due\">",
    "<meta property=\"og:description\" content=\"A simple reptile care log: one-tap feedings, a 28-day strip for each animal, weights and what is due. No ads. No account.\">",
@@ -222,7 +226,11 @@
    "<meta property=\"og:image\" content=\"https://couchcoopstudios.com/terrabook/img/icon.png\">",
    "<meta name=\"twitter:card\" content=\"summary\">"
   ],
-  "ld": [],
+  "ld": [
+   "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Terrabook\", \"operatingSystem\": \"iOS\", \"applicationCategory\": \"LifestyleApplication\", \"description\": \"A care log for snakes, geckos and other reptiles: one-tap feedings, sheds, weights and what is due. No ads, no account.\", \"url\": \"https://couchcoopstudios.com/terrabook/\", \"image\": \"https://couchcoopstudios.com/terrabook/img/icon.png\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Couch Co-Op Studios\", \"url\": \"https://couchcoopstudios.com/\"}, \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script>",
+   "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Does Terrabook tell me how to care for my animal?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. It is a log. It shows facts like days since fed and never says what a number means. For health questions, ask a reptile vet.\"}}, {\"@type\": \"Question\", \"name\": \"Which animals can I track?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Any reptile. The picker has 31 common species, from ball pythons and leopard geckos to tortoises, and you can type your own.\"}}, {\"@type\": \"Question\", \"name\": \"Will my data sync to my other devices?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Not yet. Everything is stored on this iPhone, so you can export a CSV any time with Pro and keep a copy.\"}}, {\"@type\": \"Question\", \"name\": \"Is it a subscription?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"You choose. Pro is $14.99 a year with a 7-day free trial, or $24.99 once. The free plan covers two animals with no time limit.\"}}]}</script>",
+   "<script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Apps\", \"item\": \"https://couchcoopstudios.com/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Terrabook\", \"item\": \"https://couchcoopstudios.com/terrabook/\"}]}</script>"
+  ],
   "js": []
  }
 }
