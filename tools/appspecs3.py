@@ -65,3 +65,63 @@ WISHMALLOW = dict(
  links=[("Support", "support.html"), ("Privacy", "privacy.html")],
  legal=["Claude is a trademark of Anthropic. Wishmallow is not affiliated with or endorsed by Anthropic."],
 )
+
+
+EGG_URL = "https://couchcoopstudios.com/goodeggclub/"
+EGG_DESC = ("Good Egg Club is a cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen "
+            "and see who is laying. Pay once. No ads, no account.")
+
+EGGONOMICS = dict(
+ name="Good Egg Club", live=False, soon="Coming soon on the App Store",
+ head=dict(
+  title="Good Egg Club: Egg Tracker for Backyard Chickens | Couch Co-Op Studios",
+  meta=[f'<meta name="description" content="{EGG_DESC}">',
+        f'<link rel="canonical" href="{EGG_URL}">',
+        '<meta property="og:title" content="Good Egg Club: the egg log that is happy to see you">',
+        '<meta property="og:description" content="Tap the carton to count eggs, keep a page for every hen and see who is laying. Pay once. No ads, no account.">',
+        f'<meta property="og:url" content="{EGG_URL}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:image" content="{EGG_URL}img/icon.png">',
+        '<meta name="twitter:card" content="summary">'],
+  ld=[], js=[]),
+ bg="#FFF5EB", bg2="#F9E6D2", a="#AA0A1F", ink="#FFFFFF", a2="#FDC43D", a3="#E58A3C", band="#46190A",
+ nav=[("Your flock", "#flock"), ("Pricing", "#pricing")],
+ status="An egg and flock log",
+ h1=["Welcome to", "the club."],
+ lede="The egg log that is happy to see you. Found an egg? Tap the carton. Count from your Home Screen, your watch or Siri, keep a page for every hen and see who is laying.",
+ note="Made for iPhone and Apple Watch. Pay once. No ads, no account.",
+ screens=["today.jpg", "flock.jpg", "report.jpg"],
+ trust=["No ads", "No account", "No subscription", "Backup included"],
+ blocks=[
+  ("stories", dict(id="flock", items=[
+   dict(h="Every hen has her own page.", p=["Add her photo, breed and egg color, then keep her weight and health notes. Hens who have passed keep their place in the forever flock."],
+        screens=["flock.jpg"], alt="A list of hens with their breed, egg color and egg count"),
+   dict(h="See who is laying.", p=["This week against last week, your streaks and your star layer, plus a picture of your week to share."],
+        screens=["report.jpg"], alt="The farm report with this week, last week and the star layer"),
+   dict(h="Do your hens pay for themselves?", p=["Log feed and other costs and the eggs you sell, and see what each egg costs you. Part of Pro."],
+        screens=["money.jpg"], alt="The Money screen with the price of a dozen this month"),
+  ])),
+  ("feats", dict(alt=True, h="The little jobs, too.", items=[
+   ("spark", "Hatch countdown", "Count down to hatch day, with candling and lockdown reminders."),
+   ("repeat", "Chores", "Water, feed and cleaning, ticked off with a gentle reminder."),
+   ("home", "Egg basket", "What you have left after eating, giving, selling or breaking."),
+   ("camera", "Sticker book", "Collect stickers as the eggs add up."),
+  ])),
+  ("plans", dict(id="pricing", h="Free to use. Pay once for more.", items=[
+   ("Free", "$0", "Counting and your flock", ["Widgets, Apple Watch and Siri", "Up to 6 hens", "Basket, notes, chores and hatches", "Backup to a file you keep"], False),
+   ("Pro", "$4.99", "One-time purchase", ["Egg costs and sales", "No limit on hens", "The whole year in the farm report", "Spreadsheet export and iCloud sync"], True)],
+   fine="Pro is a one-time purchase, not a subscription. Prices in US dollars.")),
+  ("band", dict(h="No account. No ads. No tracking.", bg="#46190A",
+   sub="Your records stay on your devices, and in your own iCloud if you turn sync on.",
+   html='<p style="margin-top:18px"><a href="privacy.html">Read exactly what it stores</a></p>', nos=["No account", "No ads", "No analytics", "No tracking"])),
+  ("faq", dict(h="Frequently asked questions", items=[
+   ("Is it a subscription?", "No. Pro is a one-time purchase, and the free app does not run out."),
+   ("Do I need an account?", "No. There is no sign-up and nothing to log in to."),
+   ("Can I move to a new phone?", "Yes. Back up to a file in Settings and restore it on the new phone, or turn on iCloud sync with Pro."),
+   ("Does it give health advice?", "No. It is a log. For a sick bird, ask a vet."),
+  ])),
+ ],
+ finale=("Welcome to the Good Egg Club.", "Coming soon on the App Store. No ads and no account."),
+ links=[("Support", "support.html"), ("Privacy", "privacy.html")],
+ legal=[],
+)
