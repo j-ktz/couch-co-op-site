@@ -17,7 +17,15 @@ from hub import BY, SITE, SUPPORT, e, fill, kick, phone, preview  # noqa: E402
 HELLO = "hello@couchcoopstudios.com"
 TESTFLIGHT_APP = "https://apps.apple.com/app/testflight/id899247664"
 
+# Apps with a page but no card on the home page yet; the tester card needs their colors and a screen.
+UNLISTED = {"goodeggclub": dict(slug="goodeggclub", name="Good Egg Club", g="#AA0A1F", ink="#FFFFFF", live=False,
+                                screens=[("today.jpg", "Good Egg Club home with a farmyard and an egg carton (example data)")])}
+
 TESTERS = [
+ dict(slug="goodeggclub", link=None,
+      what="A cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen and see who is laying.",
+      who="Anyone who keeps backyard chickens and would count their eggs for at least a week.",
+      ask=["Was counting eggs quick enough to do every day?", "What do you track on paper that is missing here?", "Did the widget or watch counter stay right?"]),
  dict(slug="sitout", link=None,
       what="Runs a pickleball round robin from one phone: fair sit-outs, rotating partners, two-tap scoring and standings at the end of the night.",
       who="Whoever organizes open play, a ladder or a weekly round robin. Players never need the app; only the organizer holds the phone.",
@@ -102,7 +110,7 @@ def hub_ver(p):
 
 
 def card(t):
-    a = BY[t["slug"]]
+    a = UNLISTED.get(t["slug"]) or BY[t["slug"]]
     s = a["slug"]
     if t["link"]:
         tag = '<span class="tag open">Open now</span>'

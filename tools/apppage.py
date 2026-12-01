@@ -51,6 +51,30 @@ def ver(p):
 
 
 # ------------------------------------------------------------ pieces
+# Pictures for the "at a glance" pills. First matching word wins; the extra drawings live here
+# because only the pills use them.
+PILL_SVG = {
+    "nouser": '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6.5 6.5-6.5 1.2 0 2.3.3 3.2.9M16 14.5l5 5M21 14.5l-5 5"/>',
+    "tag": '<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.4"/>',
+    "backup": '<path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.2 4.5 4.5 0 0 0 7 18z"/><path d="M12 15.5v-5M9.8 12.7 12 10.5l2.2 2.2"/>',
+    "tv": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8.5 21h7M9 2.5 12 6l3-3.5"/>',
+}
+PILL_RULES = (
+    (r"\bads\b", "noads"), (r"barcode", "barcode"), (r"account|login", "nouser"), (r"backup", "backup"),
+    (r"subscription|pay once", "tag"), (r"offline|no server", "offline"), (r"icloud", "cloud"),
+    (r"location|leaves|private|data|tracking|analytics|your own servers", "shield"), (r"alert", "bell"),
+    (r"pdf|csv|report", "doc"), (r"\btv\b", "tv"), (r"players|group", "users"), (r"timer", "timer"),
+    (r"payday|weekly|monthly", "calendar"), (r"cites|code section", "book"), (r"free", "gift"),
+)
+
+
+def pill_icon(label):
+    name = next((icon for pattern, icon in PILL_RULES if re.search(pattern, label, re.I)), "check")
+    drawing = PILL_SVG.get(name) or landing.SVG[name]
+    return ('<span class="pi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{drawing}</svg></span>')
+
+
 def fill(g, ink):
     toward = NAVY if ink == WHITE else WHITE
     t = 0.0
@@ -203,7 +227,7 @@ def page(slug, s):
     watch = (f'<section class="sec watch" id="preview" aria-labelledby="pv-h"><div class="wrap"><div class="story">'
              f'<div class="txt"><h2 id="pv-h">{e(s["name"])} in {pv[0]} seconds</h2><p>{e(pv[1])}</p></div>'
              f'<div class="vis">{preview(slug, s["name"], frame="iph", real=True)}</div></div></div></section>') if pv else ""
-    trust = '<ul class="trust" aria-label="At a glance">' + "".join(f"<li>{e(t)}</li>" for t in s["trust"]) + "</ul>" if s.get("trust") else ""
+    trust = '<ul class="trust" aria-label="At a glance">' + "".join(f"<li>{pill_icon(t)}{e(t)}</li>" for t in s["trust"]) + "</ul>" if s.get("trust") else ""
     links = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in s["links"])
     legal = "".join(f"<p>{x}</p>" for x in s.get("legal", []))
     old = L["js"] if s.get("keep_js") == "legacy" else []
