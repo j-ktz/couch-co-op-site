@@ -26,6 +26,10 @@ TESTERS = [
       what="A cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen and see who is laying.",
       who="Anyone who keeps backyard chickens and would count their eggs for at least a week.",
       ask=["Was counting eggs quick enough to do every day?", "What do you track on paper that is missing here?", "Did the widget or watch counter stay right?"]),
+ dict(slug="terrabook", link=None,
+      what="A care log for people who keep reptiles: log a feeding in one tap, see who is due today, and keep sheds, weights and enclosures in one place.",
+      who="Anyone who keeps a snake, gecko, bearded dragon or other reptile and would log its care for a couple of weeks.",
+      ask=["Was logging a feeding quick enough to do every time?", "Did the 28-day strip make sense at a glance?", "What do you track on paper that is missing here?"]),
  dict(slug="sitout", link=None,
       what="Runs a pickleball round robin from one phone: fair sit-outs, rotating partners, two-tap scoring and standings at the end of the night.",
       who="Whoever organizes open play, a ladder or a weekly round robin. Players never need the app; only the organizer holds the phone.",
@@ -75,8 +79,9 @@ CSS = r'''
 .card dt{font:800 .78rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
 .card dd{margin:0}
 .card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.card li{position:relative;padding-left:26px;color:var(--soft)}
-.card li:before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;border-radius:4px;background:var(--g);box-shadow:inset 0 0 0 1px rgba(11,26,74,.2)}
+.card li{position:relative;padding-left:30px;color:var(--soft)}
+.card li:before{content:"";position:absolute;left:0;top:.2em;width:19px;height:19px;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 1px rgba(11,26,74,.2)}
+.card li:after{content:"";position:absolute;left:7px;top:calc(.2em + 4px);width:4px;height:8px;border:solid var(--gi);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .join{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:28px}
 .join .go{margin:0}
 .join .more{font-weight:700;color:var(--ink)}
