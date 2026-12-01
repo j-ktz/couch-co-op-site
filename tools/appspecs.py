@@ -102,8 +102,7 @@ MVN = dict(
  ],
  finale=("Ready for a Night?", "Grab a theme, get everyone's phone out, and find out whose taste actually holds up."),
  links=[("Privacy", "privacy.html"), ("Support", "support.html"), ("Join a Night", "join.html")],
- legal=["No analytics, no trackers and no cookies on this site either. It seemed only fair.",
-        "Music Video Night is not affiliated with, endorsed by or sponsored by YouTube, Google or Apple. Videos play through YouTube's official embedded player."],
+ legal=["Music Video Night is not affiliated with, endorsed by or sponsored by YouTube, Google or Apple. Videos play through YouTube's official embedded player."],
 )
 
 # ---------------------------------------------------------------- Mackro
