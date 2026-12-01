@@ -19,9 +19,15 @@ TESTFLIGHT_APP = "https://apps.apple.com/app/testflight/id899247664"
 
 # Apps with a page but no card on the home page yet; the tester card needs their colors and a screen.
 UNLISTED = {"goodeggclub": dict(slug="goodeggclub", name="Good Egg Club", g="#AA0A1F", ink="#FFFFFF", live=False,
-                                screens=[("today.jpg", "Good Egg Club home with a farmyard and an egg carton (example data)")])}
+                                screens=[("today.jpg", "Good Egg Club home with a farmyard and an egg carton (example data)")]),
+            "combcheck": dict(slug="combcheck", name="Combcheck", g="#0F2E33", ink="#12262A", live=False,
+                              screens=[("home.jpg", "Combcheck home with a bar for each hive visit and the next check (example data)")])}
 
 TESTERS = [
+ dict(slug="combcheck", link=None,
+      what="A hive log for backyard beekeepers: walk your yard one hive at a time with big buttons, keep each queen, honey harvest and feeding, and see what to check next.",
+      who="Anyone who keeps bees and would log their hive visits for a couple of weeks, ideally with gloves on at the hive.",
+      ask=["Were the buttons big enough to use with gloves on?", "Did the voice note get your words right?", "What do you write in your notebook that is missing here?"]),
  dict(slug="goodeggclub", link=None,
       what="A cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen and see who is laying.",
       who="Anyone who keeps backyard chickens and would count their eggs for at least a week.",
