@@ -2,7 +2,7 @@
 previous page and tools/landing.py, unchanged in substance. No em dashes."""
 import landing
 from appspecs2 import TABBED, FANTASYQUEENS, SITOUT, POCKETARR, SHEDDAY
-from appspecs3 import EGGONOMICS
+from appspecs3 import EGGONOMICS, COMBCHECK
 
 C = landing.C
 NAVY, WHITE = "#0B1A4A", "#FFFFFF"
@@ -395,7 +395,7 @@ STATECOUNT = dict(
 
 SPECS = {"mvn": MVN, "mackro": MACKRO, "stashday": STASHDAY, "statecount": STATECOUNT,
          "tabbed": TABBED, "fantasyqueens": FANTASYQUEENS, "sitout": SITOUT, "pocketarr": POCKETARR,
-         "terrabook": SHEDDAY, "goodeggclub": EGGONOMICS}
+         "terrabook": SHEDDAY, "goodeggclub": EGGONOMICS, "combcheck": COMBCHECK}
 
 # App Store preview loops shown under each page's hero (tools/apppage.py): slug -> (seconds, what it shows).
 # Files: /<slug>/img/preview.mp4 (silent web copy) and preview.jpg (the 0:05 poster frame).

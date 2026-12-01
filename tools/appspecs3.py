@@ -125,3 +125,57 @@ EGGONOMICS = dict(
  links=[("Support", "support.html"), ("Privacy", "privacy.html")],
  legal=[],
 )
+
+
+COMB_URL = "https://couchcoopstudios.com/combcheck/"
+COMB_DESC = ("Combcheck is a hive log for backyard beekeepers: walk your yard one hive at a time, tap big buttons, "
+             "and see what to check next. No account and no ads.")
+
+COMBCHECK = dict(
+ name="Combcheck", live=False, soon="Coming soon on the App Store", dark=True,
+ head=dict(
+  title="Combcheck: Beekeeping Log for Backyard Beekeepers | Couch Co-Op Studios",
+  meta=[f'<meta name="description" content="{COMB_DESC}">',
+        f'<link rel="canonical" href="{COMB_URL}">',
+        '<meta property="og:title" content="Combcheck: your bee season, one visit at a time">',
+        '<meta property="og:description" content="Walk your yard one hive at a time and see what to check next. No account, no ads.">',
+        f'<meta property="og:url" content="{COMB_URL}">',
+        '<meta property="og:type" content="website">',
+        f'<meta property="og:image" content="{COMB_URL}img/icon.png">',
+        '<meta name="twitter:card" content="summary">'],
+  ld=[], js=[]),
+ bg="#0F2E33", bg2="#0A2226", a="#FFC857", ink="#12262A", a2="#5E9E96", a3="#9FC4BF", band="#16424A",
+ nav=[("Your yard", "#yard"), ("Pricing", "#pricing")],
+ status="A hive log for beekeepers",
+ h1=["Your season,", "one visit at a time."],
+ lede="Walk your bee yard hive by hive. Tap big buttons, say a note, and see what to look for next time.",
+ note="Made for iPhone. No account, no ads, no subscription.",
+ screens=["home.jpg", "visit.jpg", "hive.jpg"],
+ trust=["No ads", "No account", "No subscription", "Backup included"],
+ blocks=[
+  ("stories", dict(id="yard", items=[
+   dict(h="Big buttons at the hive.", p=["Brood frames, eggs, queen, temper, stores and mite counts, one hive at a time. A quiet visit takes one tap: same as last time."],
+        screens=["visit.jpg"], alt="A hive visit with large buttons for eggs and queen"),
+   dict(h="See each colony build.", p=["Every visit adds a bar for that hive, and the home screen says what is due: eggs, food, a mite count or another look."],
+        screens=["home.jpg"], alt="Three hives with a bar for each visit and the next thing to check"),
+   dict(h="Queen, honey and feeding.", p=["Keep her marking color and year, log harvests and feedings, and see the season's honey, jars sold and costs."],
+        screens=["hive.jpg", "season.jpg"], alt="A hive page and the season report"),
+  ])),
+  ("plans", dict(id="pricing", h="Two hives at no cost. Pay once for more.", items=[
+   ("Free", "$0", "Up to two hives", ["Visits, voice notes and reminders", "Queen, honey, feeding and sales logs", "Widget and Siri", "Backup to a file you keep"], False),
+   ("Pro", "$6.99", "One-time purchase", ["No limit on hives", "Mite chart with your treatments", "Spreadsheet and PDF export"], True)],
+   fine="Pro is a one-time purchase, not a subscription. Prices in US dollars.")),
+  ("band", dict(h="No account. No ads. No tracking.", bg="#16424A",
+   sub="Your records stay on your iPhone. Combcheck does not sync between devices.",
+   html='<p style="margin-top:18px"><a href="privacy.html">Read exactly what it stores</a></p>', nos=["No account", "No ads", "No analytics", "No tracking"])),
+  ("faq", dict(h="Frequently asked questions", items=[
+   ("Is it a subscription?", "No. Pro is a one-time purchase."),
+   ("Does it work with no signal?", "Yes. Your records are on your phone, so there is nothing to connect to."),
+   ("Can I move to a new iPhone?", "Yes. Save a backup file in Settings and restore it on the new phone."),
+   ("Does it tell me how to treat mites?", "No. It keeps your records. Follow product labels, local rules and your bee inspector."),
+  ])),
+ ],
+ finale=("Know what to check next.", "Coming soon on the App Store. Screenshots show example data."),
+ links=[("Support", "support.html"), ("Privacy", "privacy.html")],
+ legal=["Combcheck is a record-keeping tool. It does not diagnose disease or recommend treatments."],
+)
