@@ -132,7 +132,7 @@ COMB_DESC = ("Combcheck is a hive log for backyard beekeepers: walk your yard on
              "and see what to check next. No account and no ads.")
 
 COMBCHECK = dict(
- name="Combcheck", live=False, soon="Coming soon on the App Store", dark=True,
+ name="Combcheck", live=True, appid="6841700944", dark=True,
  head=dict(
   title="Combcheck: Beekeeping Log for Backyard Beekeepers | Couch Co-Op Studios",
   meta=[f'<meta name="description" content="{COMB_DESC}">',
@@ -175,7 +175,7 @@ COMBCHECK = dict(
    ("Does it tell me how to treat mites?", "No. It keeps your records. Follow product labels, local rules and your bee inspector."),
   ])),
  ],
- finale=("Know what to check next.", "Coming soon on the App Store. Screenshots show example data."),
+ finale=("Know what to check next.", "Free for two hives. Screenshots show example data."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html")],
  legal=["Combcheck is a record-keeping tool. It does not diagnose disease or recommend treatments."],
 )
