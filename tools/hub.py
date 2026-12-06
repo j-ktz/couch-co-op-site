@@ -14,27 +14,32 @@ NAVY, WHITE = "#0B1A4A", "#FFFFFF"
 
 # ink = text color on the app's accent (white on dark accents, navy on light ones).
 APPS = [
- dict(slug="mvn", name="Music Video Night", g="#9867FF", ink=WHITE, live=True,
+ dict(slug="mvn", appid="6811704618", name="Music Video Night", g="#9867FF", ink=WHITE, live=True,
       devices=[("reg", "home/themes.webp", "Music Video Night: picking a theme for the Night on iPhone"), ("reg", "home/results.webp", "Results: who won the Night and the final standings")],
       line="A party game. Everyone picks a music video, everyone votes blind, one person wins the Night.",
       points=["Names stay hidden until the votes are in", "Pick a theme, queue the videos, play them on the big screen", "Results reveal who chose the winner"],
       screens=[("screen-themes.webp", "Host a Night screen with themes to pick from"), ("screen-voting.webp", "Blind voting on the videos"),
                ("screen-playback.webp", "A video playing during the Night"), ("screen-results.webp", "Results revealing who chose the winner")]),
- dict(slug="mackro", name="Mackro", g="#F5B82A", ink=NAVY, live=True,
+ dict(slug="mackro", appid="6771991453", name="Mackro", g="#F5B82A", ink=NAVY, live=True,
       fan="home/today.jpg", devices=[("max", "home/today.webp", "Mackro Today screen on iPhone 17 Pro Max"), ("watch", "home/watch.webp", "Mackro on Apple Watch with Log meal")],
       line="A macro tracker with a squirrel named Mack who keeps score and never judges.",
       points=["Log a meal by describing it or snapping a photo", "Calories and macros at a glance, with a nudge from Mack", "Trends over 7, 30 or 90 days, plus widgets"],
       screens=[("today.jpg", "Today screen with calories, macros and Mack"), ("describe.jpg", "Logging a meal by describing it"),
                ("trends.jpg", "Trends screen with calorie bars and macro averages"), ("training.jpg", "Training day targets")]),
- dict(slug="tanklog", name="TankLog", g="#2EE6B6", ink=NAVY, live=True,
+ dict(slug="tanklog", appid="6762062161", name="TankLog", g="#2EE6B6", ink=NAVY, live=True,
       line="A free, offline journal for planted tank and shrimp keepers. Log water tests, watch the trends and know when your CO₂ drifts.",
       points=["pH, KH, GH, nitrate and more, graded against your own ranges", "Care schedules and dosing with reminders", "No login, no ads. Your data stays on your device"],
       screens=[("shot1.jpg", "CO₂ estimate and a pH trend chart"), ("shot2.jpg", "Water test and care schedule screens"), ("shot3.jpg", "TankLog tank overview")]),
- dict(slug="combcheck", name="Combcheck", g="#FFC857", ink="#12262A", live=True,
+ dict(slug="combcheck", appid="6841700944", name="Combcheck", g="#FFC857", ink="#12262A", live=True,
       line="A hive log for backyard beekeepers. Walk your yard one hive at a time and see what to check next.",
       points=["Big buttons at the hive, with voice notes", "A bar for every visit, so you see each colony build", "Free for two hives, one purchase for more. No account, no ads."],
       screens=[("home.jpg", "Three hives with a bar for each visit and the next thing to check (example data)"), ("visit.jpg", "A hive visit with large buttons"),
                ("hive.jpg", "A hive page with queen, honey and feeding"), ("season.jpg", "The season report (example data)")]),
+ dict(slug="goodeggclub", appid="6841160565", name="Good Egg Club", g="#AA0A1F", ink=WHITE, live=True,
+      line="An egg and flock log for backyard chickens. Tap the carton to count, keep a page for every hen and see who is laying.",
+      points=["Count eggs from the app, a widget, your watch or Siri", "A page for every hen, and a weekly farm report", "Free for up to six hens, one purchase for more. No account, no ads."],
+      screens=[("today.jpg", "Good Egg Club home with a farmyard and an egg carton (example data)"), ("flock.jpg", "A list of hens with their breed, egg color and egg count"),
+               ("report.jpg", "The farm report with this week, last week and the star layer"), ("money.jpg", "The Money screen with what a dozen eggs cost this month")]),
  dict(slug="stashday", name="Stashday", g="#34C79A", ink=NAVY, live=False,
       fan="home/fund.jpg", devices=[("pad", "home/ipad-home.webp", "Stashday on iPad: the payday number beside a bill"), ("reg", "home/fund.webp", "A fund with its progress ring on iPhone")],
       line="Tells you exactly what to set aside each payday so the irregular bills stop being a surprise.",
@@ -172,6 +177,13 @@ def kick(a):
     return f'<span class="kick">{e(a["kicker"])}</span>' if a.get("kicker") else ""
 
 
+def store(a):
+    if not (a["live"] and a.get("appid")):
+        return ""
+    return (f'<a class="store" href="https://apps.apple.com/app/id{a["appid"]}" aria-label="Download {e(a["name"])} on the App Store">'
+            f'<img src="/assets/app-store-badge.svg" alt="" width="135" height="45" loading="lazy"></a>')
+
+
 def section(a, flip):
     s = a["slug"]
     tag = '<span class="tag live">On the App Store</span>' if a["live"] else '<span class="tag">Coming soon</span>'
@@ -188,7 +200,7 @@ def section(a, flip):
         <div class="head"><img src="/{s}/img/icon.png" alt="" width="72" height="72" loading="lazy"><div><h2 id="{s}-h">{e(a["name"])}</h2>{tag}{kick(a)}</div></div>
         <p class="line">{e(a["line"])}</p>
         <ul>{pts}</ul>
-        <a class="go" href="/{s}/">See {e(a["name"])}</a>
+        <div class="acts"><a class="go" href="/{s}/">See {e(a["name"])}</a>{store(a)}</div>
       </div>
       <div class="shots">{phones}</div>
     </section>'''
@@ -306,6 +318,10 @@ h2{font:800 clamp(1.9rem,3.6vw,2.7rem)/1.02 var(--disp);letter-spacing:-.04em;ma
 .info li:before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;border-radius:5px;background:var(--g);box-shadow:inset 0 0 0 1px rgba(11,26,74,.2)}
 .go{display:inline-block;font-weight:700;text-decoration:none;color:var(--gi);background:var(--gf);padding:13px 24px;border-radius:99px;box-shadow:0 12px 24px -14px var(--g),inset 0 0 0 1px rgba(11,26,74,.12);transition:transform .2s,filter .2s}
 .go:hover{transform:translateY(-1px);filter:saturate(1.1)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.store{display:inline-block;line-height:0;border-radius:10px;transition:transform .2s}
+.store:hover{transform:translateY(-1px)}
+.store img{display:block;width:135px;height:45px}
 .shots{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:22px}
 .shots:before{content:"";position:absolute;inset:10% 4% 6%;border-radius:50%;background:var(--g);filter:blur(70px);opacity:.32;z-index:0}
 .shots .ph{position:relative;z-index:1;flex:0 1 250px}
@@ -520,7 +536,9 @@ def build():
          "description": "Small, useful iPhone apps with fair prices, clear privacy and real support.",
          "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": f"{SITE}/"}},
         {"@context": "https://schema.org", "@type": "ItemList", "name": "iPhone apps from Couch Co-Op Studios",
-         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": a["name"], "url": f"{SITE}/{a['slug']}/"} for i, a in enumerate(APPS)]},
+         "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "SoftwareApplication", "name": a["name"], "url": f"{SITE}/{a['slug']}/",
+            "operatingSystem": "iOS", "description": a["line"],
+            **({"installUrl": f"https://apps.apple.com/app/id{a['appid']}"} if a["live"] and a.get("appid") else {})}} for i, a in enumerate(APPS)]},
     ]
     ldtags = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     desc = "Couch Co-Op Studios makes small iPhone apps that each do one job well. No ads, fair prices, and only the data the app needs."

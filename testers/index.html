@@ -126,6 +126,10 @@ h2{font:800 clamp(1.9rem,3.6vw,2.7rem)/1.02 var(--disp);letter-spacing:-.04em;ma
 .info li:before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;border-radius:5px;background:var(--g);box-shadow:inset 0 0 0 1px rgba(11,26,74,.2)}
 .go{display:inline-block;font-weight:700;text-decoration:none;color:var(--gi);background:var(--gf);padding:13px 24px;border-radius:99px;box-shadow:0 12px 24px -14px var(--g),inset 0 0 0 1px rgba(11,26,74,.12);transition:transform .2s,filter .2s}
 .go:hover{transform:translateY(-1px);filter:saturate(1.1)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.store{display:inline-block;line-height:0;border-radius:10px;transition:transform .2s}
+.store:hover{transform:translateY(-1px)}
+.store img{display:block;width:135px;height:45px}
 .shots{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:22px}
 .shots:before{content:"";position:absolute;inset:10% 4% 6%;border-radius:50%;background:var(--g);filter:blur(70px);opacity:.32;z-index:0}
 .shots .ph{position:relative;z-index:1;flex:0 1 250px}
@@ -154,9 +158,9 @@ h2{font:800 clamp(1.9rem,3.6vw,2.7rem)/1.02 var(--disp);letter-spacing:-.04em;ma
 .fact p{margin:6px 0 0;font-size:1.06rem;color:#fff}
 .fact small{display:block;margin-top:auto;padding-top:14px;font-size:.9rem;color:#fff}
 .fact small a{color:#fff;font-weight:700}
-.igrid{display:grid;grid-template-columns:repeat(3,40px);gap:10px}
+.igrid{display:grid;grid-template-columns:repeat(4,34px);gap:8px}
 .igrid i{position:relative;display:block}
-.igrid img{display:block;width:40px;height:40px;border-radius:10px;box-shadow:0 8px 16px -8px rgba(0,0,0,.55);transform:scale(.3);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.4,1),opacity .4s;transition-delay:calc(var(--i) * 70ms)}
+.igrid img{display:block;width:34px;height:34px;border-radius:9px;box-shadow:0 8px 16px -8px rgba(0,0,0,.55);transform:scale(.3);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.4,1),opacity .4s;transition-delay:calc(var(--i) * 70ms)}
 .igrid i.soon:after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:#FFD45E;box-shadow:0 0 0 2px #1857E1;opacity:0;transition:opacity .3s .8s}
 .in .igrid img{transform:none;opacity:1}.in .igrid i.soon img{opacity:.62;filter:saturate(.6)}.in .igrid i.soon:after{opacity:1}
 .noad svg,.inbox svg{width:150px;height:auto;overflow:visible}
@@ -286,18 +290,6 @@ footer nav a:hover{color:var(--cobalt)}
     <div class="cta"><a class="btn" href="#apps">Pick an app</a><a class="btn alt" href="#how">How testing works</a></div>
   </section>
   <div class="cards" id="apps">
-    <article class="card" id="goodeggclub" style="--g:#AA0A1F;--gf:#AA0A1F;--gi:#FFFFFF" aria-labelledby="goodeggclub-h">
-      <div>
-        <div class="head"><img src="/goodeggclub/img/icon.png" alt="" width="72" height="72" loading="lazy"><div><h2 id="goodeggclub-h">Good Egg Club</h2><span class="tag">Invite only</span></div></div>
-        <dl>
-          <div><dt>What it is</dt><dd>A cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen and see who is laying.</dd></div>
-          <div><dt>Who we're looking for</dt><dd>Anyone who keeps backyard chickens and would count their eggs for at least a week.</dd></div>
-          <div><dt>What we'd love to hear</dt><dd><ul><li>Was counting eggs quick enough to do every day?</li><li>What do you track on paper that is missing here?</li><li>Did the widget or watch counter stay right?</li></ul></dd></div>
-        </dl>
-        <div class="join"><a class="go" href="mailto:hello@couchcoopstudios.com?subject=Invite%20me%20to%20test%20Good%20Egg%20Club">Ask for a Good Egg Club invite</a><a class="more" href="/goodeggclub/">About Good Egg Club</a><p class="alt">No email app? Write to <b>hello@couchcoopstudios.com</b> and say which app. <button type="button" class="copy" data-copy="hello@couchcoopstudios.com">Copy address</button></p></div>
-      </div>
-      <div class="ph real" data-delay="0" role="img" aria-label="Good Egg Club screen"><div class="scr"><img class="on" src="/goodeggclub/img/today.jpg" alt="Good Egg Club home with a farmyard and an egg carton (example data)" width="640" height="1390" loading="lazy" decoding="async"></div><img class="bz" src="/assets/devices/iphone-17-black.webp" alt="" width="500" height="1033" loading="lazy" decoding="async"></div>
-    </article>
     <article class="card" id="terrabook" style="--g:#19B5B0;--gf:#19B5B0;--gi:#06282B" aria-labelledby="terrabook-h">
       <div>
         <div class="head"><img src="/terrabook/img/icon.png" alt="" width="72" height="72" loading="lazy"><div><h2 id="terrabook-h">Terrabook</h2><span class="tag">Invite only</span></div></div>
@@ -430,7 +422,7 @@ footer nav a:hover{color:var(--cobalt)}
 </main>
 <footer>
   <div class="wrap">
-    <nav aria-label="Apps"><a href="/mvn/">Music Video Night</a><a href="/mackro/">Mackro</a><a href="/tanklog/">TankLog</a><a href="/stashday/">Stashday</a><a href="/tabbed/">Tabbed</a><a href="/fantasyqueens/">Fantasy Queens</a><a href="/sitout/">Sitout</a><a href="/statecount/">Statecount</a><a href="/pocketarr/">Pocketarr</a><a href="/terrabook/">Terrabook</a></nav>
+    <nav aria-label="Apps"><a href="/mvn/">Music Video Night</a><a href="/mackro/">Mackro</a><a href="/tanklog/">TankLog</a><a href="/combcheck/">Combcheck</a><a href="/goodeggclub/">Good Egg Club</a><a href="/stashday/">Stashday</a><a href="/tabbed/">Tabbed</a><a href="/fantasyqueens/">Fantasy Queens</a><a href="/sitout/">Sitout</a><a href="/statecount/">Statecount</a><a href="/pocketarr/">Pocketarr</a><a href="/terrabook/">Terrabook</a></nav>
     <p>&copy; 2026 Couch Co-Op Studios. <a href="mailto:support@couchcoopstudios.com">support@couchcoopstudios.com</a></p>
     <p class="fine">Apple, the Apple logo, iPhone and TestFlight are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
   </div>

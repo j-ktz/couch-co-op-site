@@ -68,14 +68,15 @@ WISHMALLOW = dict(
 
 
 EGG_URL = "https://couchcoopstudios.com/goodeggclub/"
-EGG_DESC = ("Good Egg Club is a cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen "
-            "and see who is laying. Pay once. No ads, no account.")
+EGG_DESC = ("Good Egg Club is an egg and flock log for backyard chickens: tap the carton to count eggs, keep a page for every hen "
+            "and see who is laying. No ads.")
 
 EGGONOMICS = dict(
- name="Good Egg Club", live=False, soon="Coming soon on the App Store",
+ name="Good Egg Club", live=True, appid="6841160565",
  head=dict(
-  title="Good Egg Club: Egg Tracker for Backyard Chickens | Couch Co-Op Studios",
+  title="Good Egg Club: Chicken &amp; Egg Tracker App for iPhone",
   meta=[f'<meta name="description" content="{EGG_DESC}">',
+        '<meta name="apple-itunes-app" content="app-id=6841160565">',
         f'<link rel="canonical" href="{EGG_URL}">',
         '<meta property="og:title" content="Good Egg Club: the egg log that is happy to see you">',
         '<meta property="og:description" content="Tap the carton to count eggs, keep a page for every hen and see who is laying. Pay once. No ads, no account.">',
@@ -121,7 +122,7 @@ EGGONOMICS = dict(
    ("Does it give health advice?", "No. It is a log. For a sick bird, ask a vet."),
   ])),
  ],
- finale=("Welcome to the Good Egg Club.", "Coming soon on the App Store. No ads and no account."),
+ finale=("Welcome to the Good Egg Club.", "Free for up to six hens. Screenshots show example data."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html")],
  legal=[],
 )
@@ -134,8 +135,9 @@ COMB_DESC = ("Combcheck is a hive log for backyard beekeepers: walk your yard on
 COMBCHECK = dict(
  name="Combcheck", live=True, appid="6841700944", dark=True,
  head=dict(
-  title="Combcheck: Beekeeping Log for Backyard Beekeepers | Couch Co-Op Studios",
+  title="Combcheck: Beekeeping Log &amp; Hive Inspection App",
   meta=[f'<meta name="description" content="{COMB_DESC}">',
+        '<meta name="apple-itunes-app" content="app-id=6841700944">',
         f'<link rel="canonical" href="{COMB_URL}">',
         '<meta property="og:title" content="Combcheck: your bee season, one visit at a time">',
         '<meta property="og:description" content="Walk your yard one hive at a time and see what to check next. No account, no ads.">',
@@ -179,3 +181,29 @@ COMBCHECK = dict(
  links=[("Support", "support.html"), ("Privacy", "privacy.html")],
  legal=["Combcheck is a record-keeping tool. It does not diagnose disease or recommend treatments."],
 )
+
+
+# Structured data for search engines and AI answer tools, built from each spec's own copy (live apps).
+import json as _json
+
+
+def _ld(spec, url, desc, cat, sub):
+    store = f"https://apps.apple.com/app/id{spec['appid']}"
+    faqs = next(b[1]["items"] for b in spec["blocks"] if b[0] == "faq")
+    org = {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}
+    items = [
+        {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": spec["name"], "applicationCategory": cat,
+         "applicationSubCategory": sub, "operatingSystem": "iOS", "url": url, "description": desc, "image": f"{url}img/icon.png",
+         "publisher": org, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+         "installUrl": store, "downloadUrl": store, "sameAs": [store]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Apps", "item": "https://couchcoopstudios.com/"},
+            {"@type": "ListItem", "position": 2, "name": spec["name"], "item": url}]},
+    ]
+    return [f'<script type="application/ld+json">{_json.dumps(x, ensure_ascii=False)}</script>' for x in items]
+
+
+EGGONOMICS["head"]["ld"] = _ld(EGGONOMICS, EGG_URL, EGG_DESC, "LifestyleApplication", "Chicken and egg tracker")
+COMBCHECK["head"]["ld"] = _ld(COMBCHECK, COMB_URL, COMB_DESC, "LifestyleApplication", "Beekeeping log")

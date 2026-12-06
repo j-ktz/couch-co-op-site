@@ -10,6 +10,7 @@ Contact: support@couchcoopstudios.com
 - [Mackro](https://couchcoopstudios.com/mackro/): A macro tracker with a squirrel named Mack who keeps score and never judges. App Store: https://apps.apple.com/app/id6771991453
 - [TankLog](https://couchcoopstudios.com/tanklog/): A free, offline journal for planted tank and shrimp keepers. Log water tests, watch the trends and know when your CO₂ drifts. App Store: https://apps.apple.com/app/id6762062161
 - [Combcheck](https://couchcoopstudios.com/combcheck/): A hive log for backyard beekeepers. Walk your yard one hive at a time and see what to check next. App Store: https://apps.apple.com/app/id6841700944
+- [Good Egg Club](https://couchcoopstudios.com/goodeggclub/): An egg and flock log for backyard chickens. Tap the carton to count, keep a page for every hen and see who is laying. App Store: https://apps.apple.com/app/id6841160565
 
 ## Coming soon (not yet available to download)
 

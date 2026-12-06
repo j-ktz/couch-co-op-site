@@ -18,14 +18,9 @@ HELLO = "hello@couchcoopstudios.com"
 TESTFLIGHT_APP = "https://apps.apple.com/app/testflight/id899247664"
 
 # Apps with a page but no card on the home page yet; the tester card needs their colors and a screen.
-UNLISTED = {"goodeggclub": dict(slug="goodeggclub", name="Good Egg Club", g="#AA0A1F", ink="#FFFFFF", live=False,
-                                screens=[("today.jpg", "Good Egg Club home with a farmyard and an egg carton (example data)")])}
+UNLISTED = {}
 
 TESTERS = [
- dict(slug="goodeggclub", link=None,
-      what="A cheerful egg and flock log for backyard chickens: tap the carton to count, keep a page for every hen and see who is laying.",
-      who="Anyone who keeps backyard chickens and would count their eggs for at least a week.",
-      ask=["Was counting eggs quick enough to do every day?", "What do you track on paper that is missing here?", "Did the widget or watch counter stay right?"]),
  dict(slug="terrabook", link=None,
       what="A care log for people who keep reptiles: log a feeding in one tap, see who is due today, and keep sheds, weights and enclosures in one place.",
       who="Anyone who keeps a snake, gecko, bearded dragon or other reptile and would log its care for a couple of weeks.",
