@@ -209,28 +209,28 @@ cc_body = f"""
 <tr><td><b>Next time</b></td><td>The one thing to look for on the next visit.</td></tr>
 </tbody></table>
 <h2>How often to inspect</h2>
-<p>Many beekeepers look in every one to two weeks while the colony is growing in spring and summer, and far less in cold weather, when opening the hive does more harm than good. Your local club, bee inspector or mentor knows what suits your climate.</p>
+<p>How often to open a hive depends on the season, your climate and the colony. Your local club, bee inspector or mentor can tell you what suits your area. Whatever the schedule, writing each visit down is what makes the next one easier.</p>
 <h2>How to count varroa mites with an alcohol wash</h2>
 <ol>
-<li>Scoop about half a cup of bees (roughly 300) from a brood frame. Make sure the queen is not on it.</li>
+<li>Collect a bee sample from a brood frame, using the sample size your mite-count kit or local guidance calls for. Make sure the queen is not on it.</li>
 <li>Put them in a jar with a mesh lid and cover them with rubbing alcohol or another wash liquid.</li>
-<li>Shake the jar for about a minute so the mites let go.</li>
+<li>Shake the jar for the time the instructions give, so the mites let go.</li>
 <li>Pour the liquid through the mesh into a white container and count the mites.</li>
-<li>Divide the mites by the bees and multiply by 100. Six mites in 300 bees is 2 mites per 100 bees.</li>
+<li>Divide the mites by the number of bees in the sample and multiply by 100. As an example of the sum only, 6 mites in a sample of 300 bees is 2 mites per 100 bees.</li>
 </ol>
-<p>The bees in the sample do not survive an alcohol wash. Some beekeepers use a sugar roll instead, which keeps the bees alive but can be less exact. Many guides treat roughly 2 to 3 mites per 100 bees as the point to act, but the right number depends on the season and your region, so check local guidance before you decide anything.</p>
+<p>The bees in the sample do not survive an alcohol wash. Some beekeepers use a sugar roll instead, which keeps the bees alive but can be less exact. When a count is high enough to act on depends on the season and your region, so check local guidance and your bee inspector before you decide anything.</p>
 <h2>Keep the numbers where you can find them</h2>
 <p>A count means little on its own. Written down with the date, it shows whether mites are climbing and whether a treatment worked. Combcheck keeps each hive's visits, mite counts and treatments in one place, with big buttons and voice notes for gloved hands.</p>
 {cta("combcheck", "Combcheck", "A hive log for backyard beekeepers: walk your yard one hive at a time, tap big buttons and see what to check next. No account, no ads, no subscription.", soon=False)}
 """
 cc_faq = [("What should I record on a hive inspection?", "Date and weather, queen or signs of her, brood pattern, stores, space, temper, mite count, anything you did and what to check next time."),
-          ("How do I do a varroa alcohol wash?", "Collect about 300 bees (half a cup) in a jar with a mesh lid, cover them with alcohol, shake for a minute, pour through the mesh and count the mites."),
-          ("How do I turn a mite count into mites per 100 bees?", "Divide the mites by the number of bees in the sample and multiply by 100. Six mites in 300 bees is 2 per 100."),
+          ("How do I do a varroa alcohol wash?", "Collect a bee sample in a jar with a mesh lid, cover it with alcohol, shake, pour the liquid through the mesh and count the mites. Use the sample size and timing in your kit's instructions or local guidance."),
+          ("How do I turn a mite count into mites per 100 bees?", "Divide the mites by the number of bees in the sample and multiply by 100. For example, 6 mites in a sample of 300 bees is 2 per 100."),
           ("Does Combcheck tell me how to treat mites?", "No. It keeps your records. Follow product labels, local rules and your bee inspector.")]
 cc_src = [("Honey Bee Health Coalition: varroa", "https://honeybeehealthcoalition.org/varroa/")]
 write("combcheck", "what-to-record-at-a-hive-inspection.html", page("combcheck", "what-to-record-at-a-hive-inspection.html", "Combcheck",
       ("#FFF9EA", "#12262A", "#4C6468", "#E8F1EF", "rgba(18,38,42,.14)", "#16424A"),
       "What to Record at a Hive Inspection (and How to Count Varroa Mites)", "A checklist of what to write down at every hive inspection, how often to inspect, and how to count varroa mites with an alcohol wash and turn it into mites per 100 bees.",
       "What to record at a hive inspection",
-      "<p><b>At every inspection, write down the date and weather, the queen or signs of her, brood pattern, stores, space, temper, your mite count, what you did and what to check next time.</b> To count varroa, wash about 300 bees in alcohol, count the mites and divide by the number of bees times 100.</p>",
+      "<p><b>At every inspection, write down the date and weather, the queen or signs of her, brood pattern, stores, space, temper, your mite count, what you did and what to check next time.</b> To count varroa, wash a bee sample in alcohol, count the mites and divide by the number of bees, times 100.</p>",
       cc_body, cc_faq, cc_src, "Combcheck is a record-keeping tool. It does not diagnose disease or recommend treatments. Follow product labels, local rules and your bee inspector.", date="2026-12-08"))
