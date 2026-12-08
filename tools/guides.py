@@ -14,7 +14,8 @@ e = lambda s: html.escape(s, quote=True)
 
 def page(slug, file, app, theme, title, desc, h1, answer_html, body_html, faq, sources, note, date="2026-10-12"):
     url = f"{SITE}/{slug}/guide/{file}"
-    og_img = {"statecount": f"{SITE}/statecount/img/og.jpg", "stashday": f"{SITE}/stashday/hero.jpg", "tabbed": f"{SITE}/tabbed/og-image.png"}[slug]
+    og_img = {"statecount": f"{SITE}/statecount/img/og.jpg", "stashday": f"{SITE}/stashday/hero.jpg", "tabbed": f"{SITE}/tabbed/og-image.png",
+              "goodeggclub": f"{SITE}/goodeggclub/img/today.jpg", "combcheck": f"{SITE}/combcheck/img/home.jpg"}[slug]
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc, "datePublished": date, "dateModified": date,
            "author": PUB, "publisher": PUB, "mainEntityOfPage": url, "image": og_img},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -152,3 +153,84 @@ write("tabbed", "find-answers-fast-open-book-electrical-exam.html", page("tabbed
       "How to find answers fast in an open-book electrical exam",
       "<p><b>Tab your code book before exam day, start every lookup from the index, and practice against a clock.</b> Most journeyman electrician exams are open book with a time limit, so the skill that matters is finding the right section quickly, not memorizing it.</p>",
       tb_body, tb_faq, [], "Tabbed is an independent study aid, not affiliated with or approved by NFPA or any licensing board. NEC® and National Electrical Code® are registered trademarks of the National Fire Protection Association, Quincy, MA. Check your own exam's rules."))
+
+
+# ---------------- Good Egg Club
+ge_body = f"""
+<h2>What to write down</h2>
+<table><thead><tr><th>Write down</th><th>Why it helps</th></tr></thead><tbody>
+<tr><td><b>Date and egg count</b></td><td>The one thing you need every day. Everything else is built from it.</td></tr>
+<tr><td><b>Which hen, when you know</b></td><td>Lets you see who is laying and who has gone quiet.</td></tr>
+<tr><td><b>Odd eggs</b> (soft shell, tiny, double yolk)</td><td>One odd egg is normal. A pattern is worth a closer look.</td></tr>
+<tr><td><b>Eggs given away, sold, eaten or broken</b></td><td>Shows what you really have left, not just what was laid.</td></tr>
+<tr><td><b>Feed and other costs</b></td><td>Lets you work out what each egg costs you.</td></tr>
+<tr><td><b>Notes</b> (molt, broody, new hens, a cold snap)</td><td>Explains dips in the count when you look back months later.</td></tr>
+</tbody></table>
+<h2>Work out your cost per egg</h2>
+<p>Add up what you spent over a stretch of time, divide by the eggs laid in that same stretch, and multiply by 12 for the cost of a dozen.</p>
+<table><thead><tr><th>Example month</th><th>Number</th></tr></thead><tbody>
+<tr><td>Feed, bedding and treats</td><td>$54.00</td></tr>
+<tr><td>Eggs laid</td><td>90</td></tr>
+<tr><td><b>Cost per egg</b> ($54.00 / 90)</td><td><b>$0.60</b></td></tr>
+<tr><td><b>Cost per dozen</b> ($0.60 x 12)</td><td><b>$7.20</b></td></tr>
+</tbody></table>
+<p>Those numbers are made up to show the sums. Yours will depend on your flock, your feed and the season. Count the month the same way every time, or the comparison means nothing.</p>
+<h2>Why the count goes up and down</h2>
+<p>Laying slows in the short days of winter, during a molt, when a hen goes broody, and as hens get older. A log turns "it feels like fewer eggs" into a line you can read, and it shows you when the numbers are back.</p>
+<h2>Keep it quick</h2>
+<p>A log you skip is no use, so make logging a five-second job: tap the egg count when you collect, and add detail only when something is odd. Good Egg Club lets you count from the Home Screen, an Apple Watch or Siri, and keeps a page for every hen.</p>
+{cta("goodeggclub", "Good Egg Club", "An egg and flock log for iPhone and Apple Watch. Tap the carton to count eggs, keep a page for every hen and see who is laying. Pay once, no ads, no account.", soon=False)}
+"""
+ge_faq = [("How often should I log eggs?", "Once a day is enough: collect, count and tap. If you collect twice, log each time or add them up first."),
+          ("Do I need to know which hen laid which egg?", "No. A flock total is a good start. Per-hen records help most when you have a few hens that look alike or you suspect one has stopped laying."),
+          ("How do I work out what an egg costs me?", "Add feed, bedding and other costs for a period, divide by the eggs laid in the same period, and multiply by 12 for a dozen."),
+          ("Is an egg log medical or veterinary advice?", "No. It is a record. If a bird looks sick, ask a vet.")]
+ge_src = [("Michigan State University Extension: why chickens stop laying eggs", "https://www.canr.msu.edu/news/why-chickens-stop-laying-eggs"),
+          ("Penn State Extension: backyard poultry", "https://extension.psu.edu/backyard-poultry")]
+write("goodeggclub", "how-to-keep-a-backyard-chicken-egg-log.html", page("goodeggclub", "how-to-keep-a-backyard-chicken-egg-log.html", "Good Egg Club",
+      ("#FFF5EB", "#46190A", "#6B4A3A", "#F9E6D2", "rgba(70,25,10,.14)", "#AA0A1F"),
+      "How to Keep a Backyard Chicken Egg Log (and Work Out Cost per Egg)", "What to write down about your flock's eggs, how to work out cost per egg and per dozen, and why the daily count rises and falls through the year.",
+      "How to keep a backyard chicken egg log",
+      "<p><b>Write down the date and the egg count every day, and add the hen, odd eggs, costs and notes when you have them.</b> Divide your costs by the eggs laid over the same stretch to get your cost per egg. A simple log also explains the dips: winter, molting, broody hens and age.</p>",
+      ge_body, ge_faq, ge_src, "Good Egg Club is a record-keeping tool. It does not give veterinary advice. Cost figures in the examples are made up.", date="2026-12-08"))
+
+# ---------------- Combcheck
+cc_body = f"""
+<h2>What to write down at every inspection</h2>
+<table><thead><tr><th>Check</th><th>What to note</th></tr></thead><tbody>
+<tr><td><b>Date, weather, time</b></td><td>Makes visits comparable, and explains a grumpy colony.</td></tr>
+<tr><td><b>Queen</b></td><td>Seen, or signs of her: fresh eggs and young larvae.</td></tr>
+<tr><td><b>Brood pattern</b></td><td>Solid and even, or spotty. How many frames of brood.</td></tr>
+<tr><td><b>Stores</b></td><td>Honey and pollen. Does the colony have enough food for the next week or two?</td></tr>
+<tr><td><b>Space</b></td><td>Room to lay and to store, or crowded and likely to swarm.</td></tr>
+<tr><td><b>Temper</b></td><td>Calm, nervous or defensive, so you can compare season to season.</td></tr>
+<tr><td><b>Mites</b></td><td>The count and how you took it.</td></tr>
+<tr><td><b>Anything you did</b></td><td>Fed, added a box, treated, moved frames, requeened.</td></tr>
+<tr><td><b>Next time</b></td><td>The one thing to look for on the next visit.</td></tr>
+</tbody></table>
+<h2>How often to inspect</h2>
+<p>Many beekeepers look in every one to two weeks while the colony is growing in spring and summer, and far less in cold weather, when opening the hive does more harm than good. Your local club, bee inspector or mentor knows what suits your climate.</p>
+<h2>How to count varroa mites with an alcohol wash</h2>
+<ol>
+<li>Scoop about half a cup of bees (roughly 300) from a brood frame. Make sure the queen is not on it.</li>
+<li>Put them in a jar with a mesh lid and cover them with rubbing alcohol or another wash liquid.</li>
+<li>Shake the jar for about a minute so the mites let go.</li>
+<li>Pour the liquid through the mesh into a white container and count the mites.</li>
+<li>Divide the mites by the bees and multiply by 100. Six mites in 300 bees is 2 mites per 100 bees.</li>
+</ol>
+<p>The bees in the sample do not survive an alcohol wash. Some beekeepers use a sugar roll instead, which keeps the bees alive but can be less exact. Many guides treat roughly 2 to 3 mites per 100 bees as the point to act, but the right number depends on the season and your region, so check local guidance before you decide anything.</p>
+<h2>Keep the numbers where you can find them</h2>
+<p>A count means little on its own. Written down with the date, it shows whether mites are climbing and whether a treatment worked. Combcheck keeps each hive's visits, mite counts and treatments in one place, with big buttons and voice notes for gloved hands.</p>
+{cta("combcheck", "Combcheck", "A hive log for backyard beekeepers: walk your yard one hive at a time, tap big buttons and see what to check next. No account, no ads, no subscription.", soon=False)}
+"""
+cc_faq = [("What should I record on a hive inspection?", "Date and weather, queen or signs of her, brood pattern, stores, space, temper, mite count, anything you did and what to check next time."),
+          ("How do I do a varroa alcohol wash?", "Collect about 300 bees (half a cup) in a jar with a mesh lid, cover them with alcohol, shake for a minute, pour through the mesh and count the mites."),
+          ("How do I turn a mite count into mites per 100 bees?", "Divide the mites by the number of bees in the sample and multiply by 100. Six mites in 300 bees is 2 per 100."),
+          ("Does Combcheck tell me how to treat mites?", "No. It keeps your records. Follow product labels, local rules and your bee inspector.")]
+cc_src = [("Honey Bee Health Coalition: varroa", "https://honeybeehealthcoalition.org/varroa/")]
+write("combcheck", "what-to-record-at-a-hive-inspection.html", page("combcheck", "what-to-record-at-a-hive-inspection.html", "Combcheck",
+      ("#FFF9EA", "#12262A", "#4C6468", "#E8F1EF", "rgba(18,38,42,.14)", "#16424A"),
+      "What to Record at a Hive Inspection (and How to Count Varroa Mites)", "A checklist of what to write down at every hive inspection, how often to inspect, and how to count varroa mites with an alcohol wash and turn it into mites per 100 bees.",
+      "What to record at a hive inspection",
+      "<p><b>At every inspection, write down the date and weather, the queen or signs of her, brood pattern, stores, space, temper, your mite count, what you did and what to check next time.</b> To count varroa, wash about 300 bees in alcohol, count the mites and divide by the number of bees times 100.</p>",
+      cc_body, cc_faq, cc_src, "Combcheck is a record-keeping tool. It does not diagnose disease or recommend treatments. Follow product labels, local rules and your bee inspector.", date="2026-12-08"))

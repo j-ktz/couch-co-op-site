@@ -120,6 +120,10 @@ EGGONOMICS = dict(
    ("Do I need an account?", "No. There is no sign-up and nothing to log in to."),
    ("Can I move to a new phone?", "Yes. Back up to a file in Settings and restore it on the new phone, or turn on iCloud sync with Pro."),
    ("Does it give health advice?", "No. It is a log. For a sick bird, ask a vet."),
+   ("Does it work on Apple Watch?", "Yes. Count eggs from your wrist, the Home Screen or Siri, and it all lands in the same log on your iPhone."),
+  ])),
+  ("guides", dict(h="Guides for backyard flocks", sub="Short, plain answers to the questions flock keepers ask.", items=[
+   ("guide/how-to-keep-a-backyard-chicken-egg-log.html", "How to keep a backyard chicken egg log", "What to write down, and how to work out your cost per egg and per dozen."),
   ])),
  ],
  finale=("Welcome to the Good Egg Club.", "Free for up to six hens. Screenshots show example data."),
@@ -175,6 +179,10 @@ COMBCHECK = dict(
    ("Does it work with no signal?", "Yes. Your records are on your phone, so there is nothing to connect to."),
    ("Can I move to a new iPhone?", "Yes. Save a backup file in Settings and restore it on the new phone."),
    ("Does it tell me how to treat mites?", "No. It keeps your records. Follow product labels, local rules and your bee inspector."),
+   ("Can I log a mite count?", "Yes. Each visit can hold a mite count, and Pro adds a mite chart that shows your treatments alongside the counts."),
+  ])),
+  ("guides", dict(h="Guides for beekeepers", sub="A checklist and a how-to, in plain words.", items=[
+   ("guide/what-to-record-at-a-hive-inspection.html", "What to record at a hive inspection", "A checklist, and how to count varroa mites with an alcohol wash."),
   ])),
  ],
  finale=("Know what to check next.", "Free for two hives. Screenshots show example data."),
