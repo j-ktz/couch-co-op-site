@@ -46,7 +46,7 @@ APPS = [
       points=["One number per paycheck that covers every bill", "A ring for each fund, so you see what is on track", "Tick off what you paid and set aside"],
       screens=[("number.jpg", "Your number: the amount to set aside this payday"), ("fund.jpg", "A single fund with progress ring and due date"), ("checklist.jpg", "Payday checklist")]),
  # One app for two trades: the user picks Electrician or Plumber at setup. Plumber screens live in /tabbed/img/plumber/.
- dict(slug="tabbed", name="Tabbed", kicker="Electrician or plumber", g="#0A84FF", ink=WHITE, live=False,
+ dict(slug="tabbed", appid="6820643299", name="Tabbed", kicker="Electrician or plumber", g="#0A84FF", ink=WHITE, live=True,
       fan="home/plumber-answer.jpg", devices=[("pad", "home/ipad-answer.webp", "An electrician answer on iPad with its NEC reference"), ("reg", "home/plumber-answer.webp", "A plumber answer on iPhone with its UPC reference")],
       line="Exam prep for journeyman electricians and plumbers. Every answer cites the code section.",
       points=["Pick electrician or plumber at setup, each with its own questions and exams", "Practice questions with the explanation and the NEC, UPC or IPC reference", "Timed lookup drills, step-by-step calcs and practice exams in your exam's format"],
@@ -72,7 +72,7 @@ APPS = [
       line="For people who run their own media server. Your Sonarr, Radarr, Lidarr and Plex servers on your Lock Screen and Home Screen. No account. Pay once.",
       points=["Widgets for what's airing, the queue and server health", "Talks only to the servers you add", "One-time purchase, no subscription"],
       screens=[("dashboard.jpg", "Dashboard with server warnings and what's playing (demo data)"), ("calendar.jpg", "Calendar of upcoming episodes and movies (demo data)")]),
- dict(slug="terrabook", name="Terrabook", g="#19B5B0", ink="#06282B", live=False,
+ dict(slug="terrabook", appid="6828543982", name="Terrabook", g="#19B5B0", ink="#06282B", live=True,
       fan="home/home.jpg", devices=[("reg", "home/home.webp", "Terrabook home with a card and a 28-day plate strip for each animal (example data)"), ("reg", "home/care.webp", "Terrabook care schedules showing what is due (example data)")],
       line="A simple care log for people who keep snakes, geckos, bearded dragons and other reptiles. Log a feeding in one tap and see who is due today. No ads, no account.",
       points=["Ate or refused in one tap", "A 28-day strip for each animal, drawn like belly plates", "Everything stays on your iPhone"],

@@ -188,7 +188,7 @@ TABBED_PRICING = ('<section class="sec" id="pricing"><div class="wrap center"><h
  + _plan("Free", "$0", "Electrician or plumber", ["10 questions a day with explanations", "The drills", "A 25-question diagnostic", "A 10-question sample exam"])
  + _plan("Electrician Exam Pass", "$29.99", "One time, per NEC edition (2023 or 2026)", ["Unlocks everything for that edition", "Full practice exams", "No subscription"], hl=True)
  + _plan("Plumber Exam Pass", "$29.99", "One time, covers both the UPC and the IPC", ["Unlocks everything for both codes", "Full practice exams", "No subscription"], hl=True, style=PL_VARS)
- + '</div><p class="fine" style="margin:26px auto 0">Coming soon to the App Store. Exam Passes are one-time in-app purchases through Apple. Prices in US dollars.</p></div></section>')
+ + '</div><p class="fine" style="margin:26px auto 0">Exam Passes are one-time in-app purchases through Apple. Prices in US dollars.</p></div></section>')
 
 
 def _head():
@@ -210,10 +210,10 @@ TRADES = ('<div class="trades" aria-label="Pick your trade">'
           f'<a class="trade" href="#plumber" style="--t:{PL_A}"><i>{DROP}</i><span>Plumber <small>UPC and IPC</small></span></a></div>')
 
 TABBED = dict(
- name="Tabbed", navname="Tabbed", live=False, head=_head(),
+ name="Tabbed", navname="Tabbed", live=True, appid="6820643299", head=_head(),
  bg="#EEF3FF", a=EL_A, ink=WHITE, a2="#FFC233", a3="#FF6B4A", band="#0B1F44",
  nav=[("Electrician", "#electrician"), ("Plumber", "#plumber"), ("Pricing", "#pricing"), ("FAQ", "#faq")],
- status="Coming soon",
+ status="Electrician and plumber exam prep",
  h1=["Exam prep for journeyman", "electricians and plumbers."],
  hero_extra=TRADES,
  lede="Every answer cites the code section. Pick your trade at setup, then drill the lookups, work the calcs and sit the timed exam. All offline.",
@@ -228,7 +228,7 @@ TABBED = dict(
   ("faq", dict(items=faq("tabbed"), after='<p class="fine" style="margin:26px auto 0">Guide: <a href="guide/find-answers-fast-open-book-electrical-exam.html">How to find answers fast in an open-book electrical exam</a></p>')),
   ("more", C["tabbed"]["more"]),
  ],
- finale=("Know where it lives.", "Coming soon to the App Store. Electrician or plumber, free to start, pay once for your Exam Pass."),
+ finale=("Know where it lives.", "Electrician or plumber, free to start, pay once for your Exam Pass."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Open-book guide", "guide/find-answers-fast-open-book-electrical-exam.html")],
  legal=["Tabbed is an independent study aid. It is not affiliated with, endorsed by, or sponsored by NFPA, IAPMO, the International Code Council (ICC), IBEW, NECA, PSI, Prometric, Pearson VUE, TDLR, or any state licensing board, and not reviewed or approved by them. "
         "NEC® and National Electrical Code® are registered trademarks of the National Fire Protection Association, Quincy, MA. Uniform Plumbing Code is a trademark of IAPMO, and International Plumbing Code and International Fuel Gas Code are trademarks of the International Code Council, used here only to describe the codes covered. "
@@ -489,7 +489,7 @@ POCKETARR = dict(
 
 
 SHEDDAY = dict(
- name="Terrabook", live=False, soon="Coming soon on the App Store",
+ name="Terrabook", live=True, appid="6828543982",
  bg="#E9F4F4", bg2="#D6EBEB", a="#19B5B0", ink="#06282B", a2="#B85F0C", a3="#F2B84B", band="#0C2F33",
  nav=[("What it does", "#what"), ("Pricing", "#pricing")],
  status="A care log for reptile keepers",
@@ -527,7 +527,7 @@ SHEDDAY = dict(
    ("Is it a subscription?", "You choose. Pro is $14.99 a year with a 7-day free trial, or $24.99 once. The free plan covers two animals with no time limit."),
   ])),
  ],
- finale=("Know who's due.", "Coming soon on the App Store. Screenshots show example animals."),
+ finale=("Know who's due.", "Free for two animals. Screenshots show example animals."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Terms", "terms.html")],
  legal=["Terrabook is a log, not a veterinarian. It never gives care or medical advice."],
 )

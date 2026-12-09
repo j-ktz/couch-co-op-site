@@ -213,6 +213,14 @@ def page(slug, s):
     # A spec can bring its own head (title, share tags, structured data) when the page itself changes,
     # as Tabbed did when the two trades merged. Otherwise the saved legacy head is kept.
     L = s.get("head") or legacy(slug)
+    if s["live"] and s.get("appid"):
+        L = dict(L)
+        store = f"https://apps.apple.com/app/id{s['appid']}"
+        if not any('name="apple-itunes-app"' in m for m in L["meta"]):
+            L["meta"] = list(L["meta"]) + [f'<meta name="apple-itunes-app" content="app-id={s["appid"]}">']
+        def _inst(x):
+            return x if "installUrl" in x else x.replace('"@type": "SoftwareApplication"', '"@type": "SoftwareApplication", "installUrl": "%s", "downloadUrl": "%s", "sameAs": ["%s"]' % (store, store, store), 1)
+        L["ld"] = [_inst(x) if '"@type": "SoftwareApplication"' in x else x for x in L["ld"]]
     ink = s["ink"]
     af = fill(s["a"], ink)
     vars_ = (f'--bg:{s["bg"]};--bg2:{s.get("bg2", _mix(s["bg"], s["a"], .07))};--a:{s["a"]};--af:{af};--ai:{ink};'

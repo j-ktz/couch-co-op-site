@@ -142,7 +142,7 @@ tb_body = f"""
 <p>Divide your exam's time limit by its number of questions. That's your average time per question. Practice lookups until most take less than that, and skip anything that's eating your time. You can come back to it at the end.</p>
 <h2>5. For calculations, write the reference first</h2>
 <p>Before doing the math, note the section or table you're using. It keeps you from mixing up tables, and it lets you check your work quickly if time allows.</p>
-{cta("tabbed", "Tabbed", "Journeyman exam prep for electricians and plumbers. Timed lookup drills for your own tabbed code book, practice questions that cite the code section, and exams in your state's format.")}
+{cta("tabbed", "Tabbed", "Journeyman exam prep for electricians and plumbers. Timed lookup drills for your own tabbed code book, practice questions that cite the code section, and exams in your state's format.", soon=False)}
 """
 tb_faq = [("Are journeyman electrician exams open book?", "Many are, but not all, and the rules on tabs and notes vary. Check your state's candidate handbook."),
           ("What should I tab in the NEC?", "Most people tab the articles they use most (definitions, branch circuits and load calculations, services, overcurrent protection, grounding and bonding, wiring methods and conductors, motors, transformers) plus the Chapter 9 tables and Annex C."),

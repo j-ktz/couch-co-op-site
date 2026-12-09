@@ -21,10 +21,6 @@ TESTFLIGHT_APP = "https://apps.apple.com/app/testflight/id899247664"
 UNLISTED = {}
 
 TESTERS = [
- dict(slug="terrabook", link=None,
-      what="A care log for people who keep reptiles: log a feeding in one tap, see who is due today, and keep sheds, weights and enclosures in one place.",
-      who="Anyone who keeps a snake, gecko, bearded dragon or other reptile and would log its care for a couple of weeks.",
-      ask=["Was logging a feeding quick enough to do every time?", "Did the 28-day strip make sense at a glance?", "What do you track on paper that is missing here?"]),
  dict(slug="sitout", link=None,
       what="Runs a pickleball round robin from one phone: fair sit-outs, rotating partners, two-tap scoring and standings at the end of the night.",
       who="Whoever organizes open play, a ladder or a weekly round robin. Players never need the app; only the organizer holds the phone.",
@@ -37,10 +33,6 @@ TESTERS = [
       what="Keeps a day-by-day record of which state or country you're in and warns you before a limit you set, like 183 days. Your location never leaves your phone.",
       who="Snowbirds, remote workers and second-home owners who split the year between places and need to count the days.",
       ask=["Did it log the right place each day?", "Did battery use look normal over a week?", "Was anything about permissions, limits or the report unclear?"]),
- dict(slug="tabbed", link=None,
-      what="Exam prep for the journeyman electrician or plumber license. Pick your trade at setup, then get daily questions with explanations, calculation and code lookup drills, and timed practice exams.",
-      who="Electrical and plumbing apprentices getting ready for the journeyman exam, and the journeymen and instructors who help them. Tell us which trade you're studying.",
-      ask=["Any answer you think is wrong (tell us the code section)", "Any explanation that didn't help", "Anything that slowed your studying down"]),
  dict(slug="fantasyqueens", link=None,
       what="Fantasy leagues for a Drag Race watch party: pick your queens, vote on the rules, call the lip sync and see who leads after every episode.",
       who="Watch-party groups of three or more friends who already gather for each episode.",

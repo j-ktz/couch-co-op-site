@@ -122,7 +122,7 @@ C["stashday"] = dict(
 # One app, two trades (merged 2026-10-20, plan in the vault: tabbed-merge-plan-2026-10-20).
 # The user picks Electrician or Plumber at setup. Each trade has its own questions, exams and Exam Pass.
 C["tabbed"] = dict(
- name="Tabbed: Electrician & Plumber", short="Tabbed", category="EducationalApplication", sub="Exam prep", live=False, os="iOS",
+ name="Tabbed: Electrician & Plumber", short="Tabbed", category="EducationalApplication", sub="Exam prep", live=True, appid="6820643299", os="iOS",
  title="Tabbed: Electrician and Plumber Exam Prep for iPhone",
  desc="Journeyman exam prep for electricians and plumbers. Every answer cites the code section. Lookup drills, step-by-step calcs and exams in your format. Pay once.",
  og_title="Tabbed: know the answer, know where it lives",
