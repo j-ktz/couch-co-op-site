@@ -80,7 +80,7 @@ sc_body = f"""
 <p>There are other exceptions (for example, some commuters from Canada or Mexico, and certain visa holders for the IRS test), so check the exact rule that applies to you.</p>
 <h2>Why a day-by-day record matters</h2>
 <p>If a tax department asks where you were, you're the one who has to show it, and memory doesn't hold up well a year later. Practitioners commonly point to records like receipts, calendars and phone location history. A record kept as you go, with where each entry came from, is easier to stand behind than one rebuilt from a credit card statement.</p>
-{cta("statecount", "Statecount", "Keeps a private, day-by-day record of the state or country you were in, with alerts before a limit you set. Your location never leaves your phone.")}
+{cta("statecount", "Statecount", "Keeps a private, day-by-day record of the state or country you were in, with alerts before a limit you set. Your location never leaves your phone.", soon=False)}
 """
 sc_faq = [("Does part of a day count as a day?", "Under many state rules, yes. New York's tax department says any part of a day is a day for its residency count. The IRS treats you as present on any day you are physically in the US, with some exceptions."),
           ("Is the 183-day rule the same in every state?", "No. Each state sets its own test, and the federal substantial presence test is a separate rule with its own weighted formula."),

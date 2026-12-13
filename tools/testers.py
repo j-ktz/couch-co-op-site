@@ -29,10 +29,6 @@ TESTERS = [
       what="Turns the bills you pay once in a while (insurance, gifts, car registration, annual subscriptions) into one amount to set aside each payday.",
       who="Anyone who budgets by paycheck and keeps getting surprised by the bills that don't come every month.",
       ask=["Did the per-paycheck amount make sense for your real bills?", "Was any step of setup confusing?", "Which fund or bill type was missing?"]),
- dict(slug="statecount", link=None,
-      what="Keeps a day-by-day record of which state or country you're in and warns you before a limit you set, like 183 days. Your location never leaves your phone.",
-      who="Snowbirds, remote workers and second-home owners who split the year between places and need to count the days.",
-      ask=["Did it log the right place each day?", "Did battery use look normal over a week?", "Was anything about permissions, limits or the report unclear?"]),
  dict(slug="fantasyqueens", link=None,
       what="Fantasy leagues for a Drag Race watch party: pick your queens, vote on the rules, call the lip sync and see who leads after every episode.",
       who="Watch-party groups of three or more friends who already gather for each episode.",
@@ -45,10 +41,6 @@ TESTERS = [
       what="A macro tracker with a squirrel coach. Log food by photo, description, barcode or search, and see protein, carbs, fat and fiber add up. This beta is the 2.2 update.",
       who="Anyone who already counts macros or calories, or wants to start, and would log for at least a week.",
       ask=["Which way of logging did you use most, and was it fast?", "Did any food come back with the wrong numbers?", "Did the widgets and reminders help or get in the way?"]),
- dict(slug="pocketarr", link=None,
-      what="Lock Screen and Home Screen widgets for the Sonarr, Radarr, Lidarr and Plex servers you already run: what's airing, how the queue is moving, and whether a server needs attention.",
-      who="People who run their own media server at home and check on it from their phone. You need your own server (there's also a demo mode).",
-      ask=["Did it find and connect to your servers easily?", "Did the widgets stay current through the day?", "What would you check that it doesn't show yet?"]),
 ]
 
 CSS = r'''

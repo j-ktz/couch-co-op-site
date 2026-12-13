@@ -444,7 +444,7 @@ SITOUT = dict(
 
 
 POCKETARR = dict(
- name="Pocketarr", live=False, soon="Coming soon on the App Store",
+ name="Pocketarr", live=True, appid="6821764126",
  bg="#EEF0FA", bg2="#E2E5F6", a="#2DD4BF", ink=NAVY, a2="#2E2A8A", a3="#7C6CF0", band="#0F1020",
  nav=[("What it shows", "#what"), ("Pricing", "#pricing")],
  status="Home media widgets",
@@ -482,7 +482,7 @@ POCKETARR = dict(
    ("Is it a subscription?", "No. Pro is a one-time $14.99 with a 7-day free trial, and Family Sharing is included."),
   ])),
  ],
- finale=("Your server, at a glance.", "Coming soon on the App Store. Screenshots show the demo mode's sample servers."),
+ finale=("Your server, at a glance.", "Screenshots show the demo mode's sample servers."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html")],
  legal=["Sonarr, Radarr and Lidarr are independent open-source projects, and Plex is a trademark of Plex, Inc. Pocketarr isn't affiliated with or endorsed by any of them."],
 )

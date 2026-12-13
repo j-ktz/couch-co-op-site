@@ -174,7 +174,7 @@ C["fantasyqueens"] = dict(
 )
 
 C["statecount"] = dict(
- name="Statecount: Residency Tracker", short="Statecount", category="FinanceApplication", sub="Residency day counter", live=False, os="iOS",
+ name="Statecount: Residency Tracker", short="Statecount", category="FinanceApplication", sub="Residency day counter", live=True, appid="6821782363", os="iOS",
  title="Statecount: 183-Day Residency Tracker for iPhone",
  desc="A private, day-by-day record of which state or country you were in, with alerts before a day limit like 183 days. Your location never leaves your phone.",
  og_title="Statecount: count your days in every state, privately",
@@ -186,7 +186,7 @@ C["statecount"] = dict(
         ("Keep the record", "Every day, with where the entry came from, ready to export as a PDF and CSV for your tax professional.")],
  plans=[("Free", "$0", "forever", ["Log each day by hand", "One limit", "The current year"], False),
         ("Statecount Pro", "$29.99/yr", "or $59.99 once. 7 days free on the yearly plan.", ["Automatic logging in the background", "As many limits as you need", "Every year, all your history", "Widgets and alerts"], True)],
- fine="Coming soon to the App Store. The yearly plan renews automatically unless canceled at least 24 hours before the end of the period, managed in Settings, then your name, then Subscriptions. Prices shown in US dollars.",
+ fine="The yearly plan renews automatically unless canceled at least 24 hours before the end of the period, managed in Settings, then your name, then Subscriptions. Prices shown in US dollars.",
  guide=("guide/how-the-183-day-rule-counts-a-day.html", "How the 183-day rule counts a day"),
  faq=[("How does Statecount know which state I'm in?", "Your iPhone's location is matched, on the phone, against map boundaries built into the app (US Census and Natural Earth data). The app makes no network calls of its own."),
       ("Does my location leave my phone?", "No. There's no account, no server and no analytics, and the App Store privacy label is Data Not Collected. If you turn on iCloud sync, your days sync through your own private iCloud."),

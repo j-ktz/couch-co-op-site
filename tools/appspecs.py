@@ -357,10 +357,10 @@ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();io.di
 '''
 
 STATECOUNT = dict(
- name="Statecount", live=False,
+ name="Statecount", live=True, appid="6821782363",
  bg="#EEF3FB", bg2="#E1E9F7", a="#4A8FD6", ink=NAVY, a2="#F08A3C", a3="#3BB273", band="#0D2A4F",
  nav=[("How it works", "#how"), ("Pricing", "#pricing")],
- status="Coming soon",
+ status="A residency day counter",
  h1=["Count your days", "in every state."],
  lede="If you split your year between places, Statecount keeps a day-by-day record of where you were, and warns you before you reach a day limit you set, like 183 days.",
  note="iPhone. No account, no servers, no analytics.",
@@ -388,7 +388,7 @@ STATECOUNT = dict(
   ("faq", dict(items=faq("statecount"), after='<p class="fine" style="margin:26px auto 0">Guide: <a href="guide/how-the-183-day-rule-counts-a-day.html">How the 183-day rule counts a day</a></p>')),
   ("more", C["statecount"]["more"]),
  ],
- finale=("Know your days.", "Coming soon to the App Store. Screenshots show example data."),
+ finale=("Know your days.", "Screenshots show example data."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("183-day rule guide", "guide/how-the-183-day-rule-counts-a-day.html")],
  legal=["Statecount keeps records. It is not tax or legal advice."],
 )
