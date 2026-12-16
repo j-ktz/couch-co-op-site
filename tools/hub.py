@@ -235,7 +235,7 @@ img{max-width:100%;height:auto}
 h1{font:800 clamp(2.6rem,5.4vw,4.6rem)/.98 var(--disp);letter-spacing:-.045em;margin:0 0 20px;text-wrap:balance}
 .lede{font-size:1.2rem;color:var(--soft);max-width:28em;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:99px;background:var(--cobalt);color:#fff;box-shadow:0 12px 24px -12px rgba(24,87,225,.8);transition:transform .2s,background .2s}
+.btn{display:inline-block;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:99px;background:var(--cobalt);color:#fff;box-shadow:0 12px 24px -12px rgba(24,87,225,.8);transition:transform .2s,background .2s}
 .btn:hover{background:var(--deep);transform:translateY(-1px)}
 .btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(11,26,74,.22)}
 .btn.alt:hover{background:var(--mist)}
@@ -415,6 +415,7 @@ footer nav a:hover{color:var(--cobalt)}
   .sky{height:900px}
   .fnum{font-size:3.4rem}.fact .fv{height:130px}
   .help{padding:28px 24px}
+  .help .btn{display:block;text-align:center;padding:14px 16px;font-size:.9rem;line-height:1.3}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
