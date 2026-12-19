@@ -234,3 +234,65 @@ write("combcheck", "what-to-record-at-a-hive-inspection.html", page("combcheck",
       "What to record at a hive inspection",
       "<p><b>At every inspection, write down the date and weather, the queen or signs of her, brood pattern, stores, space, temper, your mite count, what you did and what to check next time.</b> To count varroa, wash a bee sample in alcohol, count the mites and divide by the number of bees, times 100.</p>",
       cc_body, cc_faq, cc_src, "Combcheck is a record-keeping tool. It does not diagnose disease or recommend treatments. Follow product labels, local rules and your bee inspector.", date="2026-12-08"))
+
+# ---------------- Statecount: tax-season guides (2026-12-19)
+SC_THEME = ("#FFFFFF", "#1C1C1E", "#5F6368", "#EEF3F9", "rgba(0,0,0,.10)", "#1E5799")
+SC_NOTE = "Statecount keeps records. It is not tax or legal advice. Rules change and have exceptions: confirm with a tax professional."
+SC_CTA = cta("statecount", "Statecount", "Keeps a private, day-by-day record of the state or country you were in, with alerts before a limit you set. Your location never leaves your phone.", soon=False)
+
+rec_body = f"""
+<h2>Why the record is on you</h2>
+<p>In a New York statutory residency audit, the day count is a central question, and the taxpayer is the one expected to show where they were. New York's Nonresident Audit Guidelines describe how auditors review a day count and the records behind it. Other states with day-count tests work in a similar way.</p>
+<h2>Records commonly used to back up a day count</h2>
+<table><thead><tr><th>Record</th><th>What it shows</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td>Credit and debit card statements</td><td>Where you bought something, and when</td><td>Days with no purchases leave gaps</td></tr>
+<tr><td>Phone records and location history</td><td>Where your phone was</td><td>Hard to pull up a year later if you didn't keep it</td></tr>
+<tr><td>Travel records (flights, tolls, train tickets)</td><td>When you moved between places</td><td>Only cover travel days</td></tr>
+<tr><td>Calendars and diaries</td><td>Your plans, written at the time</td><td>Plans change; a note made later carries less weight</td></tr>
+<tr><td>Medical, gym and work records</td><td>Where you were for an appointment or a shift</td><td>Scattered across many places</td></tr>
+</tbody></table>
+<h2>What makes a record easier to stand behind</h2>
+<ul>
+<li><b>Kept as you go.</b> A log written on the day is more believable than one rebuilt from statements months later.</li>
+<li><b>Every day covered.</b> Gaps are where questions start, so fill them while you still remember.</li>
+<li><b>Shows where each entry came from.</b> An automatic location entry and a hand-typed fix are different kinds of evidence. Keep them labeled.</li>
+<li><b>Backed by something else.</b> A day log works best next to the receipts, tickets and statements that support it.</li>
+</ul>
+{SC_CTA}
+"""
+rec_faq = [("What records show where I was on a given day?", "Commonly used records include card statements, phone records and location history, travel tickets and tolls, calendars kept at the time, and medical or work records."),
+           ("Is a spreadsheet enough?", "It depends on how it was made. A log kept day by day, with supporting records, is easier to stand behind than one rebuilt later. A tax professional can tell you what your state expects."),
+           ("Does Statecount send my location anywhere?", "No. Statecount works out the state or country on your phone and has no account or servers. Its App Store privacy label is Data Not Collected.")]
+rec_src = [("New York State: Nonresident Audit Guidelines (2021)", "https://www.tax.ny.gov/pdf/2021/misc/nonresident-audit-guidelines-2021.pdf"),
+           ("New York State: definitions of resident, nonresident and part-year resident", "https://www.tax.ny.gov/pit/file/pit_definitions.htm")]
+write("statecount", "records-that-prove-where-you-were.html", page("statecount", "records-that-prove-where-you-were.html", "Statecount", SC_THEME,
+      "What Records Prove Where You Were? (Residency Day Counts)", "If a state asks you to back up a day count, these are the records commonly used, what each one shows, and what makes a day-by-day log easier to stand behind.",
+      "What records prove where you were for a residency day count",
+      "<p><b>The records most often used to back up a day count are card statements, phone and location records, travel tickets and tolls, and a calendar or log kept at the time.</b> A log kept day by day, with supporting records, is easier to stand behind than one rebuilt months later. Ask a tax professional what your state expects.</p>",
+      rec_body, rec_faq, rec_src, SC_NOTE, date="2026-12-19"))
+
+sch_body = f"""
+<h2>The rule in one line</h2>
+<p>Visitors who don't need a long-stay visa can spend up to <b>90 days in any 180-day period</b> in the Schengen area. It's a rolling window: on any given day, look back 180 days and count the days you were in the Schengen area. That count can't go over 90.</p>
+<h2>How the days are counted</h2>
+<table><thead><tr><th>Situation</th><th>How it counts</th></tr></thead><tbody>
+<tr><td>The day you arrive</td><td>Counts as a day of stay</td></tr>
+<tr><td>The day you leave</td><td>Also counts as a day of stay</td></tr>
+<tr><td>Moving between two Schengen countries</td><td>One shared count: France, Spain and Germany all add to the same 90</td></tr>
+<tr><td>Days in a non-Schengen country (for example, Ireland)</td><td>Don't count toward the 90</td></tr>
+</tbody></table>
+<h2>Example</h2>
+<p>You spend 60 days in France and Italy, leave for a month, then come back. On the day you return, count your Schengen days in the 180 days before. If it's 60, you have 30 left, and older days drop out of the window as time passes.</p>
+<p>The European Commission runs an official short-stay calculator for checking a past or planned trip. Since the EU's Entry/Exit System started in October 2025, entries and exits are also recorded electronically at the border.</p>
+{SC_CTA}
+"""
+sch_faq = [("Do the arrival and departure days count?", "Yes. Under the Schengen rules, the day you enter and the day you leave both count as days of stay."),
+           ("Does the 90-day count reset every 180 days?", "No. It's a rolling window. On any day, you look back over the previous 180 days, so older days drop out one at a time."),
+           ("Does Statecount check the Schengen rule for me?", "Statecount records the country you were in each day and counts days against a limit you set. It doesn't decide which rules apply to you.")]
+sch_src = [("European Commission: Short-stay calculator", "https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en"),
+           ("European Commission: Short-stay calculator user manual (PDF)", "https://home-affairs.ec.europa.eu/system/files/2020-09/short_stay_schengen_calculator_user_manual_en.pdf")]
+write("statecount", "schengen-90-180-rule-how-to-count-days.html", page("statecount", "schengen-90-180-rule-how-to-count-days.html", "Statecount", SC_THEME,
+      "Schengen 90/180 Rule: How to Count Your Days", "Visitors can spend 90 days in any 180-day period in the Schengen area. Here's how the rolling window works, why arrival and departure days both count, and an example.",
+      "The Schengen 90/180 rule: how to count your days",
+      "<p><b>You can stay up to 90 days in any 180-day period in the Schengen area, and both the day you arrive and the day you leave count.</b> It's a rolling window, so on any day you look back 180 days and add up your Schengen days. Check your own case with the official EU calculator.</p>",
+      sch_body, sch_faq, sch_src, "Statecount keeps records. It is not legal or immigration advice. Rules change and have exceptions: check with the official sources.", date="2026-12-19"))
