@@ -30,7 +30,7 @@
   <h1 id="dh1">Privacy Policy</h1>
 </div></header>
 <div class="doc"><div class="wrap"><article class="prose"><!--cc:content-->
-<p class="updated">Last updated: October 12, 2026 (Mackro 2.x)</p>
+<p class="updated">Last updated: December 23, 2026 (Mackro 2.x)</p>
 
     <p>Mackro ("the App") is built to respect your privacy. This policy explains what data the App uses, what leaves your device, and who handles it. It's written in plain English on purpose.</p>
 
@@ -38,7 +38,8 @@
     <ul>
       <li>No accounts. Mackro never asks for your name, email, or password.</li>
       <li>Your food log lives on your device and in your own iCloud. We can't see it.</li>
-      <li>If you use AI logging (Mackro Pro), the meal description or photo you submit is sent to Anthropic's Claude API to estimate macros.</li>
+      <li>If you use AI logging (Mackro Pro), what you submit (a meal description, a photo with any note you add, or a recipe's ingredients) is sent to Anthropic's Claude API to estimate macros.</li>
+      <li>Food search and barcode lookups go straight from your device to two public food databases, USDA FoodData Central and Open Food Facts.</li>
       <li>We use anonymous product analytics (PostHog) to understand app usage, such as how often the upgrade screen is opened. It never includes your food, health, or weight data.</li>
       <li>Subscriptions are handled by Apple, with RevenueCat checking subscription status.</li>
       <li>No advertising, no ad tracking, no data sales.</li>
@@ -60,19 +61,32 @@
     <p>If you turn on "Show glucose with my meals" (version 2.2 and later), Mackro reads blood glucose readings from Apple Health on your device to show them next to the meals you log. Glucose readings never leave your device: they are not sent to us, to the AI that estimates meals, or to anyone else, and they are never used for advertising. Mackro does not write glucose to Apple Health, and it does not give medical or dosing advice. You can turn this off at any time in Settings, and remove Mackro's access in the Health app.</p>
 
     <h2>AI logging (Mackro Pro)</h2>
-    <p>When you tap to estimate macros on the Describe or Photo tab, dictate a meal from Apple Watch, or use voice logging, the App sends exactly one of the following:</p>
+    <p>When you tap to estimate macros on the Describe or Photo tab, dictate a meal from Apple Watch, or use voice logging, or when you import a recipe or ask Mack to fix an estimate, the App sends only what that estimate needs:</p>
     <ul>
-      <li>the meal description text you typed or dictated, or</li>
-      <li>the photo you chose, resized to at most 1024 pixels and re-encoded as JPEG.</li>
+      <li><strong>Describe, voice, Siri and Apple Watch:</strong> the meal description you typed or dictated. On Describe and Apple Watch, any notes you asked Mack to remember about those foods are added to it.</li>
+      <li><strong>Photo:</strong> the photo you chose, resized to at most 1024 pixels and re-encoded as JPEG, plus the note if you typed one.</li>
+      <li><strong>Recipe:</strong> the recipe's name, number of servings and ingredient list.</li>
+      <li><strong>Fix it:</strong> the estimated foods and what you asked to change.</li>
     </ul>
+    <p>Each request also includes your app language, so the answer comes back in it.</p>
     <p>The request goes to our proxy server (a Cloudflare Worker), which forwards it to Anthropic's Claude API and returns the estimate. The proxy:</p>
     <ul>
-      <li>sees your IP address, which it uses only for rate limiting and does not store;</li>
-      <li>receives the anonymous subscription ID that RevenueCat assigned to your install, used only to confirm you have Mackro Pro;</li>
+      <li>sees your IP address, which it uses only to limit how many requests can be made;</li>
+      <li>receives the anonymous subscription ID that RevenueCat assigned to your install, used to confirm you have Mackro Pro and to count your requests;</li>
+      <li>keeps a daily request count tied to that anonymous ID (or to your IP address if there is no ID), so the daily limit works;</li>
       <li>does not store your meal text or photos.</li>
     </ul>
     <p>Anthropic processes the request under its commercial API terms. It doesn't use API data to train its models, and it keeps API data only for a limited period for trust and safety (see <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic's privacy policy</a>). AI logging is capped at 30 requests per day.</p>
     <p>Voice is converted to text by Apple's Speech framework. Depending on your device and iOS settings, Apple may use its servers for transcription (see <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's privacy policy</a>). Only the resulting text, never audio, is sent for analysis.</p>
+
+    <h2>Food search, barcodes and recipe links</h2>
+    <p>These work without an account and go straight from your device to the service, not through us:</p>
+    <ul>
+      <li><strong>USDA FoodData Central</strong> (a US government food database) receives the words you search for, or the barcode number you scan.</li>
+      <li><strong>Open Food Facts</strong> (a public food database) receives the barcode number you scan.</li>
+      <li><strong>Recipe websites:</strong> when you paste a recipe link, your device loads that page to read the recipe, as a web browser would.</li>
+    </ul>
+    <p>Like any website, each of these services sees your device's IP address. Your food log, targets and Health data are never sent to them. Their own privacy policies apply.</p>
 
     <h2>Subscriptions (RevenueCat)</h2>
     <p>Purchases are made through Apple and are subject to Apple's terms. To know whether you have Mackro Pro, the App uses <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat</a>, which receives an anonymous app-user ID, your purchase and subscription history from Apple, and basic device and app information (such as OS version, app version, and country/storefront). It isn't linked to your name or email.</p>
