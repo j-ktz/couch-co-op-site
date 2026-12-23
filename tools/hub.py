@@ -46,6 +46,8 @@ APPS = [
  dict(slug="stashday", name="Stashday", g="#34C79A", ink=NAVY, live=False,
       fan="home/fund.jpg", devices=[("pad", "home/ipad-home.webp", "Stashday on iPad: the payday number beside a bill"), ("reg", "home/fund.webp", "A fund with its progress ring on iPhone")],
       line="Tells you exactly what to set aside each payday so the irregular bills stop being a surprise.",
+      free='''
+        <p class="free">Free on our site: <a href="/stashday/pick-3/">savings goal calculator</a> and <a href="/stashday/guide/3-paycheck-months-2027.html">3-paycheck months in 2027</a></p>''',
       points=["One number per paycheck that covers every bill", "A ring for each fund, so you see what is on track", "Tick off what you paid and set aside"],
       screens=[("number.jpg", "Your number: the amount to set aside this payday"), ("fund.jpg", "A single fund with progress ring and due date"), ("checklist.jpg", "Payday checklist")]),
  # One app for two trades: the user picks Electrician or Plumber at setup. Plumber screens live in /tabbed/img/plumber/.
@@ -203,7 +205,7 @@ def section(a, flip):
         <div class="head"><img src="/{s}/img/icon.png" alt="" width="72" height="72" loading="lazy"><div><h2 id="{s}-h">{e(a["name"])}</h2>{tag}{kick(a)}</div></div>
         <p class="line">{e(a["line"])}</p>
         <ul>{pts}</ul>
-        <div class="acts"><a class="go" href="/{s}/">See {e(a["name"])}</a>{store(a)}</div>
+        <div class="acts"><a class="go" href="/{s}/">See {e(a["name"])}</a>{store(a)}</div>{a.get("free", "")}
       </div>
       <div class="shots">{phones}</div>
     </section>'''
@@ -322,6 +324,7 @@ h2{font:800 clamp(1.9rem,3.6vw,2.7rem)/1.02 var(--disp);letter-spacing:-.04em;ma
 .go{display:inline-block;font-weight:700;text-decoration:none;color:var(--gi);background:var(--gf);padding:13px 24px;border-radius:99px;box-shadow:0 12px 24px -14px var(--g),inset 0 0 0 1px rgba(11,26,74,.12);transition:transform .2s,filter .2s}
 .go:hover{transform:translateY(-1px);filter:saturate(1.1)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.free{margin:16px 0 0;color:var(--soft)}.free a{white-space:nowrap;color:var(--ink);font-weight:700;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:3px}
 .store{display:inline-block;line-height:0;border-radius:10px;transition:transform .2s}
 .store:hover{transform:translateY(-1px)}
 .store img{display:block;width:135px;height:45px}
