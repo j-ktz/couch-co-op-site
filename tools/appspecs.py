@@ -53,6 +53,11 @@ MVN_PLAY = '''<section class="sec demo" id="play"><div class="wrap"><div class="
   <div class="mh-conf" id="mhConf" aria-hidden="true"></div>
 </div></div></div></section>'''
 
+# The New Year's Eve section is seasonal. Its script removes it after January 2, 2027,
+# so the page never shows a stale holiday (delete this block and its entry in
+# MVN["blocks"] at the next rebuild after that date).
+MVN_NYE = '''<section class="band" id="nye" style="--band:#3B1470"><div class="blob b1" data-speed=".12" aria-hidden="true"></div><div class="blob b2" data-speed="-.1" aria-hidden="true"></div><div class="wrap"><h2>Hosting New Year's Eve?</h2><p class="sub">Run a Video of the Year Night. It is free: the host uses the free Wildcard theme and everyone else joins with the code. All you add is one rule, said out loud.</p><div class="bandgrid" style="margin-top:36px"><ol><li>Host a Night on <b>Wildcard</b> and read out the 5-letter code.</li><li>Say the rule: everyone brings <b>their music video of the year</b>.</li><li>Mirror the host's iPhone to the TV, then watch and rate each pick together.</li><li>Start the last round before midnight and crown the winner at the countdown.</li></ol><p class="tvcatch">Want a second round? Tap Another round and change the rule: the video you will still be playing next December, or the one you would happily never hear again.</p></div><div class="cta" style="margin-top:32px"><a class="badge" href="https://apps.apple.com/app/id6811704618" aria-label="Download Music Video Night on the App Store"><img src="/assets/app-store-badge.svg" alt="" width="162" height="54"></a></div></div><script>if(Date.now()>Date.UTC(2027,0,3,12)){var n=document.getElementById("nye");if(n)n.remove()}</script></section>'''
+
 APPSTORE_MVN = '<a href="https://apps.apple.com/app/id6811704618">Get the app from the App Store</a>'
 
 MVN = dict(
@@ -67,6 +72,7 @@ MVN = dict(
  trust=["Free to join, always", "No accounts, no login", "No server, no data collected", "Plays on your TV"],
  css=MVN_CSS, keep_js="legacy",
  blocks=[
+  ("raw", MVN_NYE),
   ("raw", MVN_PLAY),
   ("steps", dict(id="how", alt=True, h="Four screens, one winner",
    sub="A Night takes about as long as the videos do. Nobody installs anything but the app, nobody signs up for anything, and nobody has to be the DJ all evening.",
