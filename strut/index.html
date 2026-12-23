@@ -194,6 +194,148 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 .sticky.on{transform:none}
 .sticky .btn{width:100%;max-width:596px;margin:0 auto;display:flex}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.prog i{animation:none;transform:none}}
+
+/* ---------- round 4: the app is alive ---------- */
+:root{--spring:cubic-bezier(.2,.9,.3,1.25);--glide:cubic-bezier(.4,0,.2,1)}
+.hero h1{max-width:8.5ch}
+.hero .sub{max-width:30ch;font-size:17px}
+.cta{margin-top:18px}.beta{margin-top:12px}
+.app{height:700px;margin-top:22px;box-shadow:0 0 0 1px #ffffff0d,0 40px 80px -30px #000,0 0 90px -30px rgba(243,23,78,var(--sky-glow))}
+.demo{font-size:11.5px;letter-spacing:.01em}
+.screen{padding:12px 12px 100px}
+/* tiles are photos now */
+.tile{background:#222;transform:translateZ(0);transition:transform .22s var(--spring),box-shadow .3s;animation:pop .6s var(--spring) both;animation-delay:calc(var(--i,0)*55ms)}
+.tile:active{transform:scale(.95)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile .cap{padding:30px 7px 7px;background:linear-gradient(transparent,#000000cc)}
+.tile .tag{background:#0b1014d9;backdrop-filter:blur(6px)}
+.tile.couple:after{content:"Couple";position:absolute;right:6px;top:6px;background:var(--comb);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700}
+.tile.arrive{animation:arrive .8s var(--spring) both;box-shadow:0 0 0 2px var(--neon),0 0 24px #32ecf688}
+.tile.arrive:before{content:"Just arrived";position:absolute;left:6px;top:6px;z-index:2;background:var(--neon);color:#06242a;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800}
+.tile.arrive .tag{display:none}
+.tile.heart:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#f3174eaa,transparent 65%);animation:flash .9s ease-out both}
+.story{animation:pop .6s var(--spring) both,ring 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*55ms),0s}
+.story.newring{animation:pop .6s var(--spring) both,ringin .9s var(--spring) both}
+.on{position:relative}
+.on:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--online);animation:ping 2.2s ease-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(.86) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes arrive{0%{opacity:0;transform:scale(.5) translateY(-16px)}60%{opacity:1;transform:scale(1.05)}100%{transform:none}}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+@keyframes ring{0%,100%{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l)}50%{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l),0 0 18px 2px #ff5c7d88}}
+@keyframes ringin{from{box-shadow:0 0 0 2px var(--ink),0 0 0 14px #ff5c7d00}to{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l)}}
+@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(2.2);opacity:0}}
+.grid{gap:6px}
+.fresh{animation:pop .5s var(--spring) both}
+
+/* live notification inside the phone */
+.note{position:absolute;left:10px;right:10px;top:34px;z-index:25;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:18px;background:#202a32ee;border:1px solid #ffffff22;backdrop-filter:blur(14px);box-shadow:0 14px 30px -10px #000;transform:translateY(-130%);opacity:0;transition:transform .5s var(--spring),opacity .3s;text-align:left;cursor:pointer;width:auto}
+.note.in{transform:none;opacity:1}
+.note img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.note b{display:block;font-size:14px}.note span{font-size:13px;color:var(--mist)}
+.burst{position:absolute;z-index:30;pointer-events:none;width:0;height:0}
+.burst i{position:absolute;left:0;top:0;width:10px;height:10px;font-style:normal;font-size:14px;line-height:1;animation:fly .9s ease-out forwards;color:var(--comb-l)}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
+
+/* map with people on it */
+.read{padding:0 2px 8px}
+.map{aspect-ratio:1/1.04;touch-action:pan-y;background:#0d141b}
+.map:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,#ffffff08,transparent 70%);pointer-events:none}
+.venue{position:absolute;left:0;top:0;width:0;height:0}
+.venue .core{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--comb);box-shadow:0 0 14px 3px #f3174e99;transition:background .4s,box-shadow .4s,transform .4s var(--spring)}
+.venue.zero .core{background:#35424c;box-shadow:none;transform:scale(.7)}
+.venue .wave{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--comb);opacity:0}
+.venue.hot .wave{animation:ping 2.6s ease-out infinite}
+.venue .vn{position:absolute;left:0;top:12px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;background:#0b1014d9;border-radius:99px;padding:2px 8px;cursor:pointer;border:0;color:var(--bone)}
+.venue.sel .vn{background:var(--bone);color:var(--ink)}
+.venue .vc{position:absolute;left:12px;top:-22px;font-size:12px;font-weight:800;background:var(--comb);border-radius:99px;min-width:20px;text-align:center;padding:0 6px;transition:opacity .3s}
+.venue.zero .vc{opacity:0}
+.map .who{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;transition:transform 1.7s var(--glide),opacity .7s;will-change:transform;z-index:2}
+.map .who img,.map .who span{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--bone);display:grid;place-items:center;font-weight:800;background:var(--comb);box-shadow:0 4px 10px #0009;transition:transform .2s var(--spring)}
+.map .who:active img,.map .who:active span{transform:scale(1.25)}
+.map .who.gone{opacity:0;pointer-events:none}
+.map .who.you span{background:linear-gradient(155deg,#F3174E,#32ECF6);color:#fff;border-color:var(--neon)}
+.place{margin-top:10px}
+.pface{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.pface button{border:0;background:none;padding:0;cursor:pointer;text-align:center;font-size:11px;color:var(--mist);width:46px}
+.pface img{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--slate);margin-bottom:2px}
+.time{font-variant-numeric:tabular-nums}
+
+/* faces everywhere else */
+.av{overflow:hidden;background:#222}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.hrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 4px}
+.hrow .tile{flex:none;width:104px;animation:none}
+.pecks img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.typing{align-self:flex-start;background:var(--slate);border-radius:18px;padding:12px 14px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mist);animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.b{animation:bin .35s var(--spring) both;transform-origin:bottom}
+.b.me{transform-origin:bottom right}.b.them{transform-origin:bottom left}
+@keyframes bin{from{opacity:0;transform:scale(.8) translateY(8px)}to{opacity:1;transform:none}}
+.blur{background:#222}
+.blur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chat{animation:slidein .4s var(--spring) both}
+@keyframes slidein{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
+
+/* profile sheet */
+.scrim{animation:fade .25s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{padding:0 0 18px;gap:0;overflow:hidden;animation:rise .5s var(--spring) both;touch-action:none;max-height:94%}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+.sheet .ph{position:relative;aspect-ratio:336/379;max-height:330px;width:100%;background:#222}
+.sheet .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#1a2128)}
+.sheet .grab{position:absolute;z-index:2;left:50%;top:8px;width:38px;height:5px;border-radius:3px;background:#ffffffaa;transform:translateX(-50%)}
+.sheet .info{padding:0 18px;margin-top:-34px;position:relative;z-index:1;display:grid;gap:10px}
+.sheet .two{margin-top:2px}
+.sheet .btn{min-height:46px}
+.sheet.drag{animation:none;transition:none}
+
+/* stories with photos */
+.storyv{background:#000;padding:0;overflow:hidden;animation:fade .3s both}
+.storyv .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.storyv .shade{position:absolute;inset:0;background:linear-gradient(#000a,transparent 28%,transparent 55%,#000c)}
+.storyv .ui{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 16px 16px}
+.segs{display:flex;gap:4px}.segs .prog{flex:1}
+.prog i{animation:none;transform:scaleX(0)}
+.prog.done i{transform:scaleX(1)}
+.prog.run i{animation:fill 6s linear forwards}
+.storyv .who{margin-top:12px;position:static;width:auto;height:auto;margin:12px 0 0;transition:none;display:flex}
+.storyv .who img{width:36px;height:36px;border:2px solid #fff;object-fit:cover}
+.storyv .cap2{margin-top:auto;font-size:24px;font-stretch:125%;font-weight:800;line-height:1.15;text-shadow:0 2px 14px #000;text-wrap:balance;padding-bottom:10px}
+.storyv.txt .cap2{margin:auto;text-align:center;font-size:30px;padding:0 10px}
+.storyv .tapz{position:absolute;top:70px;bottom:120px;width:40%;z-index:2;background:none;border:0}
+.storyv .tapz.l{left:0}.storyv .tapz.r{right:0}
+.storyv .ui{z-index:3;pointer-events:none}.storyv .ui>*{pointer-events:auto}
+
+/* me */
+.ring{width:64px;height:64px;position:relative;flex:none}
+.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .t{stroke:#2A343C}.ring .f{stroke:var(--neon);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;animation:fillring 1.4s .3s var(--glide) forwards}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px}
+@keyframes fillring{to{stroke-dashoffset:49}}
+
+@media (prefers-reduced-motion:reduce){
+  .tile,.story,.story.newring,.tile.arrive,.fresh,.chat,.sheet,.scrim,.b,.storyv{animation:none!important}
+  .on:after,.venue.hot .wave,.typing i{animation:none!important}
+  .map .who{transition:none!important}.note{transition:none!important}
+  .ring .f{animation:none;stroke-dashoffset:49}
+}
+
+.still .tile:not(.arrive):not(.story){animation:none}
+.still .story:not(.arrive):not(.newring){animation:ring 2.4s ease-in-out infinite}
+.still .tile.arrive{animation:arrive .8s var(--spring) both}
+@media (prefers-reduced-motion:reduce){.still .story{animation:none!important}}
+
+.venue .vn{top:calc(var(--r,26px)*.9 + 22px);transition:top .5s var(--glide)}
+.venue .vc{position:static;display:inline-block;margin-left:6px;font-size:11px;min-width:18px;padding:0 5px;line-height:16px}
+.venue.zero .vc{display:none}
+.venue .core{z-index:1}
+
+.storyv .bg{filter:blur(26px) brightness(.5);transform:scale(1.4)}
+.storyv .sph{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-58%);width:calc(100% - 20px);height:auto;aspect-ratio:336/379;border-radius:20px;object-fit:cover;box-shadow:0 20px 50px -10px #000}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strut", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS", "url": "https://couchcoopstudios.com/strut/", "description": "Strut is an app for gay, bi, trans and queer men to meet guys nearby and see who's out tonight. Free, no ads, no exact location. Invite-only beta on iPhone in Orlando: one link, no code.", "image": "https://couchcoopstudios.com/strut/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Gay, bi, trans and queer men, 18 and older, starting in Orlando. Chat, dates, friends, a relationship or right now: say what you're looking for and filter by it."}}, {"@type": "Question", "name": "Can someone find where I am?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your spot is rounded to about a third of a mile before it leaves your phone, and other people only ever see a rounded distance. You can hide your distance too. Your exact spot is sent only if you tap Send my location in a chat, and only to that chat."}}, {"@type": "Question", "name": "What photos are allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Profile photos, public albums and videos stay clothed: face shots, shirtless, swimwear, gym and going-out photos are fine. No nudity and no underwear-only shots. Profile and public album photos go live after an automatic check says they are fine, about a minute; a person looks at any that are flagged, can't be read or are reported. In a private chat, adults can share with someone who wants it; those photos are not checked in advance, arrive blurred and can be reported."}}, {"@type": "Question", "name": "How do couples work?", "acceptedAnswer": {"@type": "Answer", "text": "Each partner has their own login. One invites the other with a code, and you share one profile that says it's a couple. Either of you can leave any time and get your own profile back."}}, {"@type": "Question", "name": "What's TestFlight?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's own free app for testing apps before they reach the App Store. Strut updates through it, and you can send feedback from it with a screenshot."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Me, Account, Delete account. Your profile, photos, location and the messages you sent are deleted right away."}}]}</script>
 </head>
@@ -217,13 +359,13 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     <p class="beta">Invite-only beta on iPhone. Orlando. 100 spots. 18 and older.</p>
 
     <div class="app" id="app" aria-label="Demo of the Strut app. Tap around.">
-      <div class="demo">Demo: everyone here is made up</div>
+      <div class="demo">Demo: everyone here is made up. Photos are AI-made.</div>
       <div class="screen" id="screen"></div>
       <nav class="tabs" role="tablist" aria-label="App tabs" id="tabs"></nav>
-      <div class="toast" id="toast" role="status"></div>
+      <button class="note" id="note" type="button" aria-live="polite"></button>
     </div>
     <p class="tablead" id="tablead" aria-live="polite"></p>
-    <p class="hint">Real people only show on the map if they choose to.</p>
+    <p class="hint">Everyone in this demo is made up, and the photos are AI-made. Real people only show on the map if they choose to.</p>
     <p class="hint">Couples get one shared profile with two logins. Either of you can leave any time.</p>
   </div>
 </div>
@@ -304,34 +446,57 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Everyone and everything here is invented.
+  // Demo faces: AI-made, nobody real. Everyone and everything here is invented.
+  var IMG={
+    luis:'/strut/img/demo/luis.webp',jude:'/strut/img/demo/jude.webp',omar:'/strut/img/demo/omar.webp',miles:'/strut/img/demo/miles.webp',
+    andre:'/strut/img/demo/andre.webp',finnhugo:'/strut/img/demo/finnhugo.webp',dre:'/strut/img/demo/dre.webp',eli:'/strut/img/demo/eli.webp',
+    reggie:'/strut/img/demo/reggie.webp',nico:'/strut/img/demo/nico.webp',sam:'/strut/img/demo/sam.webp',jon:'/strut/img/demo/jon.webp'
+  };
+  // sched: where each one is at 6 PM, 7, 8, 9, 10, 11, 12 AM, 1, 2. L Neon Lantern, S Saltline, P Back Porch, F Copper Fox, W Lakeside Walk, - not out.
   var PEOPLE=[
-    {id:'miles',n:'Miles',a:31,d:'Under 1 mi',on:1,v:1,f:1,tag:'Hosting',look:'Friends, Dates',c:['#ff5c7d','#7b2cff'],story:'Patio is perfect tonight.',ago:'2h'},
-    {id:'eli',n:'Eli',a:27,d:'Under 1 mi',on:1,v:0,f:0,tag:'',look:'Chat, Friends',c:['#32ecf6','#1a5cff']},
-    {id:'luis',n:'Luis',a:34,d:'1 mi',on:0,v:1,f:0,tag:'Gaming',look:'Friends',c:['#ffb020','#f3174e'],story:'Co-op night. Bring a controller.',ago:'40m'},
-    {id:'omar',n:'Omar',a:26,d:'1 mi',on:1,v:1,f:1,tag:'Out',look:'Dates',c:['#3ddc97','#0a7d7a']},
-    {id:'hugo',n:'Hugo',a:38,d:'2 mi',on:0,v:0,f:0,tag:'',look:'Relationship',c:['#b9a3ff','#4b2c8f']},
-    {id:'jude',n:'Jude',a:29,d:'2 mi',on:1,v:1,f:0,tag:'Planning',look:'Dates, Friends',c:['#ff8a5c','#c2185b']},
-    {id:'sam',n:'Sam',a:41,d:'3 mi',on:0,v:0,f:0,vis:1,tag:'',look:'Friends',c:['#6ee7b7','#1d4ed8']},
-    {id:'dre',n:'Dre',a:33,d:'3 mi',on:1,v:1,f:0,tag:'Out',look:'Chat, Dates',c:['#f472b6','#7c3aed']},
-    {id:'jon',n:'Jon',a:36,d:'4 mi',on:0,v:0,f:0,vis:1,tag:'',look:'Friends',c:['#fbbf24','#b45309']}
+    {id:'luis',n:'Luis',a:'33',d:'Under 1 mi',on:1,v:1,tag:'Out',look:'Dates, Friends',sched:'-LLLLLLSS',story:{kind:'photo',t:'Rooftop is quiet. Get here.',ago:'35m'}},
+    {id:'jude',n:'Jude',a:'29',d:'Under 1 mi',on:1,v:0,tag:'',look:'Chat, Friends',sched:'--PPFLLSS'},
+    {id:'omar',n:'Omar',a:'36',d:'1 mi',on:1,v:1,tag:'Hosting',look:'Friends',sched:'--FLLLS--',story:{kind:'text',t:'Game night at mine. Come hungry.',ago:'2h',c:['#32ecf6','#1a5cff']}},
+    {id:'miles',n:'Miles',a:'47',d:'1 mi',on:0,v:1,f:1,tag:'',look:'Friends, Relationship',sched:'WFFLLLSS-'},
+    {id:'andre',n:'Andre',a:'31',d:'1 mi',on:1,v:1,f:1,tag:'Planning',look:'Dates, Friends',sched:'-WFFSSSSS',story:{kind:'photo',t:'Trail was worth it. Drinks now?',ago:'1h'}},
+    {id:'dre',n:'Dre',a:'34',d:'2 mi',on:1,v:1,vis:1,tag:'Out',look:'Chat, Dates',sched:'---LLSSSS'},
+    {id:'eli',n:'Eli',a:'38',d:'2 mi',on:0,v:0,tag:'',look:'Friends',sched:'WWPP--LL-'},
+    {id:'reggie',n:'Reggie',a:'44',d:'3 mi',on:1,v:1,f:1,tag:'',look:'Friends, Relationship',sched:'PPFFLL---'},
+    {id:'sam',n:'Sam',a:'48',d:'4 mi',on:0,v:0,tag:'',look:'Friends',sched:'PPPPFF---'},
+    // these three arrive while you watch
+    {id:'nico',n:'Nico',a:'32',d:'Under 1 mi',on:1,v:0,tag:'Gaming',look:'Friends',sched:'---FSSSL-',late:1,story:{kind:'text',t:'Co-op night at Back Porch.',ago:'just now',c:['#ffb020','#f3174e']}},
+    {id:'finnhugo',n:'Finn & Hugo',a:'36 and 39',d:'Under 1 mi',on:1,v:1,couple:1,w:2,tag:'',look:'Friends, Dates',sched:'----FFLL-',late:1},
+    {id:'jon',n:'Jon',a:'35',d:'1 mi',on:1,v:0,vis:1,tag:'',look:'Friends',sched:'-PPPP----',late:1}
   ];
   var byId={};PEOPLE.forEach(function(p){byId[p.id]=p});
-  var grad=function(p){return 'linear-gradient(155deg,'+p.c[0]+','+p.c[1]+')'};
-  var avatar=function(p,s){return '<span class="av" style="background:'+grad(p)+';'+(s?'width:'+s+'px;height:'+s+'px;font-size:'+(s*.4)+'px':'')+'">'+p.n[0]+'</span>'};
+  var PLACES=[
+    {id:'L',name:'Neon Lantern',vibe:'Drinks',x:63,y:27},
+    {id:'S',name:'Saltline',vibe:'Dancing',x:30,y:60},
+    {id:'P',name:'Back Porch',vibe:'Gaming and couch night',x:72,y:66},
+    {id:'F',name:'Copper Fox',vibe:'Drinks on a patio',x:24,y:20},
+    {id:'W',name:'Lakeside Walk',vibe:'Out and about',x:50,y:86}
+  ];
+  var placeById={};PLACES.forEach(function(p){placeById[p.id]=p});
+  var SKY=[['#3b2447',.34],['#2f2142',.30],['#241d3a',.26],['#1a1a30',.22],['#141a2a',.18],['#101826',.15],['#0e151f',.12],['#0c131b',.10],['#0B1014',.08]];
+  var label=function(h){var x=h%24;return (x%12||12)+' '+(x>=12?'PM':'AM')};
+  var photo=function(p,cls,alt){return '<img class="'+(cls||'')+'" src="'+IMG[p.id]+'" width="336" height="379" alt="'+(alt||'')+'" decoding="async">'};
+  var avatar=function(p,s){return '<span class="av" style="width:'+(s||48)+'px;height:'+(s||48)+'px">'+'<img src="'+IMG[p.id]+'" alt="" decoding="async" loading="lazy"></span>'};
 
   var threads={
-    miles:{unread:1,time:'14m',msgs:[
+    miles:{unread:1,time:'14m',script:['Friday works. Neon Lantern at 9?','Perfect. First round is on me.'],msgs:[
       {w:'them',t:'Saw you checked in at Neon Lantern. Drinks Friday?'},
       {w:'me',t:'Ha, small world. How is your week?'},
       {w:'them',blur:1}
     ]},
-    hugo:{unread:0,time:'Tue',msgs:[{w:'them',t:'Thanks for the peck. Coffee sometime?'}]}
+    dre:{unread:0,time:'1h',script:['Landing at 9. Where is good tonight?','Saltline it is. See you there.'],msgs:[{w:'them',t:'Visiting for the weekend. Where should I go tonight?'}]},
+    jude:{unread:0,time:'Tue',script:['Coffee Saturday?','Great. I know a spot.'],msgs:[{w:'them',t:'Thanks for the peck. Coffee sometime?'}]}
   };
-  var S={tab:'nearby',played:false,filter:'all',pecked:{},out:true,vibe:'Drinks',going:{},sel:'lantern',chat:null,sheet:null,story:null,priv:false,incog:false,hour:21,touched:false};
+  var S={tab:'nearby',filter:'all',pecked:{},got:{},out:true,vibe:'Drinks',going:false,sel:'L',chat:null,sheet:null,story:null,priv:false,incog:false,hour:21,touched:false,mapSeen:false,shown:{},evt:0,sIdx:0};
+  PEOPLE.forEach(function(p){if(!p.late)S.shown[p.id]=1});
 
   var TABS=[
     ['nearby','Nearby','<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'],
@@ -341,91 +506,116 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     ['me','Me','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']
   ];
   var LEAD={
-    nearby:'Nearby: everyone close, nearest first, with no cap. Tap a face.',
-    map:'Map: places with guys there now or headed there. Drag the night to see it fill up.',
+    nearby:'Nearby: everyone close, nearest first, with no cap. New faces show up as they arrive.',
+    map:'Map: guys there now or headed there. Watch the night move, or drag it yourself.',
     tonight:'Tonight: say you\u2019re out and see who else is. It shows on your profile until 6 AM.',
     inbox:'Chats: messages are free and don\u2019t run out. Photos arrive blurred.',
     me:'Me: your profile, your vibe and every safety tool, free.'
   };
 
-  // ---- Tonight data (counts by hour, 6 PM to 2 AM)
-  var PLACES=[
-    {id:'lantern',name:'Neon Lantern',vibe:'Drinks',x:62,y:27,c:[0,1,2,4,6,7,5,3,1],who:['M','D','J','K','T','R','A']},
-    {id:'salt',name:'Saltline',vibe:'Dancing',x:30,y:58,c:[0,0,1,3,5,8,9,6,3],who:['C','L','B','N','S','E','H','P']},
-    {id:'porch',name:'Back Porch',vibe:'Gaming and couch night',x:70,y:66,c:[1,2,3,3,2,1,0,0,0],who:['G','O','F']},
-    {id:'fox',name:'Copper Fox',vibe:'Drinks on a patio',x:22,y:20,c:[0,1,3,5,4,3,2,1,0],who:['W','V','I','Q','Z']},
-    {id:'walk',name:'Lakeside Walk',vibe:'Out and about',x:50,y:86,c:[2,3,2,1,0,0,0,0,0],who:['U','Y','X']}
-  ];
-  var TINTS=['#32ECF6','#FF5C7D','#3DDC97','#FFB020','#F3EEE6','#b9a3ff'];
-  var SKY=[['#3b2447',.34],['#2f2142',.30],['#241d3a',.26],['#1a1a30',.22],['#141a2a',.18],['#101826',.15],['#0e151f',.12],['#0c131b',.10],['#0B1014',.08]];
-  var label=function(h){var x=h%24;return (x%12||12)+' '+(x>=12?'PM':'AM')};
-  var cnt=function(p,h){return p.c[h-18]+(S.going[p.id]?1:0)};
+  var screen=$('#screen'),app=$('#app'),noteEl=$('#note');
+  var firstPaint=true;
 
-  var screen=$('#screen'),app=$('#app'),toastEl=$('#toast');
-  function toast(t){toastEl.textContent=t;toastEl.classList.add('on2');clearTimeout(toast.t);toast.t=setTimeout(function(){toastEl.classList.remove('on2')},1800)}
+  // ---- notification + burst
+  function notify(p,title,sub){
+    if(S.tab==='map'||S.sheet||S.story||S.chat)return;
+    noteEl.innerHTML='<img src="'+IMG[p.id]+'" alt=""><div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>';
+    noteEl.dataset.person=p.id;noteEl.classList.add('in');
+    clearTimeout(notify.t);notify.t=setTimeout(function(){noteEl.classList.remove('in')},3200);
+  }
+  function burst(x,y){
+    if(reduce)return;
+    var b=document.createElement('div');b.className='burst';b.style.left=x+'px';b.style.top=y+'px';
+    for(var i=0;i<9;i++){var s=document.createElement('i');s.textContent='\u2665';var a=i/9*Math.PI*2,r=34+Math.random()*30;s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r-14+'px');b.appendChild(s)}
+    app.appendChild(b);setTimeout(function(){b.remove()},1000);
+  }
+  function burstAt(el){var a=app.getBoundingClientRect(),r=el.getBoundingClientRect();burst(r.left-a.left+r.width/2,r.top-a.top+r.height/2)}
+  noteEl.addEventListener('click',function(){var id=noteEl.dataset.person;if(id){noteEl.classList.remove('in');S.touched=true;S.tab='nearby';S.sheet=id;S.chat=null;S.story=null;render()}});
 
-  // ---- Tabs
+  // ---- tabs
   var tabs=$('#tabs');
   tabs.innerHTML=TABS.map(function(t){
     return '<button role="tab" data-tab="'+t[0]+'" aria-selected="false">'+(t[0]==='inbox'?'<span class="badge" id="badge"></span>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>'+t[1]+'</button>';
   }).join('');
   tabs.addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;S.touched=true;S.tab=b.dataset.tab;S.chat=null;S.sheet=null;S.story=null;render();});
 
-  // ---- Screens
+  // ---- screens
+  function tileHTML(p,i,extra){
+    return '<button class="tile'+(p.story?' story':'')+(p.couple?' couple':'')+(extra||'')+'" data-person="'+p.id+'" style="--i:'+i+'" aria-label="'+p.n+', '+p.a+', '+p.d+(p.story?', has a story':'')+'">'+
+      photo(p,'',null)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+
+      '<span class="cap"><b>'+(p.on?'<i class="on"></i>':'')+p.n+' '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</b>'+p.d+'</span></button>';
+  }
+  function dist(p){return p.d==='Under 1 mi'?0:parseInt(p.d,10)}
   function nearby(){
-    var list=PEOPLE.filter(function(p){return S.filter==='all'||(S.filter==='vis'&&p.vis)||(S.filter==='fav'&&p.f)});
+    var list=PEOPLE.filter(function(p){return S.shown[p.id]&&(S.filter==='all'||(S.filter==='vis'&&p.vis)||(S.filter==='fav'&&p.f))});
+    list.sort(function(a,b){return (b.just?1:0)-(a.just?1:0)||dist(a)-dist(b)});
     return '<h2 class="title">Nearby</h2>'+
      '<div class="chips">'+[['all','Everyone'],['vis','Visitors'],['fav','Favorites']].map(function(f){return '<button class="chip" data-filter="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
-     '<div class="grid">'+list.map(function(p){
-       return '<button class="tile'+(p.story?' story':'')+'" data-person="'+p.id+'" style="background:'+grad(p)+'" aria-label="'+p.n+', '+p.a+', '+p.d+(p.story?', has a story':'')+'">'+
-        '<span class="ini" aria-hidden="true">'+p.n[0]+'</span>'+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+
-        '<span class="cap"><b>'+(p.on?'<i class="on"></i>':'')+p.n+' '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</b>'+p.d+'</span></button>';
-     }).join('')+'</div>'+
-     '<p class="hint" style="margin-top:12px">Rings mean a story. Tap one to watch.</p>';
+     '<div class="grid'+(firstPaint?'':' still')+'" id="grid">'+list.map(function(p,i){return tileHTML(p,firstPaint?i:0,p.just?' arrive':'')}).join('')+'</div>'+
+     '<p class="hint">Rings mean a story. Demo people are made up and the photos are AI-made.</p>';
   }
   function tonight(){
-    {
-      var out=PEOPLE.filter(function(p){return p.tag});
-      return '<h2 class="title">Tonight</h2>'+
-       '<div class="card"><div class="row"><b style="font-size:19px">I\u2019m out tonight</b><button class="sw" role="switch" aria-checked="'+S.out+'" aria-label="I\u2019m out tonight" data-out></button></div>'+
-       '<p class="sub2">Shows on your profile until 6 AM.</p>'+
-       (S.out?'<div class="vibes">'+['Drinks','Dancing','Out and about','Couch night','Gaming','Hosting'].map(function(v){return '<button class="chip" data-vibe="'+v+'" aria-pressed="'+(S.vibe===v)+'">'+v+'</button>'}).join('')+'</div>':'')+'</div>'+
-       '<div class="lbl">Guys out tonight nearby</div><div class="grid">'+out.slice(0,3).map(function(p){
-         return '<button class="tile'+(p.story?' story':'')+'" data-person="'+p.id+'" style="background:'+grad(p)+'" aria-label="'+p.n+'"><span class="ini" aria-hidden="true">'+p.n[0]+'</span><span class="tag">'+p.tag+'</span><span class="cap"><b>'+p.n+' '+p.a+'</b>'+p.d+'</span></button>'}).join('')+'</div>'+
-       '<div class="lbl">Here now</div><button class="link" data-gotab="map">Check in at a place</button><button class="link" data-gotab="map">Plan a visit</button>';
-    }
+    var out=PEOPLE.filter(function(p){return S.shown[p.id]&&p.tag});
+    return '<h2 class="title">Tonight</h2>'+
+     '<div class="card"><div class="row"><b style="font-size:19px">I\u2019m out tonight</b><button class="sw" role="switch" aria-checked="'+S.out+'" aria-label="I\u2019m out tonight" data-out></button></div>'+
+     '<p class="sub2">Shows on your profile until 6 AM.</p>'+
+     (S.out?'<div class="vibes">'+['Drinks','Dancing','Out and about','Couch night','Gaming','Hosting'].map(function(v){return '<button class="chip" data-vibe="'+v+'" aria-pressed="'+(S.vibe===v)+'">'+v+'</button>'}).join('')+'</div>':'')+'</div>'+
+     '<div class="lbl">Guys out tonight nearby</div><div class="hrow">'+out.map(function(p,i){return tileHTML(p,i)}).join('')+'</div>'+
+     '<div class="lbl">Here now</div><button class="link" data-gotab="map">Check in at a place</button><button class="link" data-gotab="map">Plan a visit</button>';
   }
   function mapTab(){
     return '<h2 class="title">Map</h2>'+
-     '<div class="read"><div class="time" id="time" aria-live="polite"></div><div class="tally" id="tally"></div></div>'+
-     '<div class="map" id="map"><svg viewBox="0 0 360 360" preserveAspectRatio="none" aria-hidden="true"><rect width="360" height="360" fill="#101820"/><ellipse cx="288" cy="292" rx="78" ry="52" fill="#13303a"/><g fill="#17212a"><rect x="14" y="14" width="96" height="70" rx="8"/><rect x="130" y="14" width="88" height="70" rx="8"/><rect x="238" y="14" width="108" height="70" rx="8"/><rect x="14" y="104" width="96" height="86" rx="8"/><rect x="130" y="104" width="88" height="86" rx="8"/><rect x="238" y="104" width="108" height="86" rx="8"/><rect x="14" y="210" width="96" height="70" rx="8"/><rect x="130" y="210" width="88" height="70" rx="8"/><rect x="14" y="300" width="96" height="46" rx="8"/><rect x="130" y="300" width="88" height="46" rx="8"/></g><path d="M-10 230 L370 120" stroke="#243543" stroke-width="7" fill="none"/></svg>'+
-       PLACES.map(function(p){return '<button class="pin" id="pin-'+p.id+'" data-pin="'+p.id+'" style="left:'+p.x+'%;top:'+p.y+'%"><span class="dot"></span><span class="nm">'+p.name+'</span></button>'}).join('')+'</div>'+
+     '<div class="read"><div class="time" id="time" aria-live="off"></div><div class="tally" id="tally"></div></div>'+
+     '<div class="map" id="map"><svg viewBox="0 0 360 374" preserveAspectRatio="none" aria-hidden="true"><rect width="360" height="374" fill="#0d141b"/><ellipse cx="292" cy="300" rx="80" ry="54" fill="#12303a"/><g fill="#15202a"><rect x="14" y="14" width="96" height="70" rx="8"/><rect x="130" y="14" width="88" height="70" rx="8"/><rect x="238" y="14" width="108" height="70" rx="8"/><rect x="14" y="104" width="96" height="86" rx="8"/><rect x="130" y="104" width="88" height="86" rx="8"/><rect x="238" y="104" width="108" height="86" rx="8"/><rect x="14" y="210" width="96" height="70" rx="8"/><rect x="130" y="210" width="88" height="70" rx="8"/><rect x="14" y="300" width="96" height="60" rx="8"/><rect x="130" y="300" width="88" height="60" rx="8"/></g><path d="M-10 236 L370 124" stroke="#22323f" stroke-width="7" fill="none"/></svg>'+
+       PLACES.map(function(p){return '<div class="venue zero" id="v-'+p.id+'"><span class="wave"></span><span class="core"></span><button class="vn" data-pin="'+p.id+'">'+p.name+'<span class="vc"></span></button></div>'}).join('')+
+       PEOPLE.map(function(p){return '<button class="who gone" id="w-'+p.id+'" data-who="'+p.id+'" aria-label="'+p.n+'">'+'<img src="'+IMG[p.id]+'" alt="" decoding="async"></button>'}).join('')+
+       '<button class="who you gone" id="w-you" data-pin="you" aria-label="You"><span>Y</span></button></div>'+
      '<div class="dial"><label for="hour">Where is everyone tonight? Drag the night.</label><input id="hour" type="range" min="18" max="26" step="1" value="'+S.hour+'"><div class="ticks"><span>6 PM</span><span>10 PM</span><span>2 AM</span></div></div>'+
      '<div class="place" id="place"></div>';
   }
+  function at(p,h){var c=p.sched.charAt(h-18);return c==='-'?null:c}
   function drawMap(){
-    var h=S.hour,total=0,hr=$('#hour');if(!hr)return;
+    var h=S.hour,map=$('#map'),hr=$('#hour');if(!map||!hr)return;
+    var W=map.clientWidth,H=map.clientHeight;
     hr.value=h;hr.style.setProperty('--p',((h-18)/8*100)+'%');hr.setAttribute('aria-valuetext',label(h));
     $('#time').textContent=label(h);
-    var s=SKY[h-18];document.documentElement.style.setProperty('--sky-top',s[0]);document.documentElement.style.setProperty('--sky-glow',s[1]);
-    PLACES.forEach(function(p){
-      var n=cnt(p,h);total+=n;var b=$('#pin-'+p.id),d=b.firstChild,size=n?28+Math.min(n,9)*3:24;
-      b.classList.toggle('zero',!n);b.setAttribute('aria-pressed',p.id===S.sel);
-      b.setAttribute('aria-label',p.name+', '+(n?n+' out in the demo':'nobody yet in the demo'));
-      d.style.width=d.style.height=size+'px';d.textContent=n||'';
-      d.style.boxShadow=n?'0 0 '+(8+n*3)+'px '+(n>2?2:0)+'px rgba(243,23,78,'+Math.min(.85,.25+n*.08)+')':'none';
+    var s=SKY[h-18],r=document.documentElement.style;r.setProperty('--sky-top',s[0]);r.setProperty('--sky-glow',s[1]);
+    var groups={},total=0;
+    PLACES.forEach(function(p){groups[p.id]=[]});
+    PEOPLE.forEach(function(p){if(!S.shown[p.id])return;var l=at(p,h);if(l){groups[l].push(p)}});
+    if(S.going)groups[S.sel].push({id:'you',n:'You',w:1});
+    PLACES.forEach(function(pl){
+      var g=groups[pl.id],n=g.reduce(function(a,p){return a+(p.w||1)},0);total+=n;
+      var cx=pl.x/100*W,cy=pl.y/100*H,v=$('#v-'+pl.id);
+      v.style.transform='translate('+cx+'px,'+cy+'px)';
+      v.classList.toggle('zero',!n);v.classList.toggle('hot',n>=3);v.classList.toggle('sel',pl.id===S.sel);
+      $('.vc',v).textContent=n||'';
+      var rad=24+g.length*3.6,k=g.length;v.style.setProperty('--r',rad+'px');
+      g.forEach(function(p,i){
+        var el=$('#w-'+p.id);if(!el)return;
+        var ang=(i/k)*Math.PI*2-Math.PI/2+(pl.x%7)*.3;
+        var x=cx+Math.cos(ang)*rad,y=cy+Math.sin(ang)*rad*.9;
+        x=Math.max(20,Math.min(W-20,x));y=Math.max(20,Math.min(H-34,y));
+        el.style.transform='translate('+x+'px,'+y+'px)';el.classList.remove('gone');el.style.zIndex=2+i;
+      });
+    });
+    PEOPLE.concat([{id:'you'}]).forEach(function(p){
+      var el=$('#w-'+p.id);if(!el)return;
+      var inG=PLACES.some(function(pl){return groups[pl.id].some(function(q){return q.id===p.id})});
+      if(!inG)el.classList.add('gone');
     });
     $('#tally').innerHTML='<b>'+total+'</b> out in this demo';
-    var p=PLACES.filter(function(q){return q.id===S.sel})[0],n=cnt(p,h),g=!!S.going[p.id];
-    $('#place').innerHTML='<h3>'+p.name+'</h3><div class="meta">'+p.vibe+'</div>'+
-      (n?'<div class="faces">'+Array.apply(null,Array(Math.min(n,4))).map(function(_,i){return '<i style="background:'+TINTS[(i+p.name.length)%TINTS.length]+'">'+p.who[i]+'</i>'}).join('')+'<span>'+n+(n===1?' guy is':' guys are')+' here or headed there</span></div>':'<div class="meta">Quiet at '+label(h)+'. Be the first.</div>')+
-      '<button class="btn go" data-go="'+p.id+'" aria-pressed="'+g+'">'+(g?'You\u2019re going (demo)':'I\u2019m going (demo)')+'</button>'+
-      '<p class="sub2" style="margin:0">In the beta, tap I\u2019m going, then pick Now or Later.</p>';
+    var pl=placeById[S.sel],g=groups[S.sel],n=g.reduce(function(a,p){return a+(p.w||1)},0);
+    $('#place').innerHTML='<h3>'+pl.name+'</h3><div class="meta">'+pl.vibe+'</div>'+
+      (g.length?'<div class="pface">'+g.map(function(p){return '<button data-who="'+p.id+'" aria-label="'+(p.n)+'">'+(p.id==='you'?'<span class="av" style="width:46px;height:46px;margin-bottom:2px;background:linear-gradient(155deg,#F3174E,#32ECF6)">Y</span>':'<img src="'+IMG[p.id]+'" alt="" loading="lazy" decoding="async">')+(p.n.split(' ')[0])+'</button>'}).join('')+'</div><div class="meta">'+n+(n===1?' guy is':' guys are')+' here or headed there</div>':'<div class="meta">Quiet at '+label(h)+'. Be the first.</div>')+
+      '<button class="btn go" data-go aria-pressed="'+S.going+'" style="min-height:46px">'+(S.going?'You\u2019re going (demo)':'I\u2019m going (demo)')+'</button>'+
+      '<p class="sub2" style="margin:0">In the beta you check in at a place or plan a visit. One-tap Going too is coming.</p>';
   }
   function inbox(){
     var ids=Object.keys(threads);
+    var pk=Object.keys(S.got);
     return '<h2 class="title">Chats</h2>'+
-     '<div class="lbl" style="margin-top:0">Pecks</div><div class="pecks">'+avatar(byId.jude,40)+'<span><b>Jude</b> pecked you</span></div>'+
+     '<div class="lbl" style="margin-top:0">Pecks</div>'+(pk.length?pk.map(function(id){return '<button class="thread" data-person="'+id+'"><span class="pecks" style="padding:0">'+avatar(byId[id],40)+'</span><span class="grow"><b>'+byId[id].n+'</b><span class="l">pecked you</span></span></button>'}).join(''):'<p class="sub2" style="margin:0 2px 8px">No pecks yet. Stay a minute.</p>')+
      '<div class="lbl">Messages</div>'+ids.map(function(id){
        var p=byId[id],t=threads[id],m=t.msgs[t.msgs.length-1];
        return '<button class="thread" data-chat="'+id+'">'+avatar(p)+'<span class="grow"><b>'+p.n+(t.unread?'<i class="dotn"></i>':'')+'</b><span class="l">'+(m.blur?'Photo':esc(m.t))+'</span></span><time>'+t.time+'</time></button>';
@@ -433,98 +623,171 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   }
   function me(){
     return '<h2 class="title">Me</h2>'+
-     '<div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><span class="av" style="width:64px;height:64px;font-size:26px;background:linear-gradient(155deg,#F3174E,#32ECF6)">Y</span><div><b style="font-size:20px">You, 30</b><div class="sub2">Photos are off in the demo</div></div></div>'+
+     '<div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="ring"><svg viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="28"/><circle class="f" cx="32" cy="32" r="28"/></svg><b>72%</b></div><div><b style="font-size:20px">You, 30</b><div class="sub2">Photos are off in the demo</div></div></div>'+
      '<div class="row" style="margin-top:14px"><span>Tonight\u2019s vibe</span><span style="color:var(--mist)">'+(S.out?S.vibe:'Off')+'</span></div></div>'+
      '<div class="card"><div class="row"><b>Safety and privacy</b><button class="chip" data-priv aria-pressed="'+S.priv+'">'+(S.priv?'Hide':'Open')+'</button></div><p class="sub2">Incognito, blocking and every safety tool. Free.</p>'+
      (S.priv?'<div class="row" style="margin-top:14px"><span>Incognito<span class="sub2" style="display:block;margin:0">'+(S.incog?'Others can\u2019t see you here now.':'Off')+'</span></span><button class="sw" role="switch" aria-checked="'+S.incog+'" aria-label="Incognito" data-incog></button></div>'+
         '<p class="sub2" style="margin-top:12px">Your spot is rounded on your phone. Others only see a rounded distance. Block or report anyone in two taps.</p>':'')+'</div>'+
-     '<div class="card"><b>Pick your rooster</b><p class="sub2">Change the icon on your home screen any time. The Strut rooster and Calculator are free.</p></div>';
+     '<div class="card"><b>Couples</b><p class="sub2">Two logins, one shared profile. Either of you can leave any time.</p></div>';
   }
   function chatView(){
-    var p=byId[S.chat],t=threads[S.chat]||(threads[S.chat]={unread:0,time:'now',msgs:[]});
+    var p=byId[S.chat],t=threads[S.chat]||(threads[S.chat]={unread:0,time:'now',script:['Sounds good.','Ha, same here.'],msgs:[]});
     return '<div class="chat"><div class="chead"><button class="back" data-back aria-label="Back to Chats">\u2039</button>'+avatar(p,40)+'<div><b>'+p.n+'</b><div class="sub2" style="margin:0">Looking for '+p.look+'</div></div></div>'+
      '<div class="cbody" id="cbody"><div class="safe">Meet in public the first time. Strut will never ask for money or codes.</div>'+
       t.msgs.map(function(m,i){
-        if(m.blur)return '<button class="blur'+(m.open?' open':'')+'" data-blur="'+i+'" aria-label="Photo, blurred until tapped"><span class="veil">Tap to view</span></button>'+(m.open?'<button class="rep" data-report>Report this photo</button>':'');
+        if(m.blur)return '<button class="blur'+(m.open?' open':'')+'" data-blur="'+i+'" aria-label="Photo, blurred until tapped">'+photo(p,'',null)+'<span class="veil">Tap to view</span></button>'+(m.open?'<button class="rep" data-report>Report this photo</button>':'');
         return '<div class="b '+m.w+'">'+esc(m.t)+'</div>';
       }).join('')+'</div>'+
-     '<div class="quick">'+['Drinks Friday?','Hey, how\u2019s your night?','Where are you headed?'].map(function(q){return '<button class="chip" data-quick="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'+
+     '<div class="quick">'+['Drinks Friday?','How\u2019s your night?','Where are you headed?'].map(function(q){return '<button class="chip" data-quick="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'+
      '<form class="cin" id="cform"><input id="cinp" placeholder="Message" aria-label="Message" autocomplete="off"><button aria-label="Send">\u2191</button></form></div>';
   }
   function sheetView(){
     var p=byId[S.sheet];
-    return '<div class="scrim" data-scrim><div class="sheet" role="dialog" aria-label="'+p.n+'"><div class="top">'+avatar(p,64)+'<div><h3>'+p.n+', '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</h3><div class="meta">'+(p.on?'Online now. ':'')+p.d+'</div></div></div>'+
+    return '<div class="scrim" data-scrim><div class="sheet" id="sheet" role="dialog" aria-label="'+p.n+'"><div class="ph"><span class="grab"></span>'+photo(p,'',null)+'</div><div class="info">'+
+      '<div><h3 style="font-size:26px">'+p.n+', '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</h3><div class="meta">'+(p.on?'<i class="on" style="margin-right:6px"></i>Online now. ':'')+p.d+(p.couple?'. Couple profile.':'')+'</div></div>'+
       '<div class="meta">Looking for '+p.look+'.'+(p.tag?' Tonight: '+p.tag+'.':'')+'</div>'+
       (p.story?'<button class="btn quiet" data-story="'+p.id+'">Watch story</button>':'')+
-      '<div class="two"><button class="btn quiet" data-peck="'+p.id+'">'+(S.pecked[p.id]?'Pecked':'Peck')+'</button><button class="btn" data-msg="'+p.id+'">Message</button></div></div></div>';
+      '<div class="two"><button class="btn quiet" data-peck="'+p.id+'">'+(S.pecked[p.id]?'Pecked':'Peck')+'</button><button class="btn" data-msg="'+p.id+'">Message</button></div></div></div></div>';
   }
+  function storyIds(){return PEOPLE.filter(function(p){return p.story&&S.shown[p.id]}).map(function(p){return p.id})}
   function storyView(){
-    var p=byId[S.story];
-    return '<div class="storyv" style="background:'+grad(p)+'"><div class="prog"><i></i></div><div class="who">'+avatar(p,36)+'<span>'+p.n+' <small>'+p.ago+'</small></span><button class="x" data-closestory aria-label="Close story">\u2715</button></div>'+
-      '<div class="txt">'+esc(p.story)+'</div><form class="cin" id="sform" style="border:0;padding:8px 0 0"><input id="sinp" placeholder="Reply" aria-label="Reply" autocomplete="off"><button aria-label="Send reply">\u2191</button></form><div class="foot">Replies go to your chat. Gone in 24 hours.</div></div>';
+    var ids=storyIds(),id=ids[S.sIdx]||ids[0],p=byId[id],st=p.story;
+    var bars=ids.map(function(_,i){return '<div class="prog '+(i<S.sIdx?'done':i===S.sIdx?'run':'')+'"><i></i></div>'}).join('');
+    return '<div class="storyv'+(st.kind==='text'?' txt':'')+'" id="storyv" style="'+(st.kind==='text'?'background:linear-gradient(155deg,'+st.c[0]+','+st.c[1]+')':'')+'">'+
+      (st.kind==='photo'?photo(p,'bg',null)+photo(p,'sph',null):'')+'<div class="shade"></div>'+
+      '<button class="tapz l" data-sprev aria-label="Previous story"></button><button class="tapz r" data-snext aria-label="Next story"></button>'+
+      '<div class="ui"><div class="segs">'+bars+'</div><div class="who" style="opacity:1;transform:none"><img src="'+IMG[p.id]+'" alt=""><span>'+p.n+' <small>'+st.ago+'</small></span><button class="x" data-closestory aria-label="Close story">\u2715</button></div>'+
+      '<div class="cap2">'+esc(st.t)+'</div>'+
+      '<form class="cin" id="sform" style="border:0;padding:8px 0 0"><input id="sinp" placeholder="Reply" aria-label="Reply" autocomplete="off"><button aria-label="Send reply">\u2191</button></form><div class="foot">Replies go to your chat. Gone in 24 hours.</div></div></div>';
   }
 
   function render(){
     var keep=screen.scrollTop;
     screen.innerHTML=({nearby:nearby,map:mapTab,tonight:tonight,inbox:inbox,me:me})[S.tab]();
+    firstPaint=false;
     $$('#tabs [data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===S.tab)});
     var unread=Object.keys(threads).reduce(function(a,k){return a+threads[k].unread},0);
-    $('#badge').textContent=unread||'';$('#badge').style.display=unread?'grid':'none';
+    var bd=$('#badge');bd.textContent=unread||'';bd.style.display=unread?'grid':'none';
     $('#tablead').textContent=LEAD[S.tab];
-    if(S.tab==='map'){drawMap();if(!S.played){S.played=true;playNight()}}
-    // overlays live on the app frame, not the scrolling screen
+    if(S.tab==='map')startMap();
     $$('#app > .chat, #app > .scrim, #app > .storyv').forEach(function(n){n.remove()});
     var ov=S.story?storyView():S.chat?chatView():S.sheet?sheetView():'';
-    if(ov){app.insertAdjacentHTML('beforeend',ov);}
-    if(S.chat){var cb=$('#cbody');cb.scrollTop=cb.scrollHeight;}
+    if(ov)app.insertAdjacentHTML('beforeend',ov);
+    if(S.chat){var cb=$('#cbody');cb.scrollTop=cb.scrollHeight}
+    if(S.sheet)wireSheet();
+    if(S.story&&!reduce){var run=$('.prog.run i');if(run)run.addEventListener('animationend',function(){nextStory(1)})}
     screen.scrollTop=keep;
-    if(S.story&&!reduce){var pr=$('.prog i');pr.addEventListener('animationend',function(){S.story=null;render()})}
   }
-  function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+  function nextStory(d){var n=storyIds().length;S.sIdx+=d;if(S.sIdx>=n||S.sIdx<0){S.story=null;S.sIdx=0}render()}
 
+  // drag the sheet down to close
+  function wireSheet(){
+    var sh=$('#sheet'),y0=null,dy=0;
+    sh.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;y0=e.clientY;sh.classList.add('drag');try{sh.setPointerCapture(e.pointerId)}catch(_){}});
+    sh.addEventListener('pointermove',function(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)'});
+    function end(){if(y0===null)return;y0=null;sh.classList.remove('drag');if(dy>90){S.sheet=null;render()}else{sh.style.transition='transform .35s '+getComputedStyle(document.documentElement).getPropertyValue('--spring');sh.style.transform='none'}dy=0}
+    sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
+  }
+
+  // ---- chat: scripted replies with a typing dots moment
   function send(id,t){
-    var th=threads[id]||(threads[id]={unread:0,time:'now',msgs:[]});
+    var th=threads[id]||(threads[id]={unread:0,time:'now',script:['Sounds good.','Ha, same here.'],msgs:[]});
     th.msgs.push({w:'me',t:t});th.time='now';
+    if(S.chat!==id)return;
+    render();
+    if(!th.script||!th.script.length)return;
+    var cb=$('#cbody');if(!cb)return;
+    var tp=document.createElement('div');tp.className='typing';tp.innerHTML='<i></i><i></i><i></i>';
+    setTimeout(function(){if(S.chat!==id)return;cb.appendChild(tp);cb.scrollTop=cb.scrollHeight},500);
+    setTimeout(function(){
+      var line=th.script.shift();if(!line)return;
+      th.msgs.push({w:'them',t:line});
+      if(S.chat===id){render()}
+    },reduce?600:1900);
   }
 
+  // ---- clicks
   app.addEventListener('click',function(e){
-    var el=e.target.closest('[data-filter],[data-person],[data-gotab],[data-vibe],[data-out],[data-pin],[data-go],[data-chat],[data-back],[data-blur],[data-quick],[data-sheetclose],[data-scrim],[data-peck],[data-msg],[data-story],[data-closestory],[data-priv],[data-incog],[data-report]');
+    var el=e.target.closest('[data-filter],[data-person],[data-vibe],[data-out],[data-pin],[data-who],[data-go],[data-gotab],[data-chat],[data-back],[data-blur],[data-quick],[data-scrim],[data-peck],[data-msg],[data-story],[data-closestory],[data-snext],[data-sprev],[data-priv],[data-incog],[data-report]');
     if(!el)return;S.touched=true;var d=el.dataset;
+    if('pin' in d){S.mapTouched=true;if(d.pin!=='you'){S.sel=d.pin;drawMap()}return}
+    if('who' in d){S.mapTouched=true;S.sheet=d.who;render();return}
+    if('go' in d){S.mapTouched=true;S.going=!S.going;if(S.going)burstAt(el);drawMap();return}
     if('filter' in d){S.filter=d.filter}
     else if('person' in d){S.sheet=d.person}
     else if('gotab' in d){S.tab=d.gotab}
     else if('vibe' in d){S.vibe=d.vibe}
     else if('out' in d){S.out=!S.out}
-    else if('pin' in d){S.sel=d.pin}
-    else if('go' in d){S.going[d.go]=!S.going[d.go]}
     else if('chat' in d){S.chat=d.chat;threads[d.chat].unread=0}
     else if('back' in d){S.chat=null}
     else if('blur' in d){threads[S.chat].msgs[+d.blur].open=true}
-    else if('report' in d){toast('Reported. A person will look.');return}
-    else if('quick' in d){send(S.chat,d.quick)}
+    else if('report' in d){return}
+    else if('quick' in d){send(S.chat,d.quick);return}
     else if('scrim' in d){if(e.target!==el)return;S.sheet=null}
-    else if('peck' in d){S.pecked[d.peck]=!S.pecked[d.peck];if(S.pecked[d.peck])toast('Pecked '+byId[d.peck].n)}
-    else if('msg' in d){S.sheet=null;S.tab='inbox';S.chat=d.msg;(threads[d.msg]||(threads[d.msg]={unread:0,time:'now',msgs:[]}));}
-    else if('story' in d){S.sheet=null;S.story=d.story}
-    else if('closestory' in d){S.story=null}
+    else if('peck' in d){S.pecked[d.peck]=!S.pecked[d.peck];if(S.pecked[d.peck])burstAt(el)}
+    else if('msg' in d){S.sheet=null;S.tab='inbox';S.chat=d.msg}
+    else if('story' in d){S.sheet=null;S.story=d.story;S.sIdx=Math.max(0,storyIds().indexOf(d.story))}
+    else if('closestory' in d){S.story=null;S.sIdx=0}
+    else if('snext' in d){nextStory(1);return}
+    else if('sprev' in d){nextStory(-1);return}
     else if('priv' in d){S.priv=!S.priv}
     else if('incog' in d){S.incog=!S.incog}
     render();
   });
-  app.addEventListener('input',function(e){if(e.target.id==='hour'){S.touched2=true;S.touched=true;S.hour=+e.target.value;drawMap();}});
+  app.addEventListener('input',function(e){if(e.target.id==='hour'){S.mapTouched=true;S.hour=+e.target.value;drawMap()}});
   app.addEventListener('submit',function(e){
     e.preventDefault();
-    if(e.target.id==='cform'){var i=$('#cinp'),v=i.value.trim();if(!v)return;send(S.chat,v);render();}
-    if(e.target.id==='sform'){var j=$('#sinp'),w=j.value.trim();if(!w)return;var id=S.story;send(id,w);S.story=null;toast('Sent to your chat with '+byId[id].n);render();}
+    if(e.target.id==='cform'){var i=$('#cinp'),v=i.value.trim();if(!v)return;send(S.chat,v)}
+    if(e.target.id==='sform'){var j=$('#sinp'),w=j.value.trim();if(!w)return;var ids=storyIds(),id=ids[S.sIdx];S.story=null;S.sIdx=0;S.tab='inbox';S.chat=id;send(id,w)}
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(S.story||S.sheet||S.chat)){S.story=S.sheet=S.chat=null;render()}});
+  window.addEventListener('resize',function(){if(S.tab==='map')drawMap()});
 
-  // One orchestrated moment: the first time the map opens, the night comes on from 6 PM to 9 PM, once.
-  function playNight(){
-    if(reduce)return;
-    S.hour=18;drawMap();var t=18,iv=setInterval(function(){
-      if(S.touched2||S.tab!=='map'||t>=21){clearInterval(iv);return}
-      t++;S.hour=t;drawMap();},700)}
+  // ---- the night plays while you watch
+  var mapTimer=null;
+  function startMap(){
+    drawMap();
+    clearInterval(mapTimer);
+    if(reduce||S.mapTouched)return;
+    if(!S.mapSeen){S.mapSeen=true;S.hour=18;drawMap()}
+    mapTimer=setInterval(function(){
+      if(S.mapTouched||S.tab!=='map'||!visible||S.sheet||S.story||S.chat){return}
+      S.hour=S.hour>=26?18:S.hour+1;drawMap();
+    },2300);
+  }
+  var visible=true;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden},{threshold:.25}).observe(app)}
+  document.addEventListener('visibilitychange',function(){if(document.hidden)visible=false});
+
+  var EVENTS=[
+    function(){var p=byId.dre;S.got.dre=1;notify(p,'Dre pecked you','Nearby, 2 mi');pulse('dre')},
+    function(){arrive('nico','Nico is nearby','Gaming tonight')},
+    function(){var p=byId.jude;p.story={kind:'text',t:'Patio is perfect tonight.',ago:'just now',c:['#ff5c7d','#7b2cff']};notify(p,'Jude posted a story','Under 1 mi');ring('jude')},
+    function(){arrive('finnhugo','Finn & Hugo are nearby','A couple, under 1 mi')},
+    function(){var p=byId.eli;p.on=1;notify(p,'Eli is online','2 mi');pulse('eli')},
+    function(){var p=byId.reggie;S.got.reggie=1;notify(p,'Reggie pecked you','3 mi');pulse('reggie')},
+    function(){arrive('jon','Jon is nearby','Visiting')}
+  ];
+  function tileFor(id){return $('#grid [data-person="'+id+'"]')}
+  function pulse(id){
+    if(S.tab!=='nearby'||S.sheet||S.story)return;
+    var t=tileFor(id);if(!t){return}
+    if(byId[id].on&&!$('.on',t)){render()}
+    t=tileFor(id);t.classList.remove('heart');void t.offsetWidth;t.classList.add('heart');burstAt(t);
+  }
+  function ring(id){if(S.tab!=='nearby'||S.sheet)return;render();var t=tileFor(id);if(t)t.classList.add('newring')}
+  function arrive(id,t,s){
+    var p=byId[id];S.shown[id]=1;p.just=1;notify(p,t,s);
+    if(S.tab==='nearby'&&!S.sheet&&!S.story){var y=screen.scrollTop;render();screen.scrollTop=0}
+    setTimeout(function(){p.just=0;var el=tileFor(id);if(el){el.classList.remove('arrive')}},4200);
+  }
+  var evTimer=null;
+  function liveTick(){
+    if(!visible||S.sheet||S.story||S.chat){return}
+    if(S.evt<EVENTS.length){EVENTS[S.evt++]()}
+  }
+  if(!reduce){setTimeout(function(){evTimer=setInterval(liveTick,3400)},3200)}
+
   render();
 
   var st=$('#sticky'),hero=$('.hero');
