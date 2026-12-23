@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#0B1014">
 <title>Strut: New cock in town.</title>
 <meta name="description" content="Strut is an app for gay, bi, trans and queer men to meet guys nearby and see who&#x27;s out tonight. Free, no ads, no exact location. Invite-only beta on iPhone in Orlando: one link, no code.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://couchcoopstudios.com/strut/">
 <meta property="og:title" content="Strut: New cock in town.">
 <meta property="og:description" content="Meet guys nearby in Orlando. Free, no ads, no exact location. Invite-only beta on iPhone.">
@@ -336,6 +335,15 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
 .storyv .bg{filter:blur(26px) brightness(.5);transform:scale(1.4)}
 .storyv .sph{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-58%);width:calc(100% - 20px);height:auto;aspect-ratio:336/379;border-radius:20px;object-fit:cover;box-shadow:0 20px 50px -10px #000}
+
+@media (min-width:900px){
+  .hero{padding-top:110px;padding-bottom:60px}
+  .hero .herogrid{max-width:1060px;display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:72px;align-items:start}
+  .hero .copy{padding-top:36px;position:sticky;top:90px}
+  .hero h1{font-size:92px;max-width:7ch}
+  .hero .sub{font-size:20px;max-width:26ch}
+  .hero .stage .app{margin-top:0;height:min(700px,calc(100vh - 150px));min-height:560px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strut", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS", "url": "https://couchcoopstudios.com/strut/", "description": "Strut is an app for gay, bi, trans and queer men to meet guys nearby and see who's out tonight. Free, no ads, no exact location. Invite-only beta on iPhone in Orlando: one link, no code.", "image": "https://couchcoopstudios.com/strut/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Gay, bi, trans and queer men, 18 and older, starting in Orlando. Chat, dates, friends, a relationship or right now: say what you're looking for and filter by it."}}, {"@type": "Question", "name": "Can someone find where I am?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your spot is rounded to about a third of a mile before it leaves your phone, and other people only ever see a rounded distance. You can hide your distance too. Your exact spot is sent only if you tap Send my location in a chat, and only to that chat."}}, {"@type": "Question", "name": "What photos are allowed?", "acceptedAnswer": {"@type": "Answer", "text": "Profile photos, public albums and videos stay clothed: face shots, shirtless, swimwear, gym and going-out photos are fine. No nudity and no underwear-only shots. Profile and public album photos go live after an automatic check says they are fine, about a minute; a person looks at any that are flagged, can't be read or are reported. In a private chat, adults can share with someone who wants it; those photos are not checked in advance, arrive blurred and can be reported."}}, {"@type": "Question", "name": "How do couples work?", "acceptedAnswer": {"@type": "Answer", "text": "Each partner has their own login. One invites the other with a code, and you share one profile that says it's a couple. Either of you can leave any time and get your own profile back."}}, {"@type": "Question", "name": "What's TestFlight?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's own free app for testing apps before they reach the App Store. Strut updates through it, and you can send feedback from it with a screenshot."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Me, Account, Delete account. Your profile, photos, location and the messages you sent are deleted right away."}}]}</script>
 </head>
@@ -349,7 +357,8 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 
 <main id="main">
 <div class="hero">
-  <div class="wrap">
+  <div class="wrap herogrid">
+    <div class="copy">
     <h1>New cock in town.</h1>
     <p class="sub">See who's out near you and where, message anyone, and go too. Free for gay, bi, trans and queer men. No ads.</p>
     <div class="cta">
@@ -357,7 +366,9 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
       <a class="btn quiet" href="#join">How to join</a>
     </div>
     <p class="beta">Invite-only beta on iPhone. Orlando. 100 spots. 18 and older.</p>
+    </div>
 
+    <div class="stage">
     <div class="app" id="app" aria-label="Demo of the Strut app. Tap around.">
       <div class="demo">Demo: everyone here is made up. Photos are AI-made.</div>
       <div class="screen" id="screen"></div>
@@ -367,6 +378,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     <p class="tablead" id="tablead" aria-live="polite"></p>
     <p class="hint">Everyone in this demo is made up, and the photos are AI-made. Real people only show on the map if they choose to.</p>
     <p class="hint">Couples get one shared profile with two logins. Either of you can leave any time.</p>
+    </div>
   </div>
 </div>
 
@@ -483,7 +495,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   var placeById={};PLACES.forEach(function(p){placeById[p.id]=p});
   var SKY=[['#3b2447',.34],['#2f2142',.30],['#241d3a',.26],['#1a1a30',.22],['#141a2a',.18],['#101826',.15],['#0e151f',.12],['#0c131b',.10],['#0B1014',.08]];
   var label=function(h){var x=h%24;return (x%12||12)+' '+(x>=12?'PM':'AM')};
-  var photo=function(p,cls,alt){return '<img class="'+(cls||'')+'" src="'+IMG[p.id]+'" width="336" height="379" alt="'+(alt||'')+'" decoding="async">'};
+  var photo=function(p,cls,alt,lazy){return '<img class="'+(cls||'')+'" src="'+IMG[p.id]+'" width="336" height="379" alt="'+(alt||'')+'" decoding="async"'+(lazy?' loading="lazy"':'')+'>'};
   var avatar=function(p,s){return '<span class="av" style="width:'+(s||48)+'px;height:'+(s||48)+'px">'+'<img src="'+IMG[p.id]+'" alt="" decoding="async" loading="lazy"></span>'};
 
   var threads={
@@ -542,7 +554,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   // ---- screens
   function tileHTML(p,i,extra){
     return '<button class="tile'+(p.story?' story':'')+(p.couple?' couple':'')+(extra||'')+'" data-person="'+p.id+'" style="--i:'+i+'" aria-label="'+p.n+', '+p.a+', '+p.d+(p.story?', has a story':'')+'">'+
-      photo(p,'',null)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+
+      photo(p,'',null,i>=6)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+
       '<span class="cap"><b>'+(p.on?'<i class="on"></i>':'')+p.n+' '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</b>'+p.d+'</span></button>';
   }
   function dist(p){return p.d==='Under 1 mi'?0:parseInt(p.d,10)}
