@@ -317,7 +317,7 @@ STASHDAY = dict(
   ("more", C["stashday"]["more"]),
  ],
  finale=("One number, every payday.", "Coming soon to the App Store. Free for up to 3 funds."),
- links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Terms", "terms.html"), ("Sinking funds guide", "guide/sinking-funds-biweekly-paycheck.html")],
+ links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Terms", "terms.html"), ("Savings goal calculator", "pick-3/"), ("Sinking funds guide", "guide/sinking-funds-biweekly-paycheck.html")],
  legal=["Stashday does the arithmetic for the bills you enter. It is not financial advice."],
 )
 

@@ -26,7 +26,7 @@ def url(rel):
 def prio(rel):
     if rel == "index.html": return "1.0"
     if rel.endswith("/index.html") and rel.count("/") == 1: return "0.9"
-    if "/guide/" in rel or "/how-to/" in rel: return "0.7"
+    if "/guide/" in rel or "/how-to/" in rel or "/pick-3/" in rel: return "0.7"
     return "0.4"
 items = "".join(f"<url><loc>{url(r)}</loc><lastmod>{today}</lastmod><priority>{prio(r)}</priority></url>\n" for r in sorted(paths, key=lambda r: (r.count('/'), r)))
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}</urlset>\n')

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Savings goal calculator by payday: pick 3, get 1 number</title>
+<meta name="description" content="Pick 3 things to save for. Add what each costs, when you need it and when you get paid, and get 1 number to set aside each payday.">
+<link rel="canonical" href="https://couchcoopstudios.com/stashday/pick-3/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stashday">
+<meta property="og:title" content="Savings goal calculator by payday: pick 3, get 1 number">
+<meta property="og:description" content="Pick 3 things to save for. Add what each costs, when you need it and when you get paid, and get 1 number to set aside each payday.">
+<meta property="og:url" content="https://couchcoopstudios.com/stashday/pick-3/">
+<meta property="og:image" content="https://couchcoopstudios.com/stashday/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Savings goal calculator by payday: pick 3, get 1 number">
+<meta name="twitter:description" content="Pick 3 things to save for. Add what each costs, when you need it and when you get paid, and get 1 number to set aside each payday.">
+<meta name="twitter:image" content="https://couchcoopstudios.com/stashday/hero.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Savings goal calculator by payday: pick 3, get 1 number", "url": "https://couchcoopstudios.com/stashday/pick-3/", "description": "Pick 3 things to save for. Add what each costs, when you need it and when you get paid, and get 1 number to set aside each payday.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Couch Co-Op Studios", "item": "https://couchcoopstudios.com/"}, {"@type": "ListItem", "position": 2, "name": "Stashday", "item": "https://couchcoopstudios.com/stashday/"}, {"@type": "ListItem", "position": 3, "name": "Savings goal calculator", "item": "https://couchcoopstudios.com/stashday/pick-3/"}]}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EEF8F3">
+<link rel="icon" type="image/png" href="/stashday/img/icon.png">
+<style>
+/* Look copied from couchcoopstudios.com: /assets/app.css, /assets/doc.css and the Stashday colors */
+@font-face{font-family:"Manrope";font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(/fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(/fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#EEF8F3;--ink:#0B1A4A;--soft:#3D4A75;--card:#fff;--line:rgba(11,26,74,.12);--field:rgba(11,26,74,.5);--deep:#0E3B2E;--go:#0F8A63;
+  --g1:#34C79A;--g2:#FFB547;--g3:#7C8CFF;--bad:#A8321A;
+  --body:"DM Sans",system-ui,-apple-system,sans-serif;--disp:"Manrope",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;z-index:40;background:#fff;padding:8px 14px;border-radius:10px}
+
+.top{position:sticky;top:12px;z-index:30;display:flex;justify-content:center;padding:16px 16px 0;pointer-events:none}
+.bar{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:rgba(238,248,243,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 14px 34px -20px rgba(11,26,74,.55)}
+.bar a,.bar span{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:.92rem;padding:5px 15px;border-radius:99px}
+.bar a:first-child{padding-left:7px}
+.bar img{width:30px;height:30px;border-radius:8px}
+.bar span{background:var(--g1)}
+
+main{position:relative}
+.sky{position:absolute;inset:-120px 0 auto;height:1000px;overflow:hidden;pointer-events:none;background:radial-gradient(32% 34% at 6% 62%,rgba(255,181,71,.24),transparent 70%),radial-gradient(30% 32% at 92% 16%,rgba(124,140,255,.24),transparent 70%),radial-gradient(38% 40% at 60% 60%,rgba(52,199,154,.24),transparent 70%)}
+.hero{position:relative;padding:52px 0 30px;text-align:center}
+h1{font:800 clamp(2.4rem,5.6vw,4.4rem)/1 var(--disp);letter-spacing:-.045em;margin:0 auto 20px;text-wrap:balance}
+h1 span{display:block}
+.lede{font-size:1.15rem;color:var(--soft);max-width:34em;margin:0 auto;text-wrap:pretty}
+h2{font:800 clamp(1.5rem,2.6vw,1.95rem)/1.15 var(--disp);letter-spacing:-.03em;margin:0 0 6px}
+
+.tool{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:88px}
+form{background:var(--card);border-radius:32px;padding:32px;box-shadow:0 0 0 1px var(--line),0 40px 90px -60px rgba(11,26,74,.55)}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font:800 1.2rem/1.3 var(--disp);letter-spacing:-.02em}
+label{display:block;font-weight:700;font-size:.92rem;margin:0 0 6px}
+input,select{display:block;width:100%;height:52px;padding:0 14px;border:0;border-radius:14px;background:var(--card);color:var(--ink);font:500 1.05rem var(--body);box-shadow:inset 0 0 0 1px var(--field);-webkit-appearance:none;appearance:none}
+input::placeholder{color:#5B6688;opacity:1}
+input[type=date]{text-align:left}input::-webkit-date-and-time-value{text-align:left;margin:0}
+select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230B1A4A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px}
+input:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-offset:0;border-radius:14px}
+[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--bad)}
+.err{margin:6px 0 0;color:var(--bad);font-weight:700;font-size:.92rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.hint{margin:10px 0 0;font-size:.92rem;color:var(--soft)}
+.goal{margin-top:22px;padding:20px;border-radius:22px;background:color-mix(in srgb,var(--c) 14%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.goal legend{float:left;width:100%;display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:1.08rem}.goal legend+*{clear:both}
+.goal legend i{flex:none;width:16px;height:16px;border-radius:50%;border:4px solid var(--c)}
+.goal .two{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.g1{--c:var(--g1)}.g2{--c:var(--g2)}.g3{--c:var(--g3)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font:700 1rem var(--body);cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 2px var(--go)}
+
+.out{position:sticky;top:92px;scroll-margin-top:92px;background:var(--deep);color:#fff;border-radius:32px;padding:30px 30px 26px;box-shadow:0 50px 90px -46px rgba(10,80,55,.75)}
+.out h2{color:#fff;text-align:center}
+.ring{position:relative;width:min(290px,100%);margin:16px auto 20px;aspect-ratio:1}
+.ring svg{display:block;width:100%;height:100%}
+.ring circle{fill:none;stroke-width:13;transition:stroke-dasharray .5s cubic-bezier(.2,.8,.2,1),stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:34px}
+.num{font:800 3.6rem/1 var(--disp);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.num.m{font-size:2.7rem}.num.l{font-size:2rem}
+.per{margin-top:6px;font-weight:700;color:#CDEFE1}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.16)}
+.rows i{width:16px;height:16px;border-radius:50%;border:4px solid var(--c)}
+.rows b{overflow-wrap:anywhere}
+.rows .amt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rows small{grid-column:2/-1;font-size:.92rem;color:#CDEFE1}
+.falls{margin-top:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16)}
+.falls h3{font:800 1.08rem/1.3 var(--disp);letter-spacing:-.02em;margin:0 0 10px}
+.falls ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.falls li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:.95rem}
+.falls li span{color:#CDEFE1}
+.falls li b{font-variant-numeric:tabular-nums}
+.falls li div{grid-column:1/-1;height:10px;border-radius:9px;background:rgba(255,255,255,.14)}
+.falls li div i{display:block;height:100%;border-radius:9px;background:var(--g1);transition:width .5s}
+.out .hint{color:#CDEFE1}
+.out button{margin-top:18px;width:100%;background:var(--g1);box-shadow:none}
+.out button:hover{filter:brightness(1.06)}
+#copytext{width:100%;height:150px;margin-top:12px;padding:12px;border:0;border-radius:14px;font:500 1rem/1.5 var(--body);color:var(--ink)}
+
+.peek{display:none}
+.cta{position:relative;background:var(--g1);padding:64px 0}
+.cta .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center}
+.cta img{display:block;width:96px;height:96px;border-radius:23px;box-shadow:0 20px 44px -20px rgba(11,26,74,.6)}
+.cta p{margin:0;font-size:1.1rem}
+.cta a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+.more{padding:72px 0 80px}
+.more .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.more h3{font:800 1.3rem/1.2 var(--disp);letter-spacing:-.025em;margin:0 0 8px}
+.more p{margin:0;color:var(--soft)}
+.more a,footer a{text-decoration-color:var(--g1);text-decoration-thickness:2px;text-underline-offset:3px}
+.more a{color:var(--ink);font-weight:700}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:.92rem;color:var(--soft)}
+footer nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-bottom:12px}
+footer nav a{display:flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none}
+footer img{width:54px;height:auto;display:block}
+footer p{margin:0 0 6px;max-width:70ch}
+@media(max-width:900px){
+  .tool{grid-template-columns:minmax(0,1fr)}
+  .out{position:static}
+  .cta .wrap{grid-template-columns:auto minmax(0,1fr)}.cta a{grid-column:1/-1;justify-content:center}
+  .more .wrap{grid-template-columns:minmax(0,1fr)}
+  .peek{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:8px 22px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;box-shadow:0 18px 40px -16px rgba(11,26,74,.8);transition:transform .3s,visibility .3s}
+  .peek b{font:800 1.5rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .peek span{font-weight:700;color:#CDEFE1}
+  .peek.off{transform:translateY(130px);visibility:hidden}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  .hero{padding:34px 0 24px}.lede{font-size:1.07rem}
+  form,.out{padding:22px 18px;border-radius:26px}
+  .goal{padding:16px 14px;margin-top:16px}
+  .two{gap:10px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .goal .two{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+  input,select{font-size:1rem;padding:0 10px}
+  select{padding-right:26px;background-position:right 9px center;background-size:11px}
+  .cta{padding:44px 0}.cta img{width:72px;height:72px;border-radius:18px}.cta .wrap{gap:18px}
+  .more{padding:52px 0}
+}
+@media(max-width:350px){.goal .two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the calculator</a>
+<header class="top"><nav class="bar" aria-label="Stashday"><a href="/stashday/"><img src="/stashday/img/icon.png" alt="" width="30" height="30">Stashday</a><span>Coming soon</span></nav></header>
+<main>
+<div class="sky" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="hero">
+    <h1><span>“Save more” isn’t a goal.</span><span>These 3 are.</span></h1>
+    <p class="lede">Pick 1 bill you know is coming, 1 that always gets you, and 1 that's fun. Add what each costs, when you need it and when you get paid. You'll get 1 number to set aside each payday.</p>
+  </header>
+  <div class="tool">
+    <form id="plan" novalidate autocomplete="off">
+      <fieldset>
+        <legend>When you get paid</legend>
+        <div class="two">
+          <div><label for="every">How often</label>
+            <select id="every"><option value="week">Every week</option><option value="2weeks" selected>Every 2 weeks</option><option value="twice">Twice a month</option><option value="month">Once a month</option></select></div>
+          <div id="f-next"><label for="next">Next payday</label><input id="next" type="date" aria-describedby="e-next"></div>
+          <div id="f-d1" hidden><label for="d1" id="l-d1">Payday</label><select id="d1"></select></div>
+          <div id="f-d2" hidden><label for="d2">Second payday</label><select id="d2"></select></div>
+        </div>
+        <p class="err" id="e-next" hidden></p>
+        <p class="hint">If a payday lands on a weekend, this counts the Friday before.</p>
+      </fieldset>
+      <div id="goals"></div>
+      <p class="hint">Already saved some? Enter only what's left.</p>
+      <div class="btns"><button type="button" id="clear">Clear the example</button></div>
+    </form>
+    <section class="out" id="number" aria-labelledby="h-out">
+      <h2 id="h-out">Your number</h2>
+      <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true" id="ring"></svg><div><span class="num" id="num">$155</span><span class="per" id="per">each payday</span></div></div>
+      <p class="sr" id="say" role="status"></p>
+      <ul class="rows" id="rows"></ul>
+      <div class="falls" id="falls"><h3>It drops as you finish each one</h3><ol id="steps"></ol></div>
+      <p class="hint"><span id="isex">Example numbers, not financial advice.</span> Nothing you type leaves this page.</p>
+      <button type="button" id="copy">Copy my plan</button>
+      <textarea id="copytext" aria-label="Your plan, ready to copy" readonly hidden></textarea>
+    </section>
+  </div>
+</div>
+<section class="cta"><div class="wrap"><img src="/stashday/img/icon.png" alt="" width="96" height="96"><div><h2>Stashday does this every payday.</h2><p>Coming soon to iPhone.</p></div><a href="/stashday/">See the app</a></div></section>
+<section class="more"><div class="wrap">
+  <div><h3>How the math works</h3><p>Each cost is divided by the paydays left before you need the money, then the three are added up. A payday on the day it's due counts. Each amount rounds up to the next cent, so you don't end up short.</p></div>
+  <div><h3>If the number is too high</h3><p>Try a later date for the fun one first. More paydays means less from each. The bill with a fixed due date is the one to keep.</p></div>
+  <div><h3>More than 3 bills?</h3><p>The same idea works for every bill that doesn't come monthly. Read <a href="/stashday/guide/sinking-funds-biweekly-paycheck.html">how to plan sinking funds on a biweekly paycheck</a>.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <nav aria-label="Pages"><a href="/"><img src="/assets/brand/couch-co-op-studios-mark-600.png" alt="Couch Co-Op Studios" width="54" height="34"></a><a href="/stashday/">Stashday</a><a href="/stashday/support.html">Support</a><a href="/stashday/privacy.html">Privacy</a></nav>
+  <p>This page does the arithmetic for the numbers you enter. It is not financial advice.</p>
+  <p>&copy; 2026 Couch Co-Op Studios. iPhone is a trademark of Apple Inc., registered in the U.S. and other countries.</p>
+</div></footer>
+<a class="peek" id="peek" href="#number"><span>Set aside each payday</span><b id="peeknum">$155</b></a>
+<script>
+{
+// Pay math. Dates are whole-day numbers, so time zones and clock changes can't move them.
+const day = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 864e5);
+const parts = n => { const t = new Date(n * 864e5); return [t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()]; };
+const parseDay = s => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null;
+  const n = day(+m[1], +m[2], +m[3]), p = parts(n);
+  return p[0] === +m[1] && p[1] === +m[2] && p[2] === +m[3] ? n : null;
+};
+const isoDay = n => { const [y, m, d] = parts(n); return `${y}-${String(m).padStart(2, 0)}-${String(d).padStart(2, 0)}`; };
+// A Saturday or Sunday payday pays on the Friday before, the same as in Stashday.
+const toWeekday = n => { const w = parts(n) && new Date(n * 864e5).getUTCDay(); return w === 6 ? n - 1 : w === 0 ? n - 2 : n; };
+const monthDay = (y, m, d) => day(y, m, Math.min(d, parts(day(y, m + 1, 0))[2])); // the 31st means the last day
+
+// Every payday from `today` through `end`.
+// pay = {every:'week'|'2weeks', next:dayNumber} or {every:'twice'|'month', days:[1..31]}
+function paydays(pay, today, end) {
+  const out = new Set();
+  if (pay.every === 'week' || pay.every === '2weeks') {
+    const step = pay.every === 'week' ? 7 : 14;
+    let n = pay.next; if (n < today) n += Math.ceil((today - n) / step) * step;
+    for (; n <= end + 2; n += step) out.add(toWeekday(n));
+  } else {
+    let [y, m] = parts(today);
+    for (; day(y, m, 1) <= end + 3; m === 12 ? (y++, m = 1) : m++) for (const d of pay.days) out.add(toWeekday(monthDay(y, m, d)));
+  }
+  return [...out].filter(n => n >= today && n <= end).sort((a, b) => a - b);
+}
+// "$1,300.50" -> 130050 cents, or null
+function cents(s) {
+  const t = String(s ?? '').replace(/[$,\s]/g, '');
+  if (!/^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(t)) return null;
+  const c = Math.round(parseFloat(t) * 100);
+  return c > 0 && c <= 1e9 ? c : null;
+}
+// goals = [{cost: cents, due: dayNumber}]; each amount rounds up to the next cent so a goal never ends short
+function plan(goals, pay, today) {
+  const rows = goals.map(g => {
+    const n = paydays(pay, today, g.due).length;
+    return { ...g, n, each: n ? Math.ceil(g.cost / n) : 0 };
+  });
+  const live = rows.filter(r => r.n), max = Math.max(0, ...live.map(r => r.n));
+  const dates = live.length ? paydays(pay, today, Math.max(...live.map(r => r.due))) : [];
+  // How the number falls as goals finish
+  const steps = [];
+  for (const n of [...new Set(live.map(r => r.n))].sort((a, b) => a - b)) {
+    const from = steps.length ? steps.at(-1).to : 0;
+    steps.push({ from, to: n, first: dates[from], last: dates[n - 1], each: live.filter(r => r.n >= n).reduce((s, r) => s + r.each, 0) });
+  }
+  return { rows, dates, max, steps, number: live.reduce((s, r) => s + r.each, 0) };
+}
+const $ = id => document.getElementById(id);
+const now = new Date(), today = day(now.getFullYear(), now.getMonth() + 1, now.getDate());
+const SLOTS = [
+  { title: '1 bill you know is coming', hint: 'Car registration', short: 'The bill you know' },
+  { title: '1 that always gets you', hint: 'Holidays', short: 'The one that gets you' },
+  { title: '1 that\'s fun', hint: 'Summer trip', short: 'The fun one' },
+];
+// The example: paid every 2 weeks from January 15. Once those dates pass, they move ahead a year at a time.
+function example() {
+  const jan15 = day(2027, 1, 15); let y = 2027; while (day(y, 6, 18) - 60 < today) y++;
+  return { every: '2weeks', next: isoDay(jan15 + Math.ceil(Math.max(0, today - jan15) / 14) * 14), d1: '15', d2: '31', ex: true,
+    g: [['Car registration', '180', `${y}-06-18`], ['Holidays', '920', `${y}-12-01`], ['Summer trip', '1,300', `${y}-07-02`]] };
+}
+const blank = s => ({ ...s, ex: false, next: '', g: SLOTS.map(() => ['', '', '']) });
+const usd = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
+const nice = (n, yr) => new Date(n * 864e5).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', ...(yr && { year: 'numeric' }) });
+const count = n => n === 1 ? '1 payday' : `${n} paydays`;
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
+
+$('goals').innerHTML = SLOTS.map((s, i) => `<fieldset class="goal g${i + 1}"><legend><i></i>${s.title}</legend>
+<div><label for="n${i}">What is it?</label><input id="n${i}" type="text" maxlength="40" placeholder="${s.hint}"></div>
+<div class="two"><div><label for="c${i}">What it costs</label><input id="c${i}" type="text" inputmode="decimal" maxlength="12" placeholder="$" aria-describedby="e${i}"></div>
+<div><label for="w${i}">Needed by</label><input id="w${i}" type="date" aria-describedby="e${i}"></div></div><p class="err" id="e${i}" hidden></p></fieldset>`).join('');
+const ends = ['th', 'st', 'nd', 'rd'], nth = d => d + (d > 10 && d < 14 ? 'th' : ends[d % 10] || 'th');
+$('d1').innerHTML = $('d2').innerHTML = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">${nth(i + 1)}</option>`).join('') + '<option value="31">Last day</option>';
+
+let state, copyText = '';
+const FIELDS = ['every', 'next', 'd1', 'd2'];
+function fill(s) {
+  state = s; FIELDS.forEach(k => { $(k).value = s[k]; });
+  s.g.forEach((g, i) => { $('n' + i).value = g[0]; $('c' + i).value = g[1]; $('w' + i).value = g[2]; });
+  draw();
+}
+function read() {
+  FIELDS.forEach(k => { state[k] = $(k).value; });
+  state.g = SLOTS.map((_, i) => [$('n' + i).value, $('c' + i).value, $('w' + i).value]);
+}
+function fail(box, inputs, msg) {
+  $(box).textContent = msg; $(box).hidden = !msg;
+  Object.entries(inputs).forEach(([id, bad]) => bad ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid'));
+}
+function draw() {
+  const s = state, byDate = s.every === 'week' || s.every === '2weeks';
+  $('f-next').hidden = !byDate; $('f-d1').hidden = byDate; $('f-d2').hidden = s.every !== 'twice';
+  $('l-d1').textContent = s.every === 'twice' ? 'First payday' : 'Payday';
+  $('clear').textContent = s.ex ? 'Clear the example' : 'Start over';
+  $('isex').textContent = s.ex ? 'Example numbers, not financial advice.' : 'This is arithmetic, not financial advice.';
+
+  const next = parseDay(s.next), far = today + 3660;
+  let payErr = '';
+  if (byDate && next !== null && (next > today + 45 || next < today - 400)) payErr = 'Check this date. It should be your next payday.';
+  fail('e-next', { next: !!payErr }, payErr);
+  const payOK = !byDate || (next !== null && !payErr);
+  const pay = byDate ? { every: s.every, next } : { every: s.every, days: s.every === 'twice' ? [+s.d1, +s.d2] : [+s.d1] };
+
+  const goals = [];
+  s.g.forEach(([name, cost, when], i) => {
+    const c = cents(cost), due = parseDay(when);
+    let badC = false, badW = false, msg = '';
+    if (cost.trim() && c === null) { badC = true; msg = 'Enter the cost as a number, like 180.'; }
+    else if (due !== null && due < today) { badW = true; msg = 'That date has passed. Pick a later one.'; }
+    else if (due !== null && due > far) { badW = true; msg = 'Pick a date in the next 10 years.'; }
+    fail('e' + i, { ['c' + i]: badC, ['w' + i]: badW }, msg);
+    if (c !== null && due !== null && !msg) goals.push({ i, name: name.trim() || SLOTS[i].short, cost: c, due });
+  });
+  const p = payOK ? plan(goals, pay, today) : { rows: [], steps: [], number: 0 };
+  show(p, payOK, goals.length);
+}
+function show(p, payOK, filled) {
+  const has = p.number > 0, num = has ? usd(p.number) : '$0';
+  $('num').textContent = $('peeknum').textContent = num;
+  $('num').className = 'num' + (num.length > 9 ? ' l' : num.length > 6 ? ' m' : '');
+  $('per').textContent = has ? 'each payday' : !payOK ? ($('e-next').hidden ? 'Add your next payday' : 'Check your next payday') : filled ? 'No payday before then' : 'Add a cost and a date';
+  // ring: one arc per goal, sized by its share of the number
+  const R = 52, C = 2 * Math.PI * R, live = p.rows.filter(r => r.n), gap = live.length > 1 ? 16 : 0; let at = 0;
+  $('ring').innerHTML = `<circle cx="60" cy="60" r="${R}" stroke="rgba(255,255,255,.14)"/>` + live.map(r => {
+    const room = C - gap * live.length, len = Math.max(.1, r.each / p.number * room), off = at; at += len + gap;
+    return `<circle cx="60" cy="60" r="${R}" stroke="var(--g${r.i + 1})" ${gap ? 'stroke-linecap="round"' : ''} stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;
+  }).join('');
+  $('rows').replaceChildren(...p.rows.map(r => el('li', 'g' + (r.i + 1), el('i'), el('b', '', r.name), el('b', 'amt', r.n ? usd(r.each) : usd(r.cost)),
+    el('small', '', r.n ? `${usd(r.cost)} by ${nice(r.due, true)}, ${count(r.n)}` : `No payday before ${nice(r.due, true)}, so this one isn't in your number.`))));
+  $('falls').hidden = p.steps.length < 2;
+  $('steps').replaceChildren(...p.steps.map(t => {
+    const fill = el('i'); fill.style.width = Math.max(2, t.each / p.steps[0].each * 100) + '%';
+    const one = t.to - t.from === 1, y = parts(t.first)[0] !== parts(today)[0] || parts(t.last)[0] !== parts(today)[0];
+    return el('li', '', el('span', '', one ? `${nice(t.first, y)}, 1 payday` : `${nice(t.first, y && parts(t.first)[0] !== parts(t.last)[0])} to ${nice(t.last, y)}, ${count(t.to - t.from)}`), el('b', '', usd(t.each)), el('div', '', fill));
+  }));
+  copyText = has ? [`Set aside each payday: ${num}`, ...live.map(r => `${r.name}: ${usd(r.each)} for ${count(r.n)} (${usd(r.cost)} by ${nice(r.due, true)})`)].join('\n') : '';
+  $('copy').hidden = !has; $('copy').textContent = 'Copy my plan'; $('copytext').hidden = true;
+  clearTimeout(show.t); show.t = setTimeout(() => { $('say').textContent = has ? `${num} each payday` : ''; }, 700);
+}
+function edited() { state.ex = false; read(); draw(); }
+$('plan').addEventListener('submit', e => { e.preventDefault(); $('number').scrollIntoView(); });
+$('plan').addEventListener('input', edited);
+$('plan').addEventListener('change', edited);
+$('clear').addEventListener('click', () => { read(); fill(blank(state)); $('every').focus(); });
+$('copy').addEventListener('click', () => {
+  const done = () => { $('copy').textContent = 'Copied'; }, byHand = () => { $('copytext').hidden = false; $('copytext').value = copyText; $('copytext').select(); };
+  try { navigator.clipboard.writeText(copyText).then(done, byHand); } catch { byHand(); }
+});
+const seen = new IntersectionObserver(([e]) => $('peek').classList.toggle('off', e.isIntersecting || e.boundingClientRect.top < 0), { rootMargin: '0px 0px -120px' });
+seen.observe($('number'));
+
+fill(example());
+}
+</script>
+</body>
+</html>
