@@ -285,7 +285,7 @@ FANTASYQUEENS = dict(
  h1=["Your watch party,", "scored."],
  lede="Start a private house for your group. Pick your queens, vote on the rules before the season, and see who's leading after every episode.",
  note="Free to play. Private houses for your group.", cta2=("How it works", "#how"),
- screens=["shot2.jpg", "shot3.jpg", "shot4.jpg"],
+ screens=["shot2.jpg", "shot5.jpg", "shot4.jpg"],
  trust=[t for _, t in C["fantasyqueens"]["trust"]],
  css=FQ_CSS, js=FQ_JS,
  blocks=[
@@ -296,7 +296,7 @@ FANTASYQUEENS = dict(
    ("target", "Boot Pick", "Call who goes home, with a backup for a double elimination.")])),
   ("raw", FQ_PLAY),
   ("stories", dict(items=[
-   dict(h="Picks that stay honest.", p=["Picks for each episode open when the last one ends, so nobody picks days ahead with spoilers in hand. Pick together while you watch, or pick late for a small penalty. The app records when each pick was saved, and everyone's picks show once the episode starts."], screens=["shot4.jpg"], alt="Making a Weekly Call"),
+   dict(h="Picks that stay honest.", p=["Picks for each episode open when the last one ends, so nobody picks days ahead with spoilers in hand. Pick together right after the show, or later for a small penalty. The app records when each pick was saved, and everyone's picks show once the episode starts."], screens=["shot4.jpg"], alt="Making a Weekly Call"),
    dict(h="Your house, your rules.", p=["Before the season starts, members vote on the rules: team size, the pick window, what a late pick costs and more. The majority wins, the result goes into a rule book everyone can read, and the rules lock when the season starts."], screens=["shot2.jpg"], alt="The rules vote screen"),
   ])),
   ("steps", dict(id="how", alt=True, h="How it works", items=[(a, landing.esc(b)) for a, b in C["fantasyqueens"]["steps"]])),

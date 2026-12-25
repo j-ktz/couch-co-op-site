@@ -61,7 +61,7 @@ APPS = [
       fan="home/vote.jpg", devices=[("duo", "home/duo-home.webp", "Fantasy Queens on the unfolded iPhone Duo"), ("reg", "home/vote.webp", "The rules vote on iPhone")],
       line="Fantasy leagues for your Drag Race watch party. Pick your queens, vote on the rules, see who leads after every episode.",
       points=["Draft your queens with your watch-party group", "Vote on the rules before the premiere", "A leaderboard that updates after every episode"],
-      screens=[("shot2.jpg", "Rules vote screen"), ("shot3.jpg", "Leaderboard after an episode"), ("shot4.jpg", "A house's queens")]),
+      screens=[("shot2.jpg", "Rules vote screen"), ("shot5.jpg", "Watch-party running order"), ("shot4.jpg", "A house's queens")]),
  dict(slug="sitout", name="Sitout", g="#E2FB2C", ink=NAVY, live=False,
       fan="home/live.jpg", devices=[("max", "home/live.webp", "A live round with scores on iPhone 17 Pro Max"), ("reg", "home/summary.webp", "Night complete: the winner and standings")],
       line="Runs a pickleball round robin from one phone. Fair sit-outs, rotating partners, standings at the end of the night.",
