@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B1014">
 <title>Strut: New cock in town.</title>
-<meta name="description" content="Strut is an app for gay, bi, trans and queer men to meet guys nearby and see who&#x27;s out tonight. Free, no ads, and your exact location is never shown unless you share it. iPhone beta in Orlando, 100 spots: one link, no code.">
+<meta name="description" content="For gay, bi, trans and queer men who know what they want. See who&#x27;s near, see who&#x27;s out, and make your move. Free, no ads. iPhone beta in Orlando, 100 spots, 18 and older.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://couchcoopstudios.com/strut/">
 <meta property="og:title" content="Strut: New cock in town.">
-<meta property="og:description" content="Meet guys nearby in Orlando. Free, no ads, and your exact location is never shown unless you share it. iPhone beta, 100 spots.">
+<meta property="og:description" content="See who's near, see who's out, and make your move. For gay, bi, trans and queer men. Free, no ads. iPhone beta in Orlando, 18 and older.">
 <meta property="og:url" content="https://couchcoopstudios.com/strut/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://couchcoopstudios.com/strut/img/icon.png">
@@ -40,7 +40,8 @@ p{margin:0}
 .btn.quiet{background:transparent;color:var(--bone);box-shadow:0 0 0 1.5px var(--slate) inset}
 .btn.sm{min-height:40px;padding:0 16px;font-size:15px}
 
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));background:linear-gradient(#0B1014ee,#0B101400)}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;padding-top:max(10px,env(safe-area-inset-top));transition:background .2s,box-shadow .2s}
+.bar.stuck{background:#0B1014;box-shadow:0 1px 0 #ffffff1a}
 .bar .brand{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--bone);text-decoration:none}
 .bar img{width:34px;height:34px;border-radius:9px}
 
@@ -51,118 +52,309 @@ p{margin:0}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .beta{margin-top:14px;font-size:14px;color:var(--mist)}
 
-/* the app, in a frame */
-.app{position:relative;height:690px;margin-top:28px;display:flex;flex-direction:column;border:1px solid var(--slate);border-radius:28px;background:var(--ink);overflow:hidden;box-shadow:0 30px 60px -30px #000}
-.demo{background:var(--comb);color:#fff;font-size:12px;font-weight:600;text-align:center;padding:5px 8px;flex:none}
-.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 14px 96px;scrollbar-width:none}
-.screen::-webkit-scrollbar{display:none}
-.title{font-size:30px;margin:2px 2px 12px}
-.tabs{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:6px 4px;border-radius:30px;background:#1d252cf2;border:1px solid var(--slate);backdrop-filter:blur(10px)}
-.tabs button{background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 0;border-radius:24px;font-size:10.5px;font-weight:600;color:var(--mist);cursor:pointer;position:relative}
-.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabs button[aria-selected=true]{color:var(--comb-l);background:#ffffff12}
-.tabs .badge{position:absolute;top:2px;right:22%;min-width:17px;height:17px;border-radius:9px;background:var(--comb);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+/* One drawn phone, used for every app picture and for the demo. Everything is sized from --w, the width of the glass. */
+.phone{--u:calc(var(--w)/402);position:relative;flex:none;width:calc(var(--w) + 30*var(--u));margin:0;padding:calc(15*var(--u));border-radius:calc(77*var(--u));
+  background:linear-gradient(97deg,#c9ced3 0,#747b82 1.6%,#9ba2a8 4%,#5d646b 30%,#7e858c 52%,#50575e 74%,#8f969c 96%,#5a6168 98.4%,#b9bfc4 100%);
+  box-shadow:inset 0 0 calc(2*var(--u)) #ffffff8c,inset 0 calc(-3*var(--u)) calc(4*var(--u)) #0000004d,0 calc(26*var(--u)) calc(44*var(--u)) calc(-14*var(--u)) #000000b3,0 calc(60*var(--u)) calc(100*var(--u)) calc(-30*var(--u)) #000}
+/* the dark bezel */
+.phone:before{content:"";position:absolute;inset:calc(4.5*var(--u));border-radius:calc(72.5*var(--u));background:#030405;box-shadow:0 0 0 calc(1*var(--u)) #1d2226}
+.glass{position:relative;display:block;width:var(--w);border-radius:calc(62*var(--u));overflow:hidden;background:#05080b;aspect-ratio:402/874}
+.glass>img{display:block;width:100%;height:100%;object-fit:cover}
+/* the camera cutout */
+.cam{position:absolute;z-index:61;left:50%;top:calc(var(--cam-top,14)*var(--u));width:calc(124*var(--u));height:calc(36*var(--u));margin-left:calc(-62*var(--u));border-radius:calc(18*var(--u));background:#000;pointer-events:none}
+.cam:after{content:"";position:absolute;right:calc(11*var(--u));top:calc(11*var(--u));width:calc(14*var(--u));height:calc(14*var(--u));border-radius:50%;background:radial-gradient(circle at 38% 36%,#3d5578 0,#16202f 34%,#080b10 70%)}
+/* the glare: one soft band across the top corner */
+.glare{position:absolute;z-index:62;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(122deg,#ffffff1c 0,#ffffff0d 17%,#ffffff05 29%,transparent 29.6%);box-shadow:inset 0 0 0 calc(.8*var(--u)) #ffffff14}
+/* side buttons: action, volume up and down on the left, power on the right */
+.keys,.keys:before,.keys:after,.key1{position:absolute;background:linear-gradient(#a9afb5,#6a7178 12%,#5a6168 88%,#30363b);width:calc(5*var(--u));border-radius:calc(2*var(--u))}
+.keys{left:calc(-3*var(--u));top:calc(176*var(--u));height:calc(33*var(--u));z-index:-1}
+.keys:before,.keys:after{content:"";left:0;height:calc(62*var(--u))}
+.keys:before{top:calc(66*var(--u))}.keys:after{top:calc(146*var(--u))}
+.key1{right:calc(-3*var(--u));top:calc(262*var(--u));height:calc(100*var(--u));z-index:-1}
+.phone{isolation:isolate}
 
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
-.chip{flex:none;border:1px solid var(--slate);background:transparent;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--bone)}
-.chip[aria-pressed=true]{background:var(--bone);color:var(--ink);border-color:var(--bone)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tile{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;border:0;padding:0;cursor:pointer;text-align:left}
-.tile .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:54px;font-stretch:125%;font-weight:800;color:#ffffffcc;padding-bottom:22px}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 6px;background:linear-gradient(transparent,#000000b8);font-size:12px;line-height:1.25}
-.tile .cap b{font-size:13px;display:block}
-.tile .tag{position:absolute;left:6px;top:6px;background:#0b1014cc;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;color:var(--neon)}
-.on{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--online);margin-right:4px}
-.ver{color:var(--neon)}
-.story{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l)}
+/* the demo phone. Drawn to match build 137. */
+:root{--spring:cubic-bezier(.2,.9,.3,1.25);--glide:cubic-bezier(.4,0,.2,1);--ringg:conic-gradient(from 200deg,#ffb020,#ff5c7d,#f3174e,#32ecf6,#3ddc97,#ffb020)}
+.phone.live{--w:calc((100vw - 14px)*402/432);--cam-top:12;margin:26px -13px 0}
+@media (min-width:460px){.phone.live{--w:372px;margin-inline:auto}}
+.live .glass{aspect-ratio:auto;height:max(690px,calc(var(--w)*2.1))}
+.app{--sb:50px;position:relative;height:100%;padding-top:var(--sb);display:flex;flex-direction:column;background:var(--ink);overflow:hidden}
+.sb{position:absolute;z-index:60;left:0;right:0;top:0;height:var(--sb);display:flex;align-items:center;justify-content:space-between;padding:2px 9% 0 13%;font-size:15px;font-weight:600;color:#fff;pointer-events:none}
+.sb svg{height:12px;width:auto;fill:#fff;display:block}
+.app button{-webkit-tap-highlight-color:transparent}
+.i{width:1.15em;height:1.15em;fill:currentColor;flex:none;vertical-align:-.2em}
+.i.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.screen{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:16px 12px 104px;scrollbar-width:none}
+.screen::-webkit-scrollbar,.scr::-webkit-scrollbar,.hs::-webkit-scrollbar{display:none}
+.hd{display:flex;align-items:center;gap:8px;margin:0 2px 12px;min-height:38px}
+.title{font-size:29px;margin:0 auto 0 0}
+.round{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#161d23;border:1px solid #ffffff1f;color:var(--bone);font-size:17px;cursor:pointer;padding:0}
+.round[aria-pressed=true]{color:var(--neon);border-color:#32ecf677}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;border-radius:99px;padding:0 14px;background:#161d23;border:1px solid #ffffff1f;color:var(--bone);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.pill[aria-pressed=true]{background:var(--neon);border-color:var(--neon);color:#06242a}
+.eyb{font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--mist);margin:4px 2px 8px}
+.seal{color:var(--neon);width:1.05em;height:1.05em}
+.onl{color:var(--online)}
 .hint{margin-top:12px;font-size:13px;color:var(--mist)}
-
-/* Tonight */
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:3px;margin-bottom:12px}
-.seg button{border:0;background:none;border-radius:10px;padding:8px;font-weight:600;font-size:15px;cursor:pointer;color:var(--mist)}
-.seg button[aria-selected=true]{background:var(--bone);color:var(--ink)}
-.read{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 2px 8px}
-.time{font-size:40px;font-stretch:125%;font-weight:800;letter-spacing:-.03em;line-height:1;text-shadow:0 0 18px #32ecf655}
-.tally{font-size:13px;color:var(--mist);text-align:right}.tally b{color:var(--bone)}
-.map{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#101820}
-.map svg{position:absolute;inset:0;width:100%;height:100%}
-.pin{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:pointer;text-align:center;min-width:60px}
-.pin .dot{display:grid;place-items:center;margin:0 auto;border-radius:50%;font-weight:800;color:#fff;background:var(--comb);transition:width .35s,height .35s,box-shadow .35s}
-.pin.zero .dot{background:#26323b;color:var(--mist);box-shadow:none!important}
-.pin .nm{display:block;margin-top:4px;font-size:11px;font-weight:700;line-height:1.1;background:#0b1014d9;border-radius:99px;padding:3px 7px;white-space:nowrap}
-.pin[aria-pressed=true] .nm{background:var(--bone);color:var(--ink)}
-.pin[aria-pressed=true] .dot{outline:2px solid var(--neon);outline-offset:3px}
-.dial{padding:12px 2px 0}
-.dial label{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:0;touch-action:pan-y}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--neon) var(--p,40%),var(--slate) var(--p,40%));box-shadow:0 0 14px -2px #32ecf688}
-input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--slate)}
-input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--neon)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-13px;border-radius:50%;background:var(--ink);border:3px solid var(--neon);box-shadow:0 0 16px #32ecf6aa}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid var(--neon);box-shadow:0 0 16px #32ecf6aa}
-.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mist)}
-.place{margin-top:12px;background:var(--card);border-radius:16px;padding:14px;display:grid;gap:8px}
-.place h3{font-size:20px}.meta{color:var(--mist);font-size:14px}
-.faces{display:flex;align-items:center;font-size:13px;color:var(--mist)}
-.faces i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;font-style:normal;color:#10161b;border:2px solid var(--card);margin-left:-7px}
-.faces i:first-child{margin-left:0}.faces span{margin-left:9px}
-.go{width:100%}.go[aria-pressed=true]{background:var(--online);color:#06231a;box-shadow:none}
-.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.sub2{font-size:13px;color:var(--mist);margin-top:4px}
+.meta{color:var(--mist);font-size:14px}
+.card{background:#141b20;border:1px solid #ffffff1a;border-radius:20px;padding:14px;margin-bottom:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sw{position:relative;width:51px;height:31px;border-radius:16px;background:#3a454e;border:0;cursor:pointer;flex:none;transition:background .2s}
+.chev{color:var(--mist);margin-left:auto;font-size:15px}
+.lk{background:none;border:0;padding:6px 0;color:var(--comb-l);font-weight:700;font-size:15px;cursor:pointer;text-align:left}
+.tail{opacity:0;transition:opacity .25s}.tail.seen{opacity:1}
+
+/* tab bar */
+.tabs{position:absolute;z-index:4;left:14px;right:14px;bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);padding:4px;border-radius:34px;background:#273038ed;border:1px solid #ffffff2e;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs button{background:none;border:0;display:grid;justify-items:center;gap:2px;padding:7px 0 6px;border-radius:30px;font-size:10.5px;font-weight:600;color:var(--bone);cursor:pointer;position:relative;min-width:0}
+.tabs .i{width:23px;height:23px}
+.tabs button[aria-selected=true]{color:var(--comb-l);background:#0b1014b8}
+.tabs .badge{position:absolute;top:1px;left:calc(50% + 5px);min-width:18px;height:18px;border-radius:9px;background:var(--comb);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+
+/* Nearby */
+.hs{display:flex;overflow-x:auto;scrollbar-width:none}
+.srow{align-items:flex-start;gap:6px;margin:0 -12px 10px;padding:0 10px}
+.sface{flex:none;width:76px;background:none;border:0;padding:0;text-align:center;font-size:12px;font-weight:600;line-height:1.25;color:var(--bone);cursor:pointer}
+.sface small{display:block;font-size:11.5px;color:var(--neon);font-weight:600}
+.rf{position:relative;display:block;width:60px;height:60px;margin:0 auto 5px;border-radius:50%;padding:3px;background:#ffffff1c}
+.rf.st{background:var(--ringg)}
+.rf img,.rf .y{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.y{background:linear-gradient(155deg,#5b5a35,#3b3a22);color:#ffe2a8;font-weight:800;font-stretch:125%}
+.rf .pls,.rf .bd{position:absolute;right:0;bottom:1px;margin:0;border:2px solid var(--ink)}
+.rf .onl{position:absolute;right:-3px;bottom:0;width:21px;height:21px;padding:2px;border-radius:50%;background:var(--ink)}
+.rf .pls,.rf .bd{width:23px;height:23px;border-radius:50%;background:var(--neon);color:#06242a;display:grid;place-items:center;font-size:12px}
+.rf .pls{top:-2px;bottom:auto}
+.rf .bd.pk{background:var(--comb);color:#fff}
+.chips{gap:8px;margin:0 -12px 12px 0;align-items:center}
+.chips .pill{min-height:36px;padding:0 13px}
+.chips .bar1{flex:none;width:1px;height:22px;background:#ffffff24}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.tile{position:relative;aspect-ratio:3/3.7;border-radius:14px;overflow:hidden;border:0;padding:0;cursor:pointer;text-align:left;color:#fff;background:#222;transform:translateZ(0);transition:transform .22s var(--spring);animation:pop .6s var(--spring) both;animation-delay:calc(var(--i,0)*55ms)}
+.tile:active{transform:scale(.95)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tile.lit:after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px #32ecf6aa;pointer-events:none}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 7px 6px;background:linear-gradient(transparent,#000000d6);font-size:12px;line-height:1.3}
+.tile .cap b{color:#fff;font-size:13px;font-stretch:110%;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.tile .cap b>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.tile .cap b .onl{width:13px;height:13px}
+.tile .cap b span span{font-weight:400}
+.tile .cap em{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:99px;padding:2px 7px;font-size:11px;font-weight:700;background:var(--neon);color:#06242a;vertical-align:middle}
+.vp.at{background:#0b1014cc;color:var(--bone);box-shadow:inset 0 0 0 1px #32ecf688}
+.vp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .duo,.tile .mt{position:absolute;top:6px;display:grid;place-items:center;height:24px;border-radius:99px;font-size:14px}
+.tile .duo{left:6px;background:var(--comb);padding:0 7px}.tile .mt{right:6px;filter:drop-shadow(0 1px 3px #000)}
+.tile.arrive{animation:arrive .8s var(--spring) both}
+.tile.arrive:after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 2px var(--neon),inset 0 0 22px #32ecf688}
+.tile.arrive.done,.still .tile.arrive.done{animation:none}
+.tile.heart:before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(circle,#f3174eaa,transparent 65%);animation:flash .9s ease-out both}
+.still .tile:not(.arrive){animation:none}
+.none{padding:28px 10px;text-align:center;color:var(--mist);font-size:15px}
+
+/* Plans */
+.mine{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:var(--bone);cursor:pointer}
+.mine .lead1{font-size:24px;color:var(--mist);display:grid}
+.mine b{display:block;font-size:17px;font-stretch:120%;line-height:1.25}
+.mine span.s{display:block;color:var(--mist);font-size:14.5px}
+.heat{background:linear-gradient(110deg,#14303a,#101b22 75%);border-color:#32ecf680;width:100%;text-align:left;display:block;color:var(--bone);cursor:pointer}
+.heat b{display:flex;align-items:center;gap:10px;color:var(--neon);font-size:16px}
+.heat p{font-size:14.5px;color:#c3ccd2;margin:3px 0}.heat .lk{display:block;padding:0;font-size:14px}
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px}
+.pc .rf{width:52px;height:52px;margin:0;padding:2.5px;border:0;cursor:pointer}
+.pc .who1{background:none;border:0;padding:0;text-align:left;color:var(--bone);cursor:pointer;display:block;width:100%}
+.pc .who1 b{font-size:16px;font-stretch:115%}
+.pc .ln{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13.5px;color:var(--mist);margin-top:2px}
+.pc .wd{font-size:15px;margin-top:4px;line-height:1.3}
+.pc .pl{display:flex;align-items:center;gap:5px;background:none;border:0;padding:4px 0 0;font-size:13.5px;font-weight:600;color:#c3ccd2;cursor:pointer;text-align:left}
+.gt{display:inline-flex;align-items:center;gap:5px;margin-top:7px;min-height:32px;border:0;border-radius:99px;padding:0 12px;background:#32ecf629;color:var(--neon);font-size:13px;font-weight:700;cursor:pointer}
+.dots{width:40px;height:32px;background:none;border:0;color:var(--mist);font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}
+.rx{display:flex;gap:6px;margin-top:12px;grid-column:1/-1}
+.rx button{flex:1;min-width:0;min-height:36px;border:1px solid transparent;border-radius:99px;background:#ffffff0f;display:flex;align-items:center;justify-content:center;gap:4px;font-size:15px;color:var(--bone);cursor:pointer;padding:0 4px}
+.pc .rx button{flex:0 1 44px}
+.pc .rx .rep{flex:0 0 auto;margin-left:auto;padding:0 13px;background:#32ecf629;color:var(--neon);font-size:14px;font-weight:700}
+.rx .n{align-self:center;font-size:13.5px;font-weight:600;color:var(--mist)}
+.pc .pl{max-width:100%}.pc .pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg.by{margin:18px 0 12px}.days{display:flex;gap:8px;margin:0 0 12px}
+.bp{display:block;width:100%;text-align:left;color:var(--bone);cursor:pointer}.bp .bh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.bp .bh>span{flex:1}.bp .bh b{display:block;font-size:17px;font-stretch:120%;line-height:1.25}
+.bp .bh i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#32ecf629;color:var(--neon);font-size:19px}
+.bp .sl{display:block;font-size:14.5px;margin-top:2px}.bp .sl b{color:var(--neon)}
+.bp .bf{display:flex;margin-top:10px}.bp .bf img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--ink);margin-right:-10px}
+.stile{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#32ecf624;color:var(--neon);font-size:17px}
+.rx button[aria-pressed=true]{background:#f3174e33;border-color:var(--comb-l);color:var(--comb-l)}
+
+/* Map */
+.screen.full{padding:16px 0 0;overflow:hidden;display:flex;flex-direction:column}
+.full .hd{margin:0 14px 10px;flex:none}
+.map{position:relative;flex:1;min-height:0;overflow:hidden;background:#1c2938}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.vg{position:absolute;width:0;height:0}
+.vg.off{display:none}
+.vg .in{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:grid;justify-items:center;width:max-content}
+.vg .fs{display:flex}
+.vg .f{position:relative;width:38px;height:38px;margin-left:-3px;padding:0;border:2px solid var(--bone);border-radius:50%;background:#222;cursor:pointer;animation:pop .5s var(--spring) both}
+.vg .f.pn,.vg .f.me{border-color:var(--neon)}.vg .f.me.pn{border-style:dashed}
+.vg .f img,.vg .f .y{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:16px}
+.vg .f small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--neon);color:#06242a;border-radius:99px;font-size:10px;font-weight:800;padding:0 6px;white-space:nowrap;line-height:15px}
+.vg .more{width:30px;height:30px;margin:4px 0 0 2px;border-radius:50%;background:var(--bone);color:var(--ink);font-size:12px;font-weight:700;display:grid;place-items:center}
+.vg .vn{display:flex;align-items:center;gap:5px;margin-top:11px;white-space:nowrap;font-size:12px;font-weight:700;background:#0b1014e0;border:1px solid #ffffff40;border-radius:99px;padding:4px 10px;cursor:pointer;color:var(--bone)}
+.vg.hot .vn{border-color:var(--comb)}.vg.hot .vn .i{color:var(--comb-l)}
+.vg.sel .vn{background:var(--bone);color:var(--ink)}
+.vg .ms{margin-top:3px;font-size:10.5px;font-weight:600;background:#0b1014e0;color:var(--neon);border-radius:8px;padding:2px 7px}
+.mbar{position:absolute;z-index:3;left:12px;right:12px;bottom:92px;display:flex;justify-content:space-between;gap:10px}
+.mbar .pill{background:#1b242be8;min-height:42px;font-size:14.5px}
+.mbar .pill[aria-pressed=true]{background:var(--neon)}
+.mcards{position:absolute;z-index:3;left:0;right:0;bottom:142px;gap:10px;padding:0 12px;scroll-snap-type:x mandatory;scroll-padding:0 12px}
+.mcard{flex:none;width:78%;scroll-snap-align:start;background:#141b20f5;border:1px solid #ffffff2b;border-radius:18px;padding:13px 14px;text-align:left;color:var(--bone);cursor:pointer;font-size:14px;line-height:1.4}
+.mcard b{display:flex;align-items:center;gap:8px;font-size:17px;font-stretch:115%}.mcard b .i{color:var(--neon)}.mcard.hot b .i{color:var(--comb-l)}
+.mcard span{color:var(--mist)}.mcard .c{color:var(--neon);font-weight:600}
+
+/* Chats and a chat */
+.av{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;background:#222;display:block}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.thread{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #ffffff17;padding:11px 0;text-align:left;cursor:pointer;color:var(--bone)}
+.thread .rf{width:56px;height:56px;margin:0}
+.thread b{display:block;font-size:16.5px;font-stretch:115%}
+.thread .p1{display:block;color:var(--neon);font-size:13px;font-weight:600}
+.thread .l{display:block;color:#c3ccd2;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread .r{display:grid;justify-items:end;gap:6px;font-size:12px;color:var(--mist)}
+.dotn{width:11px;height:11px;border-radius:50%;background:var(--comb)}
+.wait{background:#32ecf629;color:var(--neon);font-weight:700;font-size:11.5px;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.key{font-size:12.5px;color:var(--mist);margin:2px 2px 18px}
+.chat{position:absolute;inset:0;background:var(--ink);display:flex;flex-direction:column;z-index:6;animation:slidein .4s var(--spring) both}
+.chead{display:flex;align-items:center;gap:8px;padding:calc(var(--sb) + 4px) 12px 9px;background:#161d23}
+.chead .mid{flex:1;min-width:0;text-align:center}.chead .mid b{font-size:16px;font-stretch:115%}
+.chead .mid div{font-size:12px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chead .who2{display:flex;align-items:center;gap:8px;border-radius:99px;background:#232c33;border:1px solid #ffffff1f;padding:3px 10px 3px 3px;color:var(--comb-l);font-size:18px;cursor:pointer}
+.chead .who2 .av{width:32px;height:32px}
+.strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px 8px;background:#161d23;border-bottom:1px solid #ffffff2b;font-size:14px;font-weight:600}
+.strip .gt{margin:0;background:none;padding:0}
+.cbody{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px}
+.safe{align-self:stretch;background:var(--card);border:1px solid var(--slate);border-radius:14px;padding:9px 12px;font-size:12px;color:var(--mist);text-align:center}
+.b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:16px;line-height:1.3;overflow-wrap:anywhere;animation:bin .35s var(--spring) both}
+.b.them{align-self:flex-start;background:var(--slate);transform-origin:bottom left}
+.b.me{align-self:flex-end;background:var(--comb);color:#fff;transform-origin:bottom right}
+.chat.old .b:not(:last-child){animation:none}
+.blur{flex:none;align-self:flex-start;width:62%;aspect-ratio:4/5;border-radius:18px;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;background:#222;color:#fff}
+.blur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.blur:not(.open) img{filter:blur(24px) saturate(1.3);transform:scale(1.3)}
+.blur .veil{position:absolute;inset:0;background:#0b101455;display:grid;place-content:center;justify-items:center;gap:6px;font-weight:700;font-size:15px}
+.blur .veil .i{font-size:26px}
+.blur.open .veil{display:none}
+.quick{gap:8px;padding:0 12px 8px;flex:none}
+.cin{display:flex;gap:8px;padding:8px 16px 22px;border-top:1px solid var(--slate)}
+.cin input{flex:1;min-width:0;background:var(--card);border:1px solid var(--slate);border-radius:99px;padding:10px 16px;color:var(--bone);font:inherit;font-size:16px}
+.cin button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--comb);color:#fff;font-size:18px;cursor:pointer;padding:0}
+.typing{align-self:flex-start;background:var(--slate);border-radius:18px;padding:12px 14px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mist);animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+
+/* Me */
+.meh{display:flex;align-items:center;gap:14px}.meh .y{width:76px;height:76px;border-radius:18px;border:2px solid var(--comb);display:grid;place-items:center;font-size:30px;flex:none}
+.eyer{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 10px;padding:11px 12px;border:0;border-radius:14px;background:#32ecf621;color:var(--bone);font-size:14.5px;text-align:left;cursor:pointer}.eyer>.i:first-child{color:var(--neon)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.four button{border:1px solid #ffffff1f;border-radius:14px;background:#ffffff0a;padding:11px 3px;font-size:12px;font-weight:600;line-height:1.25;color:var(--bone);cursor:pointer;display:grid;gap:7px;justify-items:center;align-content:start}
+.four .i{font-size:20px;color:var(--comb-l)}
+.mrow{display:flex;align-items:center;gap:10px;font-size:15px;padding-top:13px;margin-top:13px;border-top:1px solid #ffffff17}.mrow em{margin-left:auto;font-style:normal;color:var(--mist);font-size:14px}
+.pring{width:22px;height:22px;transform:rotate(-90deg);flex:none}.pring circle{fill:none;stroke-width:4}
+.sw{position:relative;width:51px;height:31px;border-radius:16px;background:#3a454e;border:0;cursor:pointer;flex:none;transition:background .2s;padding:0}
 .sw:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .2s}
 .sw[aria-checked=true]{background:var(--online)}.sw[aria-checked=true]:after{transform:translateX(20px)}
+
+/* sheets */
+.scrim{position:absolute;inset:0;padding-top:calc(var(--sb) + 6px);background:#000000a8;z-index:7;display:flex;align-items:flex-end;animation:fade .25s both}
+.sheet{position:relative;width:100%;max-height:100%;display:flex;flex-direction:column;background:#10171c;border:1px solid #ffffff1f;border-bottom:0;border-radius:24px 24px 0 0;overflow:hidden;animation:rise .5s var(--spring) both}
+.old,.old .sheet{animation:none!important}
+.sheet.drag{transition:none}
+.grab{position:absolute;z-index:3;left:50%;top:7px;width:44px;height:5px;border-radius:3px;background:#ffffff80;transform:translateX(-50%)}
+.shd{position:relative;flex:none;display:flex;align-items:center;justify-content:center;min-height:62px;padding:14px 76px 6px;font-size:17px;font-stretch:120%;font-weight:800;text-align:center;touch-action:none}
+.shd .dn{position:absolute;right:12px;top:14px;min-height:40px;border-radius:99px;border:1px solid #ffffff24;background:#222c33;color:var(--comb-l);font-size:15px;font-weight:600;padding:0 16px;cursor:pointer}
+.scr{overflow-y:auto;scrollbar-width:none;padding:6px 16px 20px;min-height:0}
+.wide{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:10px;border-radius:14px;border:1.5px solid var(--neon);background:none;color:var(--neon);font-size:16px;font-weight:700;cursor:pointer}
+.wide.pk{border-color:var(--comb);background:var(--comb);color:#fff}
+.wide.qt{border-color:#ffffff2b;color:var(--bone)}
+.wide.rd{border-color:#ffffff2b;color:var(--comb-l)}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo2 .wide{margin-top:0;border-radius:99px;font-size:14.5px;border-color:#32ecf680;color:var(--bone)}
+.duo2 .wide[aria-pressed=true]{background:var(--neon);color:#06242a}
 .vibes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.sub2{font-size:13px;color:var(--mist);margin-top:4px}
-.lbl{font-size:13px;font-weight:700;color:var(--mist);margin:16px 2px 8px}
-.link{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--slate);color:var(--comb-l);font-weight:600;font-size:16px;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;cursor:pointer}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#ffffff14;border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;min-height:34px;font-weight:600;font-size:14px;cursor:pointer;color:var(--bone)}
+.seg button[aria-pressed=true]{background:#6d757b}
+.plr{display:flex;align-items:center;gap:10px;width:100%;padding:11px 2px;border:0;border-bottom:1px solid #ffffff17;background:none;color:var(--bone);font-size:15px;font-weight:600;text-align:left;cursor:pointer}.plr .i:first-child{color:var(--neon)}.plr span{margin-left:auto;font-weight:400;color:var(--mist);font-size:13px}
+.kind{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mist)}
+.kd{display:inline-flex;gap:5px;align-items:center;border-radius:99px;padding:3px 10px;font-weight:700;background:#32ecf629;color:var(--neon)}.kd.bz{background:var(--comb);color:#fff}
+.big{font-size:20px;margin:10px 0 2px}
+.pface{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+.pface button{border:0;background:none;padding:0;cursor:pointer;text-align:center;font-size:12px;color:var(--bone);width:58px}
+.pface img,.pface .y{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 4px;border-radius:50%;object-fit:cover;border:2px solid var(--bone)}
+.pface .pn img,.pface .pn .y{border-color:var(--neon)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #ffffff17;font-size:16px}.set small{display:block;color:var(--mist);font-size:13px;line-height:1.35}
 
-/* Inbox + chat */
-.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;font-stretch:125%;color:#fff}
-.thread{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--slate);padding:12px 2px;text-align:left;cursor:pointer}
-.thread .grow{flex:1;min-width:0}.thread b{display:block}
-.thread span.l{display:block;color:var(--mist);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.thread time{font-size:12px;color:var(--mist)}
-.dotn{width:9px;height:9px;border-radius:50%;background:var(--comb);display:inline-block;margin-left:6px}
-.pecks{display:flex;align-items:center;gap:12px;padding:8px 2px}
-.chat{position:absolute;inset:0;background:var(--ink);display:flex;flex-direction:column;z-index:6}
-.chead{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--slate)}
-.back{width:38px;height:38px;border-radius:50%;background:var(--card);border:0;font-size:20px;cursor:pointer}
-.cbody{flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px}
-.safe{align-self:stretch;background:var(--card);border:1px solid var(--slate);border-radius:14px;padding:9px 12px;font-size:12px;color:var(--mist);text-align:center}
-.b{max-width:78%;padding:9px 13px;border-radius:18px;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
-.b.them{align-self:flex-start;background:var(--slate)}
-.b.me{align-self:flex-end;background:var(--comb);color:#fff}
-.blur{align-self:flex-start;width:62%;aspect-ratio:4/5;border-radius:18px;border:0;padding:0;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(160deg,#7b2cff,#ff5c7d 55%,#ffb020)}
-.blur .veil{position:absolute;inset:0;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:#0b101455;display:grid;place-items:center;font-weight:700;font-size:15px;transition:opacity .3s}
-.blur.open .veil{opacity:0;pointer-events:none}
-.rep{align-self:flex-start;background:none;border:0;color:var(--mist);font-size:12px;text-decoration:underline;margin:-4px 0 0 6px;cursor:pointer}
-.quick{display:flex;gap:8px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
-.cin{display:flex;gap:8px;padding:8px 12px 14px;border-top:1px solid var(--slate)}
-.cin input{flex:1;min-width:0;background:var(--card);border:1px solid var(--slate);border-radius:99px;padding:11px 16px;color:var(--bone);font:inherit;font-size:16px}
-.cin button{width:44px;border-radius:50%;border:0;background:var(--comb);color:#fff;font-size:18px;cursor:pointer}
+/* profile */
+.prof{height:100%}
+.prof .scr{padding:0 0 96px}
+.prof .ph{position:relative;aspect-ratio:336/360;width:100%;background:#222;touch-action:pan-x}
+.prof .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prof .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,transparent 25%,transparent 55%,#10171c)}
+.prof .tb{position:absolute;z-index:3;left:12px;right:12px;top:16px;display:flex;justify-content:space-between}
+.prof .tb .round{background:#10171ccc}
+.prof .info{position:relative;z-index:1;margin-top:-52px;padding:0 16px}
+.prof h3{font-size:27px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.vf{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;font-stretch:100%;letter-spacing:0;color:var(--neon);background:#32ecf621;border-radius:99px;padding:4px 10px}
+.prof .card{margin:12px 0 0}
+.looks{display:flex;flex-wrap:wrap;gap:7px}.looks span{border-radius:99px;border:1px solid #ffffff2b;padding:5px 12px;font-size:14px;font-weight:600}
+.pbar{position:absolute;z-index:3;left:14px;right:14px;bottom:16px;display:flex;gap:8px;padding:6px;border-radius:99px;background:#273038ed;border:1px solid #ffffff2e}
+.pbar .round{width:48px;height:48px;font-size:23px;background:#ffffff14}
+.pbar .round[aria-pressed=true]{background:var(--comb);color:#fff;border-color:var(--comb)}
+.pbar .msg{flex:1;min-width:0;padding:0 4px;border:0;border-radius:16px;background:var(--comb);color:#fff;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 
-/* sheet, story, toast */
-.scrim{position:absolute;inset:0;background:#000000a0;z-index:5;display:flex;align-items:flex-end}
-.sheet{width:100%;background:#18181c;background:var(--card);border-radius:24px 24px 0 0;padding:18px 18px 22px;display:grid;gap:12px}
-.sheet .top{display:flex;align-items:center;gap:14px}
-.sheet h3{font-size:24px}
-.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.storyv{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;padding:14px 16px 18px}
-.prog{height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
-.prog i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;animation:fill 6s linear forwards}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.storyv .who{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:700}
-.storyv .who small{font-weight:400;opacity:.8}
-.storyv .x{margin-left:auto;background:#00000040;border:0;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
-.storyv .txt{flex:1;display:grid;place-items:center;text-align:center;font-size:30px;font-stretch:125%;font-weight:800;line-height:1.15;padding:0 10px;text-wrap:balance}
-.storyv .foot{font-size:12px;text-align:center;opacity:.85;margin-top:8px}
-.toast{position:absolute;top:38px;left:50%;transform:translate(-50%,-12px);background:var(--bone);color:var(--ink);font-weight:700;font-size:14px;padding:9px 16px;border-radius:99px;z-index:20;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+/* stories */
+.storyv{position:absolute;inset:0;padding:calc(var(--sb) + 6px) 12px 20px;background:#05080b;z-index:12;display:flex;flex-direction:column;gap:9px;animation:fade .3s both}
+.prog{flex:none;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden}
+.prog i{display:block;height:100%;width:100%;background:#fff;transform-origin:left;transform:scaleX(0);animation:fill 6s linear forwards}
+.paused .prog i{animation-play-state:paused}
+.sw1{display:flex;align-items:center;gap:9px}.sw1 .av{width:38px;height:38px}.sw1 b{display:block;font-size:15px;line-height:1.2}.sw1 small{color:var(--mist);font-size:12.5px}
+.sw1 .dots{margin-left:auto;color:#fff}
+.sph{position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;display:grid;place-items:center;background:#1a2128}
+.sph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sph p{position:relative;font-size:28px;font-stretch:125%;font-weight:800;line-height:1.15;text-align:center;padding:0 18px;text-wrap:balance}
+.tapz{position:absolute;top:0;bottom:0;width:40%;background:none;border:0;cursor:pointer}.tapz.l{left:0}.tapz.r{right:0}
+.cap2{font-size:16px;font-weight:600}
+.storyv .rx{margin:0;grid-column:auto}.storyv .rx button{min-height:42px;font-size:18px}
+.storyv .cin{border:0;padding:0 4px}.storyv .foot{font-size:12px;text-align:center;color:var(--mist)}
+
+.toast{position:absolute;top:calc(var(--sb) + 6px);left:50%;transform:translate(-50%,-10px);background:var(--bone);color:var(--ink);font-weight:700;font-size:14px;line-height:1.3;padding:9px 16px;border-radius:18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;width:max-content;max-width:88%;text-align:center}
 .toast.on2{opacity:1;transform:translate(-50%,0)}
+.note{position:absolute;left:10px;right:10px;top:calc(var(--sb) + 2px);z-index:25;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:18px;background:#202a32f2;border:1px solid #ffffff22;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 30px -10px #000;transform:translateY(-220%);opacity:0;visibility:hidden;transition:transform .5s var(--spring),opacity .3s,visibility 0s .3s;text-align:left;cursor:pointer;color:var(--bone)}
+.note.in{transform:none;opacity:1;visibility:visible;transition:transform .5s var(--spring),opacity .3s}
+.note img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.note b{display:block;font-size:14px}.note span{font-size:13px;color:var(--mist)}
+.burst{position:absolute;z-index:30;pointer-events:none;width:0;height:0}
+.burst i{position:absolute;left:0;top:0;width:10px;height:10px;font-style:normal;font-size:14px;line-height:1;animation:fly .9s ease-out forwards;color:var(--comb-l)}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.86) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes arrive{0%{opacity:0;transform:scale(.5) translateY(-16px)}60%{opacity:1;transform:scale(1.05)}100%{transform:none}}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(2.2);opacity:0}}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@keyframes bin{from{opacity:0;transform:scale(.8) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
 .tablead{margin-top:14px;font-size:16px;color:#d8d3cb;min-height:3.1em}
+@media (max-width:350px){.hd{flex-wrap:wrap}.tabs{left:4px;right:4px;padding:4px 2px}.tabs button{letter-spacing:-.03em}.pbar{gap:5px}.pbar .msg .i{display:none}}
+@media (prefers-reduced-motion:reduce){.app *,.app *:before,.app *:after{animation:none!important}}
 
 /* page sections */
+/* A swipeable row on a phone, an overlapping, tilted set on a computer. A slot with nothing in it is hidden and takes no room. */
+.phones{--w:min(76vw,310px);display:flex;align-items:flex-start;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px -20px 0;padding:6px calc(50vw - var(--w)*.5373) 54px}
+.phones::-webkit-scrollbar{display:none}
+.phones .phone{scroll-snap-align:center}
+.phones [hidden]{display:none}
+.phones:not(:has(.phone:not([hidden]))){display:none}
+@media (min-width:620px){.phones{--w:252px;justify-content:center;margin-inline:0;padding-inline:4px}.phones:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){justify-content:flex-start}}
+.pr{display:grid;grid-template-columns:38px 1fr;gap:0 14px}.pr>.i{width:38px;height:38px;padding:8px;border-radius:12px;background:#32ecf624;color:var(--neon)}.pr p{grid-column:2}.pr h3{align-self:center}
 section{padding:60px 0 0}
+section h2{text-wrap:balance}
 .lead{margin-top:12px;color:#d8d3cb;max-width:36ch}
 .coming{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--slate)}
 .coming li{padding:14px 0;border-bottom:1px solid var(--slate)}
@@ -178,6 +370,7 @@ section{padding:60px 0 0}
 .steps li:before{content:counter(s);width:44px;height:44px;border-radius:50%;border:2px solid var(--neon);display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--neon);box-shadow:0 0 14px -3px var(--neon)}
 .steps b{display:block}.steps span{color:var(--mist);font-size:15px}
 .cap{margin-top:18px;font-size:15px;color:var(--mist)}
+.qs{margin-top:20px}
 details{border-bottom:1px solid var(--slate)}
 details:first-of-type{border-top:1px solid var(--slate)}
 summary{list-style:none;cursor:pointer;padding:18px 28px 18px 0;font-weight:700;position:relative}
@@ -195,158 +388,58 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 .sticky .btn{width:100%;max-width:596px;margin:0 auto;display:flex}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.prog i{animation:none;transform:none}}
 
-/* ---------- round 4: the app is alive ---------- */
-:root{--spring:cubic-bezier(.2,.9,.3,1.25);--glide:cubic-bezier(.4,0,.2,1)}
 .hero h1{max-width:8.5ch}
 .hero .sub{max-width:30ch;font-size:17px}
 .cta{margin-top:18px}.beta{margin-top:12px}
-.app{height:700px;margin-top:22px;box-shadow:0 0 0 1px #ffffff0d,0 40px 80px -30px #000,0 0 90px -30px rgba(243,23,78,var(--sky-glow))}
-.demo{font-size:11.5px;letter-spacing:.01em}
-.screen{padding:12px 12px 100px}
-/* tiles are photos now */
-.tile{background:#222;transform:translateZ(0);transition:transform .22s var(--spring),box-shadow .3s;animation:pop .6s var(--spring) both;animation-delay:calc(var(--i,0)*55ms)}
-.tile:active{transform:scale(.95)}
-.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.tile .cap{padding:30px 7px 7px;background:linear-gradient(transparent,#000000cc)}
-.tile .tag{background:#0b1014d9;backdrop-filter:blur(6px)}
-.tile.couple:after{content:"Couple";position:absolute;right:6px;top:6px;background:var(--comb);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700}
-.tile.arrive{animation:arrive .8s var(--spring) both;box-shadow:0 0 0 2px var(--neon),0 0 24px #32ecf688}
-.tile.arrive:before{content:"Just arrived";position:absolute;left:6px;top:6px;z-index:2;background:var(--neon);color:#06242a;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800}
-.tile.arrive .tag{display:none}
-.tile.heart:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#f3174eaa,transparent 65%);animation:flash .9s ease-out both}
-.story{animation:pop .6s var(--spring) both,ring 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*55ms),0s}
-.story.newring{animation:pop .6s var(--spring) both,ringin .9s var(--spring) both}
-.on{position:relative}
-.on:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--online);animation:ping 2.2s ease-out infinite}
-@keyframes pop{from{opacity:0;transform:scale(.86) translateY(12px)}to{opacity:1;transform:none}}
-@keyframes arrive{0%{opacity:0;transform:scale(.5) translateY(-16px)}60%{opacity:1;transform:scale(1.05)}100%{transform:none}}
-@keyframes flash{from{opacity:1}to{opacity:0}}
-@keyframes ring{0%,100%{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l)}50%{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l),0 0 18px 2px #ff5c7d88}}
-@keyframes ringin{from{box-shadow:0 0 0 2px var(--ink),0 0 0 14px #ff5c7d00}to{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--comb-l)}}
-@keyframes ping{from{transform:scale(.8);opacity:.9}to{transform:scale(2.2);opacity:0}}
-.grid{gap:6px}
-.fresh{animation:pop .5s var(--spring) both}
-
-/* live notification inside the phone */
-.note{position:absolute;left:10px;right:10px;top:34px;z-index:25;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:18px;background:#202a32ee;border:1px solid #ffffff22;backdrop-filter:blur(14px);box-shadow:0 14px 30px -10px #000;transform:translateY(-130%);opacity:0;transition:transform .5s var(--spring),opacity .3s;text-align:left;cursor:pointer;width:auto}
-.note.in{transform:none;opacity:1}
-.note img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
-.note b{display:block;font-size:14px}.note span{font-size:13px;color:var(--mist)}
-.burst{position:absolute;z-index:30;pointer-events:none;width:0;height:0}
-.burst i{position:absolute;left:0;top:0;width:10px;height:10px;font-style:normal;font-size:14px;line-height:1;animation:fly .9s ease-out forwards;color:var(--comb-l)}
-@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.3);opacity:0}}
-
-/* map with people on it */
-.read{padding:0 2px 8px}
-.map{aspect-ratio:1/1.04;touch-action:pan-y;background:#0d141b}
-.map:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,#ffffff08,transparent 70%);pointer-events:none}
-.venue{position:absolute;left:0;top:0;width:0;height:0}
-.venue .core{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--comb);box-shadow:0 0 14px 3px #f3174e99;transition:background .4s,box-shadow .4s,transform .4s var(--spring)}
-.venue.zero .core{background:#35424c;box-shadow:none;transform:scale(.7)}
-.venue .wave{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--comb);opacity:0}
-.venue.hot .wave{animation:ping 2.6s ease-out infinite}
-.venue .vn{position:absolute;left:0;top:12px;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;background:#0b1014d9;border-radius:99px;padding:2px 8px;cursor:pointer;border:0;color:var(--bone)}
-.venue.sel .vn{background:var(--bone);color:var(--ink)}
-.venue .vc{position:absolute;left:12px;top:-22px;font-size:12px;font-weight:800;background:var(--comb);border-radius:99px;min-width:20px;text-align:center;padding:0 6px;transition:opacity .3s}
-.venue.zero .vc{opacity:0}
-.map .who{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;transition:transform 1.7s var(--glide),opacity .7s;will-change:transform;z-index:2}
-.map .who img,.map .who span{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--bone);display:grid;place-items:center;font-weight:800;background:var(--comb);box-shadow:0 4px 10px #0009;transition:transform .2s var(--spring)}
-.map .who:active img,.map .who:active span{transform:scale(1.25)}
-.map .who.gone{opacity:0;pointer-events:none}
-.map .who.you span{background:linear-gradient(155deg,#F3174E,#32ECF6);color:#fff;border-color:var(--neon)}
-.place{margin-top:10px}
-.pface{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-.pface button{border:0;background:none;padding:0;cursor:pointer;text-align:center;font-size:11px;color:var(--mist);width:46px}
-.pface img{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--slate);margin-bottom:2px}
-.time{font-variant-numeric:tabular-nums}
-
-/* faces everywhere else */
-.av{overflow:hidden;background:#222}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
-.hrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px 4px}
-.hrow .tile{flex:none;width:104px;animation:none}
-.pecks img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-.typing{align-self:flex-start;background:var(--slate);border-radius:18px;padding:12px 14px;display:flex;gap:5px}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--mist);animation:bob 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes bob{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-.b{animation:bin .35s var(--spring) both;transform-origin:bottom}
-.b.me{transform-origin:bottom right}.b.them{transform-origin:bottom left}
-@keyframes bin{from{opacity:0;transform:scale(.8) translateY(8px)}to{opacity:1;transform:none}}
-.blur{background:#222}
-.blur img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.chat{animation:slidein .4s var(--spring) both}
-@keyframes slidein{from{transform:translateX(30%);opacity:0}to{transform:none;opacity:1}}
-
-/* profile sheet */
-.scrim{animation:fade .25s both}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.sheet{padding:0 0 18px;gap:0;overflow:hidden;animation:rise .5s var(--spring) both;touch-action:none;max-height:94%}
-@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
-.sheet .ph{position:relative;aspect-ratio:336/379;max-height:330px;width:100%;background:#222}
-.sheet .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.sheet .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#1a2128)}
-.sheet .grab{position:absolute;z-index:2;left:50%;top:8px;width:38px;height:5px;border-radius:3px;background:#ffffffaa;transform:translateX(-50%)}
-.sheet .info{padding:0 18px;margin-top:-34px;position:relative;z-index:1;display:grid;gap:10px}
-.sheet .two{margin-top:2px}
-.sheet .btn{min-height:46px}
-.sheet.drag{animation:none;transition:none}
-
-/* stories with photos */
-.storyv{background:#000;padding:0;overflow:hidden;animation:fade .3s both}
-.storyv .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.storyv .shade{position:absolute;inset:0;background:linear-gradient(#000a,transparent 28%,transparent 55%,#000c)}
-.storyv .ui{position:absolute;inset:0;display:flex;flex-direction:column;padding:14px 16px 16px}
-.segs{display:flex;gap:4px}.segs .prog{flex:1}
-.prog i{animation:none;transform:scaleX(0)}
-.prog.done i{transform:scaleX(1)}
-.prog.run i{animation:fill 6s linear forwards}
-.storyv .who{margin-top:12px;position:static;width:auto;height:auto;margin:12px 0 0;transition:none;display:flex}
-.storyv .who img{width:36px;height:36px;border:2px solid #fff;object-fit:cover}
-.storyv .cap2{margin-top:auto;font-size:24px;font-stretch:125%;font-weight:800;line-height:1.15;text-shadow:0 2px 14px #000;text-wrap:balance;padding-bottom:10px}
-.storyv.txt .cap2{margin:auto;text-align:center;font-size:30px;padding:0 10px}
-.storyv .tapz{position:absolute;top:70px;bottom:120px;width:40%;z-index:2;background:none;border:0}
-.storyv .tapz.l{left:0}.storyv .tapz.r{right:0}
-.storyv .ui{z-index:3;pointer-events:none}.storyv .ui>*{pointer-events:auto}
-
-/* me */
-.ring{width:64px;height:64px;position:relative;flex:none}
-.ring svg{width:64px;height:64px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:5}
-.ring .t{stroke:#2A343C}.ring .f{stroke:var(--neon);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;animation:fillring 1.4s .3s var(--glide) forwards}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px}
-@keyframes fillring{to{stroke-dashoffset:49}}
-
-@media (prefers-reduced-motion:reduce){
-  .tile,.story,.story.newring,.tile.arrive,.fresh,.chat,.sheet,.scrim,.b,.storyv{animation:none!important}
-  .on:after,.venue.hot .wave,.typing i{animation:none!important}
-  .map .who{transition:none!important}.note{transition:none!important}
-  .ring .f{animation:none;stroke-dashoffset:49}
-}
-
-.still .tile:not(.arrive):not(.story){animation:none}
-.still .story:not(.arrive):not(.newring){animation:ring 2.4s ease-in-out infinite}
-.still .tile.arrive{animation:arrive .8s var(--spring) both}
-@media (prefers-reduced-motion:reduce){.still .story{animation:none!important}}
-
-.venue .vn{top:calc(var(--r,26px)*.9 + 22px);transition:top .5s var(--glide)}
-.venue .vc{position:static;display:inline-block;margin-left:6px;font-size:11px;min-width:18px;padding:0 5px;line-height:16px}
-.venue.zero .vc{display:none}
-.venue .core{z-index:1}
-
-.storyv .bg{filter:blur(26px) brightness(.5);transform:scale(1.4)}
-.storyv .sph{position:absolute;left:10px;right:10px;top:50%;transform:translateY(-58%);width:calc(100% - 20px);height:auto;aspect-ratio:336/379;border-radius:20px;object-fit:cover;box-shadow:0 20px 50px -10px #000}
-
 @media (min-width:900px){
   .hero{padding-top:110px;padding-bottom:60px}
-  .hero .herogrid{max-width:1060px;display:grid;grid-template-columns:minmax(0,1fr) 420px;column-gap:72px;align-items:start}
-  .hero .copy{padding-top:36px;position:sticky;top:90px}
-  .hero h1{font-size:92px;max-width:7ch}
+  .wrap{max-width:1120px}
+  .hero{padding-top:84px}
+  .hero .herogrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:72px;align-items:start}
+  .hero .copy{padding-top:62px;position:sticky;top:76px}
+  .hero h1{font-size:104px;max-width:7ch}
   .hero .sub{font-size:20px;max-width:26ch}
-  .hero .stage .app{margin-top:0;height:min(700px,calc(100vh - 150px));min-height:560px}
+  /* the whole phone fits the window, tab bar included */
+  .phone.live{--h:clamp(620px,calc(100vh - 116px),800px);--w:calc(var(--h)/2.12);margin:0 auto}
+  .live .glass{height:var(--h)}
+
+  h2{font-size:clamp(42px,4.1vw,52px)}.final h2{font-size:72px}
+  section{padding-top:110px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:start}
+  .split>*{grid-column:1}#pricing{position:absolute}
+  .split>.side{grid-column:2;grid-row:1/span 4;margin-top:0}
+  .lead{font-size:20px}
+  #want{align-items:center;grid-template-rows:1fr auto auto 1fr}
+  #want h2{grid-row:2;font-size:clamp(68px,6.6vw,84px)}#want .lead{grid-row:3;margin-top:22px}
+  #want .hint{grid-row:4;align-self:start;margin-top:22px}
+  #free:not(:has(.phone:not([hidden]))) .lead{grid-column:2;grid-row:1;margin-top:0}
+  #private{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:48px;grid-template-rows:auto auto auto 1fr}
+  #private .phones{position:sticky;top:84px}
+
+  .phones{--w:min(300px,calc((100vh - 190px)/2.174));justify-content:center;gap:0;overflow:visible;padding:14px 0 40px}
+  .phones .phone{transition:transform .35s var(--glide)}
+  /* all lean the same way, each a step lower, and overlap only at the frame, so no screen is covered */
+  .phones .phone:nth-child(1 of :not([hidden])){transform:rotate(4deg)}
+  .phones:has(.phone:not([hidden])~.phone:not([hidden])){--w:min(264px,calc((100vh - 230px)/2.174),calc(24vw - 40px))}
+  .phones .phone:nth-child(2 of :not([hidden])){z-index:2;margin:52px 0 0 -8px;transform:rotate(4deg)}
+  .phones .phone:nth-child(3 of :not([hidden])){z-index:3;margin:104px 0 0 -8px;transform:rotate(4deg)}
+  .phones .phone:hover{z-index:4;transform:none!important}
+  /* three need the whole width to stay readable, so they get their own row */
+  .split:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){display:block}
+  .phones:has(.phone:not([hidden])~.phone:not([hidden])~.phone:not([hidden])){--w:min(290px,calc((100vw - 120px)/3.5));justify-content:center;margin-top:34px}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strut", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS", "url": "https://couchcoopstudios.com/strut/", "description": "Strut is an app for gay, bi, trans and queer men to meet guys nearby and see who's out tonight. Free, no ads, and your exact location is never shown unless you share it. iPhone beta in Orlando, 100 spots: one link, no code.", "image": "https://couchcoopstudios.com/strut/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Gay, bi, trans and queer men, 18 and older, starting in Orlando. Chat, dates, friends, a relationship or right now: say what you're looking for and filter by it."}}, {"@type": "Question", "name": "Can someone find where I am?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you share it. Your spot is rounded to about a third of a mile before it leaves your phone, and other people see a rounded distance. They see more only if you choose to share it: a spot you send in a chat, a check in or plan with Show me on, or your face on a rough spot on the map. You can hide your distance too. Your exact spot goes to another person only if you send it in a chat, and only to that chat."}}, {"@type": "Question", "name": "What photos are allowed?", "acceptedAnswer": {"@type": "Answer", "text": "In profile photos, public albums and videos, face shots, shirtless, swimwear, underwear and butts are fine. No genitals (see-through counts), graphic close-ups or sex acts. Stories can't show nudity. Profile and public album photos go live after an automatic check says they are fine, about a minute; a person looks at any that are flagged, can't be read or are reported. In a private chat, adults can share with someone who wants it; those photos are not checked in advance and can be reported. They arrive blurred, unless the person receiving them turned blurring off."}}, {"@type": "Question", "name": "How do couples work?", "acceptedAnswer": {"@type": "Answer", "text": "Each partner has their own login. One invites the other with a code, and you share one profile that says it's a couple. You each keep your own profile too. Either of you can leave any time. The shared profile then closes and its chats go with it."}}, {"@type": "Question", "name": "What's TestFlight?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's own free app for testing apps before they reach the App Store. Strut updates through it, and you can send feedback from it with a screenshot."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Me, Settings, Account, Delete account. Your profile, photos, location and the messages you sent are deleted right away."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Strut", "applicationCategory": "SocialNetworkingApplication", "operatingSystem": "iOS", "url": "https://couchcoopstudios.com/strut/", "description": "For gay, bi, trans and queer men who know what they want. See who's near, see who's out, and make your move. Free, no ads. iPhone beta in Orlando, 100 spots, 18 and older.", "image": "https://couchcoopstudios.com/strut/img/icon.png", "publisher": {"@type": "Organization", "name": "Couch Co-Op Studios", "url": "https://couchcoopstudios.com/"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Gay, bi, trans and queer men, 18 and older, starting in Orlando. Looking for chat, dates, friends, networking, a relationship or right now? Say so, and filter by it. No judgment."}},
+
+{"@type": "Question", "name": "Can someone find where I am?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you share it. Your spot is rounded to about a third of a mile before it leaves your phone, and other people see a rounded distance. They see more only if you choose to share it: a spot you send in a chat, a check in or plan with Show me on, or your face on a rough spot on the map. You can hide your distance too. Your exact spot goes to another person only if you send it in a chat, and only to that chat."}},
+
+{"@type": "Question", "name": "What photos are allowed?", "acceptedAnswer": {"@type": "Answer", "text": "In profile photos, public albums and videos, face shots, shirtless, swimwear, underwear and butts are fine. No genitals (see-through counts), graphic close-ups or sex acts. Stories can't show nudity. Profile and public album photos go live after an automatic check says they are fine, about a minute; a person looks at any that are flagged, can't be read or are reported. In a private chat, adults can share with someone who wants it; those photos are not checked in advance and can be reported. They arrive blurred, unless the person receiving them turned blurring off."}},
+
+{"@type": "Question", "name": "How do couples work?", "acceptedAnswer": {"@type": "Answer", "text": "Each partner has their own login. One invites the other with a code, and you share one profile that says it's a couple. You each keep your own profile too. Either of you can leave any time. The shared profile then closes and its chats go with it."}},
+
+{"@type": "Question", "name": "What's TestFlight?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's own free app for testing apps before they reach the App Store. Strut updates through it, and you can send feedback from it with a screenshot."}},
+
+{"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Me, Settings, Account, Delete account. Your profile, photos, location and the messages you sent are deleted right away."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -361,7 +454,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   <div class="wrap herogrid">
     <div class="copy">
     <h1>New cock in town.</h1>
-    <p class="sub">See who's out near you and where, message anyone, and go too. Free for gay, bi, trans and queer men. No ads.</p>
+    <p class="sub">You know what you want. See who's near, see who's out, and make your move. Free for gay, bi, trans and queer men. No ads.</p>
     <div class="cta">
       <a class="btn" href="/strut/join/">Get the beta</a>
       <a class="btn quiet" href="#join">How to join</a>
@@ -370,28 +463,46 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     </div>
 
     <div class="stage">
-    <div class="app" id="app" aria-label="Demo of the Strut app. Tap around.">
-      <div class="demo">Demo: everyone here is made up. Photos are AI-made.</div>
+    <div class="phone live"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><div class="glass">
+    <div class="app" id="app" role="group" aria-label="Demo of the Strut app. Tap around.">
+      <div class="sb" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 66 12"><path d="M0 8.6Q0 8 .6 8H2.4Q3 8 3 8.6V11.4Q3 12 2.4 12H.6Q0 12 0 11.4ZM4.7 6.1Q4.700 5.500 5.300 5.500H7.100Q7.700 5.500 7.700 6.100V11.400Q7.700 12 7.100 12H5.300Q4.700 12 4.700 11.400ZM9.400 3.400Q9.400 2.800 10 2.800H11.800Q12.400 2.800 12.400 3.400V11.400Q12.400 12 11.800 12H10Q9.400 12 9.400 11.400ZM14.100.6Q14.100 0 14.700 0H16.500Q17.100 0 17.100.6V11.400Q17.100 12 16.500 12H14.700Q14.100 12 14.100 11.400Z"/><path d="M30 2.300a10 10 0 0 1 6.900 2.700l.9-1a11.300 11.300 0 0 0-15.600 0l.9 1A10 10 0 0 1 30 2.300ZM30 5.900a6.400 6.400 0 0 1 4.300 1.700l.9-1a7.700 7.700 0 0 0-10.400 0l.9 1A6.400 6.400 0 0 1 30 5.900ZM30 9.200a3.200 3.200 0 0 0-2 .8l2 2 2-2a3.200 3.200 0 0 0-2-.8Z"/><rect x="42.500" y=".5" width="20" height="11" rx="3.400" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="44" y="2" width="17" height="8" rx="2.100"/><path d="M63.800 4v4a2 2 0 0 0 0-4Z" opacity=".5"/></svg></div>
       <div class="screen" id="screen"></div>
       <nav class="tabs" role="tablist" aria-label="App tabs" id="tabs"></nav>
       <button class="note" id="note" type="button" aria-live="polite"></button>
+      <div class="toast" id="toast" role="status"></div>
     </div>
+    <span aria-hidden="true" class="cam"></span><span aria-hidden="true" class="glare"></span></div></div>
     <p class="tablead" id="tablead" aria-live="polite"></p>
     <p class="hint">Everyone in this demo is made up, and the photos are AI-made. Real people only show on the map if they choose to.</p>
-    <p class="hint">Couples get one shared profile with two logins. Either of you can leave any time.</p>
+    <p class="hint">Looking together? Couples get one shared profile with two logins. Either of you can leave any time.</p>
     </div>
   </div>
 </div>
 
 <div class="wrap">
-  <section id="private">
-    <h2>Written down, so you can hold us to it.</h2>
+  <section id="want" class="split">
+    <h2>Say what you want.</h2>
+    <p class="lead">Want him for tonight? Say so. Want him for good? Say that too. Chat, dates, friends, networking, a relationship or right now: put it on your profile and filter by it.</p>
+    <div class="phones side" tabindex="0" role="group" aria-label="The Strut app">
+      <figure class="phone" data-slot="nearby" hidden></figure>
+      <figure class="phone" data-slot="photo"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/strut/img/137/photo.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A profile photo filling the screen in Strut: Darius, 41, verified, smiling on a beach in a tank top."><span class="cam"></span><span class="glare"></span></span></figure>
+      <figure class="phone" data-slot="chat" hidden></figure>
+    </div>
+    <p class="hint">Demo people are made up and the photos are AI-made.</p>
+  </section>
+
+  <section id="private" class="split">
+    <h2>You be bold. We'll be careful.</h2>
+    <div class="phones side" tabindex="0" role="group" aria-label="Strut settings">
+      <figure class="phone" data-slot="visible"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/strut/img/137/visible.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Strut settings, Visible: switches for Incognito, Hide my distance, My face on the map and Lurk mode."><span class="cam"></span><span class="glare"></span></span></figure>
+      <figure class="phone" data-slot="safety"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/strut/img/137/safety.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Strut settings, Safety: App lock with Face ID, App icon, Unsend messages and Date check-in. Every safety tool is free, always."><span class="cam"></span><span class="glare"></span></span></figure>
+    </div>
     <div class="promises">
-      <div class="pr"><h3>No ads. Ever.</h3><p>Not for free accounts, not for anyone. Nothing pops up asking you to upgrade.</p></div>
-      <div class="pr"><h3>You choose what you share</h3><p>Your spot is rounded on your phone before it's sent, and others see a rounded distance unless you share more.</p></div>
-      <div class="pr"><h3>Blocking is free</h3><p>Block or report anyone from their profile or a chat. There's no limit on how many.</p></div>
-      <div class="pr"><h3>Your data isn't for sale</h3><p>We never sell it, and there is no ad software in the app. We count which features get used, without your name, and you can turn that off.</p></div>
-      <div class="pr"><h3>Your photos stay yours</h3><p>They're used to show your profile and keep Strut safe. They are never used to train AI.</p></div>
+      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.32 16.53 16.53 21.32Q16.06 21.79 15.39 21.79H8.61Q7.94 21.79 7.47 21.32L2.68 16.53Q2.21 16.06 2.21 15.39V8.61Q2.21 7.94 2.68 7.47L7.47 2.68Q7.94 2.21 8.61 2.21H15.39Q16.06 2.21 16.53 2.68L21.32 7.47Q21.79 7.94 21.79 8.61V15.39Q21.79 16.06 21.32 16.53ZM9.52 7.68Q8.6 6.76 7.68 7.68Q6.76 8.6 7.68 9.52L10.16 12L7.68 14.48Q6.76 15.4 7.68 16.32Q8.14 16.78 8.6 16.78Q9.06 16.78 9.52 16.32L12 13.84L14.48 16.32Q15.4 17.24 16.32 16.32Q17.24 15.4 16.32 14.48L13.84 12L16.32 9.52Q16.78 9.06 16.78 8.6Q16.78 8.14 16.32 7.68Q15.4 6.76 14.48 7.68L12 10.16Z"/></svg><h3>No ads. Ever.</h3><p>Not for free accounts, not for anyone. Nothing pops up asking you to upgrade.</p></div>
+      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 9C14.7 7.51 13.49 6.3 12 6.3C11.34 6.3 10.73 6.54 10.26 6.94L7.07 3.75C8.36 2.54 10.09 1.8 12 1.8C15.98 1.8 19.2 5.02 19.2 9C19.2 10.89 18.53 12.61 17.57 14.25L14.06 10.74C14.46 10.27 14.7 9.66 14.7 9ZM4.14 2.66 21.34 19.86Q22.08 20.6 21.34 21.34Q20.6 22.08 19.86 21.34L2.66 4.14Q1.92 3.4 2.66 2.66Q3.4 1.92 4.14 2.66ZM4.8 9C4.8 8.72 4.82 8.44 4.85 8.17L14.87 18.19C14.17 19.16 13.48 20.12 12.9 21.1Q12.45 21.6 12 21.6Q11.55 21.6 11.1 21.1C8.8 17.2 4.8 13.6 4.8 9Z"/></svg><h3>You choose what you share</h3><p>Your spot is rounded on your phone before it's sent, and others see a rounded distance unless you share more.</p></div>
+      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.6 16.8C22.6 19.78 20.18 22.2 17.2 22.2C14.22 22.2 11.8 19.78 11.8 16.8C11.8 13.82 14.22 11.4 17.2 11.4C20.18 11.4 22.6 13.82 22.6 16.8ZM14.3 6.7C14.3 9.3 12.2 11.4 9.6 11.4C7 11.4 4.9 9.3 4.9 6.7C4.9 4.1 7 2 9.6 2C12.2 2 14.3 4.1 14.3 6.7ZM11.12 13.54C10.6 14.51 10.3 15.62 10.3 16.8C10.3 18.47 10.89 20.01 11.88 21.2H1.6C1.71 16.87 5.25 13.4 9.6 13.4C10.12 13.4 10.62 13.45 11.12 13.54ZM14.29 15.24C14.04 15.7 13.9 16.23 13.9 16.8C13.9 18.62 15.38 20.1 17.2 20.1C17.77 20.1 18.3 19.96 18.76 19.71ZM20.5 16.8C20.5 14.98 19.02 13.5 17.2 13.5C16.63 13.5 16.1 13.64 15.64 13.89L20.11 18.36C20.36 17.9 20.5 17.37 20.5 16.8Z"/></svg><h3>Not feeling it? Block him.</h3><p>Blocking is free. Block or report anyone from their profile or a chat. There's no limit on how many.</p></div>
+      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.43 1.95Q15.51 4.33 19.98 4.75Q20.61 4.81 20.62 5.43Q20.87 17.59 12.33 22.22Q12 22.4 11.67 22.22Q3.13 17.59 3.38 5.43Q3.39 4.81 4.02 4.75Q8.49 4.33 11.57 1.95Q12 1.62 12.43 1.95ZM14.3 10.2C14.3 8.93 13.27 7.9 12 7.9C10.73 7.9 9.7 8.93 9.7 10.2C9.7 10.99 10.1 11.69 10.72 12.11L10.18 15.33Q10.17 15.37 10.17 15.4Q10.17 15.8 10.57 15.8H13.43Q13.46 15.8 13.49 15.79Q13.89 15.73 13.82 15.33L13.28 12.11C13.9 11.69 14.3 10.99 14.3 10.2Z"/></svg><h3>Your data isn't for sale</h3><p>We never sell it, and there is no ad software in the app. We count which features get used, without your name, and you can turn that off.</p></div>
+      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 7.2H14.7C16.3 7.2 17.6 8.5 17.6 10.1V18.7C17.6 20.3 16.3 21.6 14.7 21.6H4.9C3.3 21.6 2 20.3 2 18.7V10.1C2 8.5 3.3 7.2 4.9 7.2ZM9.3 2.4H19.1C20.7 2.4 22 3.7 22 5.3V13.9C22 15.5 20.7 16.8 19.1 16.8H19V10.1Q19 8.32 17.74 7.06Q16.48 5.8 14.7 5.8H6.4V5.3C6.4 3.7 7.7 2.4 9.3 2.4ZM11.9 12.8C11.9 11.64 10.96 10.7 9.8 10.7C8.64 10.7 7.7 11.64 7.7 12.8C7.7 13.62 8.17 14.33 8.85 14.67L8.29 17.52Q8.29 17.56 8.29 17.6Q8.29 18 8.69 18H10.91Q10.95 18 10.99 17.99Q11.38 17.92 11.31 17.52L10.75 14.67C11.43 14.33 11.9 13.62 11.9 12.8Z"/></svg><h3>Your photos stay yours</h3><p>They're used to show your profile and keep Strut safe. They are never used as training data.</p></div>
     </div>
     <div class="links">
       <a href="/strut/privacy.html">Read exactly what Strut stores</a>
@@ -399,40 +510,51 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     </div>
   </section>
 
-  <section id="join">
-    <h2>One link. That's it.</h2>
+  <section id="join" class="split">
+    <h2>One link and you're in.</h2>
     <p class="lead">No code to type. The link is your invite. iPhone only.</p>
+    <div class="side">
     <ol class="steps">
       <li><div><b>Tap the link on your iPhone</b><span>It opens TestFlight, Apple's free app for beta apps. Install TestFlight if it asks, then tap Install for Strut.</span></div></li>
       <li><div><b>Sign in with Apple</b><span>You can hide your email; Strut works fine with Apple's private relay address.</span></div></li>
-      <li><div><b>Make your profile</b><span>Add a profile photo. It goes live after an automatic check says it is fine, about a minute. If the check flags it or can't read it, a person looks first.</span></div></li>
+      <li><div><b>Lead with your best photo.</b><span>Add a profile photo. It goes live after an automatic check says it is fine, about a minute. If the check flags it or can't read it, a person looks first.</span></div></li>
     </ol>
     <div class="cta"><a class="btn" href="/strut/join/">Get the beta</a></div>
     <p class="cap">The beta is capped at 100 people. Full already? If a friend gave you their code, tap "Have a friend's code?" on the Join screen and you're still in. Strut is a test build: things will change, and beta builds stop working after 90 days unless you update in TestFlight.</p>
+    </div>
   </section>
 
-  <section id="free">
+  <section id="free" class="split">
     <span id="pricing"></span>
-    <h2>Free is the whole app.</h2>
+    <h2>Nobody should pay to say hi.</h2>
     <p class="lead">Messages, everyone nearby, who viewed you, the basic filters, incognito, Plans and blocking are free now and stay free. Strut VIP isn't on sale yet, and nothing you need to stay safe or meet someone will ever be part of it.</p>
+    <div class="phones side" tabindex="0" role="group" aria-label="Plans and stories in Strut">
+      <figure class="phone" data-slot="plans" hidden></figure>
+      <figure class="phone" data-slot="story" hidden></figure>
+    </div>
   </section>
 
-  <section id="faq">
-    <h2>Questions people ask</h2>
-    <div style="margin-top:20px">
-<details><summary>Who is it for?</summary><p>Gay, bi, trans and queer men, 18 and older, starting in Orlando. Chat, dates, friends, a relationship or right now: say what you're looking for and filter by it.</p></details>
+  <section id="faq" class="split">
+    <h2>Go ahead, ask.</h2>
+    <div class="side qs">
+<details><summary>Who is it for?</summary><p>Gay, bi, trans and queer men, 18 and older, starting in Orlando. Looking for chat, dates, friends, networking, a relationship or right now? Say so, and filter by it. No judgment.</p></details>
+
       <details><summary>Can someone find where I am?</summary><p>Not unless you share it. Your spot is rounded to about a third of a mile before it leaves your phone, and other people see a rounded distance. They see more only if you choose to share it: a spot you send in a chat, a check in or plan with Show me on, or your face on a rough spot on the map. You can hide your distance too. Your exact spot goes to another person only if you send it in a chat, and only to that chat.</p></details>
+
       <details><summary>What photos are allowed?</summary><p>In profile photos, public albums and videos, face shots, shirtless, swimwear, underwear and butts are fine. No genitals (see-through counts), graphic close-ups or sex acts. Stories can't show nudity. Profile and public album photos go live after an automatic check says they are fine, about a minute; a person looks at any that are flagged, can't be read or are reported. In a private chat, adults can share with someone who wants it; those photos are not checked in advance and can be reported. They arrive blurred, unless the person receiving them turned blurring off.</p></details>
+
       <details><summary>How do couples work?</summary><p>Each partner has their own login. One invites the other with a code, and you share one profile that says it's a couple. You each keep your own profile too. Either of you can leave any time. The shared profile then closes and its chats go with it.</p></details>
+
       <details><summary>What's TestFlight?</summary><p>Apple's own free app for testing apps before they reach the App Store. Strut updates through it, and you can send feedback from it with a screenshot.</p></details>
+
       <details><summary>How do I delete my account?</summary><p>In the app: Me, Settings, Account, Delete account. Your profile, photos, location and the messages you sent are deleted right away.</p></details>
     </div>
   </section>
 
   <div class="final">
-    <h2>New cock in town.</h2>
+    <h2>Your move.</h2>
     <div class="cta"><a class="btn" href="/strut/join/">Get the beta</a></div>
-    <p class="beta">iPhone beta, 100 spots. Demo people and places are made up.</p>
+    <p class="beta">iPhone beta. Orlando. 100 spots. 18 and older. Demo people and places are made up.</p>
   </div>
 
   <footer>
@@ -463,41 +585,109 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Demo faces: AI-made, nobody real. Everyone and everything here is invented.
-  var IMG={
-    luis:'/strut/img/demo/luis.webp',jude:'/strut/img/demo/jude.webp',omar:'/strut/img/demo/omar.webp',miles:'/strut/img/demo/miles.webp',
-    andre:'/strut/img/demo/andre.webp',finnhugo:'/strut/img/demo/finnhugo.webp',dre:'/strut/img/demo/dre.webp',eli:'/strut/img/demo/eli.webp',
-    reggie:'/strut/img/demo/reggie.webp',nico:'/strut/img/demo/nico.webp',sam:'/strut/img/demo/sam.webp',jon:'/strut/img/demo/jon.webp'
+  // Drawn to match Strut build 137. Demo faces: AI-made, nobody real. Everyone and everything here is invented.
+  var IMG={};['luis','jude','omar','miles','andre','finnhugo','dre','eli','reggie','nico','sam','jon'].forEach(function(k){IMG[k]='/strut/img/demo/'+k+'.webp'});
+
+  // The app says today by day and tonight from 5 PM to 4 AM. So does the demo, by your clock.
+  var HR=new Date().getHours(),NIGHT=HR>=17||HR<4,DAY=NIGHT?'tonight':'today',DAYC=NIGHT?'Tonight':'Today';
+  function clock(h){h=h%24;return (h%12||12)+(h<12?'\u00a0AM':'\u00a0PM')}
+  var H1=!NIGHT?19:(HR>=17&&HR<=20)?22:HR+1,T1=clock(H1),T2=clock(H1+1);
+  // Plans can be shown up to a day ahead, so tomorrow noon only counts once it's afternoon.
+  var TOM=HR>=13?'Tomorrow 12\u00a0PM':'';
+
+  var TOMW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][(new Date().getDay()+1)%7]+' 12\u00a0PM';
+
+  // Strut's own marks, plus plain drawings for the rest.
+  var S1='<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
+  var ICON={
+    cocktail:'<path transform="scale(.16) translate(-1625 -1441)" d="M1743.92 1486.14L1706.16 1525.69C1706.27 1526.14 1706.32 1526.61 1706.32 1527.09L1706.32 1568.81L1727.81 1568.81C1731.3 1568.81 1734.13 1571.64 1734.13 1575.13C1734.13 1578.62 1731.3 1581.45 1727.81 1581.45L1672.19 1581.45C1668.7 1581.45 1665.87 1578.62 1665.87 1575.13C1665.87 1571.64 1668.7 1568.81 1672.19 1568.81L1693.68 1568.81L1693.68 1527.09C1693.68 1526.61 1693.73 1526.14 1693.84 1525.69L1683.64 1515.01C1687.13 1515.4 1690.74 1514.07 1693.14 1511.15L1695.6 1508.15C1699.54 1506.39 1702.46 1502.86 1703.42 1498.62L1721.55 1476.52L1739.8 1476.52C1744.81 1476.52 1747.37 1482.52 1743.92 1486.14ZM1729.29 1450.15C1731.99 1452.36 1732.38 1456.34 1730.17 1459.04L1699.28 1496.68C1698.83 1500.34 1696.29 1503.34 1692.89 1504.47L1689.72 1508.35C1687.5 1511.04 1683.52 1511.44 1680.82 1509.22C1678.12 1507.01 1677.73 1503.03 1679.94 1500.33L1681.07 1498.95C1680.64 1497.88 1680.4 1496.71 1680.4 1495.49C1680.4 1490.25 1684.65 1486.01 1689.89 1486.01C1690.46 1486.01 1691.02 1486.06 1691.56 1486.16L1720.4 1451.02C1722.61 1448.32 1726.59 1447.93 1729.29 1450.15ZM1693.75 1476.52L1689.59 1481.6C1682.04 1481.74 1675.98 1487.91 1675.98 1495.49C1675.98 1496.32 1676.05 1497.15 1676.2 1497.95C1674.63 1500.06 1673.95 1502.58 1674.12 1505.04L1656.08 1486.14C1652.63 1482.52 1655.19 1476.52 1660.2 1476.52Z"/>',
+    hidedist:'<path d="M14.7 9C14.7 7.51 13.49 6.3 12 6.3C11.34 6.3 10.73 6.54 10.26 6.94L7.07 3.75C8.36 2.54 10.09 1.8 12 1.8C15.98 1.8 19.2 5.02 19.2 9C19.2 10.89 18.53 12.61 17.57 14.25L14.06 10.74C14.46 10.27 14.7 9.66 14.7 9ZM4.14 2.66 21.34 19.86Q22.08 20.6 21.34 21.34Q20.6 22.08 19.86 21.34L2.66 4.14Q1.92 3.4 2.66 2.66Q3.4 1.92 4.14 2.66ZM4.8 9C4.8 8.72 4.82 8.44 4.85 8.17L14.87 18.19C14.17 19.16 13.48 20.12 12.9 21.1Q12.45 21.6 12 21.6Q11.55 21.6 11.1 21.1C8.8 17.2 4.8 13.6 4.8 9Z"/>',
+    vHosting:'<path d="M12.82 2.16 16.4 5.48V4C16.4 3.56 16.76 3.2 17.2 3.2H18.6C19.04 3.2 19.4 3.56 19.4 4V8.2C19.4 8.22 19.4 8.24 19.4 8.26L20.76 9.52Q21.64 10.34 20.82 11.22Q20.48 11.58 19.99 11.6C20 11.67 20 11.73 20 11.8V19.4C20 20.62 19.02 21.6 17.8 21.6H14.9V15.2C14.9 13.6 13.6 12.3 12 12.3C10.4 12.3 9.1 13.6 9.1 15.2V21.6H6.2C4.98 21.6 4 20.62 4 19.4V11.8C4 11.73 4 11.67 4.01 11.6Q2.86 11.57 2.86 10.4Q2.86 9.88 3.24 9.52L11.18 2.16Q12 1.4 12.82 2.16Z"/>',
+    vChilling:'<path d="M3.3 9.6 3.3 11Q3.3 14.9 7.2 14.9H16.8Q20.7 14.9 20.7 11V9.6C21.98 9.65 23 10.71 23 12V16.2C23 17.53 21.93 18.6 20.6 18.6H20V19.9C20 20.51 19.51 21 18.9 21H18.5C17.89 21 17.4 20.51 17.4 19.9V18.6H6.6V19.9C6.6 20.51 6.11 21 5.5 21H5.1C4.49 21 4 20.51 4 19.9V18.6H3.4C2.07 18.6 1 17.53 1 16.2V12C1 10.71 2.02 9.65 3.3 9.6ZM7.2 5H11.25V13.6H7.2C5.76 13.6 4.6 12.44 4.6 11V7.6C4.6 6.16 5.76 5 7.2 5ZM12.75 13.6V5H16.8C18.24 5 19.4 6.16 19.4 7.6V11C19.4 12.44 18.24 13.6 16.8 13.6Z"/>',
+    vCooking:'<path d="M7.2 11.2H16.8C17.87 11.2 18.81 11.76 19.34 12.6H21.3C22.02 12.6 22.6 13.18 22.6 13.9C22.6 14.62 22.02 15.2 21.3 15.2H19.8V18.6C19.8 20.26 18.46 21.6 16.8 21.6H7.2C5.54 21.6 4.2 20.26 4.2 18.6V15.2H2.7C1.98 15.2 1.4 14.62 1.4 13.9C1.4 13.18 1.98 12.6 2.7 12.6H4.66C5.19 11.76 6.13 11.2 7.2 11.2ZM19.99 9.7H4.01C4.15 7.25 6.89 5.24 10.5 4.79C10.37 4.56 10.3 4.29 10.3 4C10.3 3.06 11.06 2.3 12 2.3C12.94 2.3 13.7 3.06 13.7 4C13.7 4.29 13.63 4.56 13.5 4.79C17.11 5.24 19.85 7.25 19.99 9.7Z"/>',
+    vGaming:'<path d="M7.4 6H16.6C18.82 6 20.7 7.45 21.35 9.45C21.74 9.87 22.01 10.4 22.12 11L23.06 16.32C23.35 18 22.23 19.61 20.54 19.91C18.86 20.21 17.25 19.08 16.95 17.39L16.7 16C16.67 16 16.63 16 16.6 16H7.4C7.37 16 7.33 16 7.3 16L7.05 17.39C6.75 19.08 5.14 20.21 3.46 19.91C1.77 19.61 0.65 18 0.94 16.32L1.88 11C1.99 10.4 2.26 9.87 2.65 9.45C3.3 7.45 5.18 6 7.4 6ZM8.85 8.9Q8.85 8.05 8 8.05Q7.15 8.05 7.15 8.9V10.05H6Q5.15 10.05 5.15 10.9Q5.15 11.75 6 11.75H7.15V12.9Q7.15 13.75 8 13.75Q8.85 13.75 8.85 12.9V11.75H10Q10.85 11.75 10.85 10.9Q10.85 10.05 10 10.05H8.85ZM18.65 9.6C18.65 8.96 18.14 8.45 17.5 8.45C16.86 8.45 16.35 8.96 16.35 9.6C16.35 10.24 16.86 10.75 17.5 10.75C18.14 10.75 18.65 10.24 18.65 9.6ZM15.95 12.3C15.95 11.66 15.44 11.15 14.8 11.15C14.16 11.15 13.65 11.66 13.65 12.3C13.65 12.94 14.16 13.45 14.8 13.45C15.44 13.45 15.95 12.94 15.95 12.3Z"/>',
+    vWatching:'<path d="M5 6.2H10.24L7.48 3.29Q6.79 2.56 7.51 1.88Q7.87 1.53 8.23 1.54Q8.58 1.55 8.92 1.91L12 5.15L15.08 1.91Q15.76 1.19 16.49 1.88Q17.21 2.56 16.52 3.29L13.76 6.2H19C20.77 6.2 22.2 7.63 22.2 9.4V17.2C22.2 18.97 20.77 20.4 19 20.4H18.6V21.4C18.6 21.95 18.15 22.4 17.6 22.4H17C16.45 22.4 16 21.95 16 21.4V20.4H8V21.4C8 21.95 7.55 22.4 7 22.4H6.4C5.85 22.4 5.4 21.95 5.4 21.4V20.4H5C3.23 20.4 1.8 18.97 1.8 17.2V9.4C1.8 7.63 3.23 6.2 5 6.2ZM10.72 10.19Q10.58 10.09 10.4 10.09Q9.8 10.09 9.8 10.69V15.91Q9.8 16.08 9.89 16.23Q10.06 16.48 10.26 16.53Q10.47 16.57 10.72 16.41L14.81 13.81Q14.92 13.73 14.99 13.62Q15.15 13.37 15.11 13.16Q15.06 12.96 14.81 12.79Z"/>',
+    vOut:'<path d="M14.23 12.07 13.64 14.54Q13.62 14.61 13.6 14.69L15.35 16.45Q15.6 16.69 15.7 17.03L16.9 21.23Q17.27 22.53 15.97 22.9Q15.32 23.08 14.9 22.85Q14.49 22.62 14.3 21.97L13.2 18.11L11.58 16.49L10.64 18.72Q10.51 19.05 10.23 19.27L6.63 22.07Q5.56 22.89 4.73 21.83Q4.32 21.3 4.38 20.82Q4.44 20.35 4.97 19.93L8.29 17.35L9.23 15.12Q8.92 14.46 9.16 13.46L9.64 11.49L9.08 11.73L7.67 14.54Q7.14 15.61 6.06 15.07Q4.99 14.54 5.53 13.46L7.13 10.26Q7.32 9.87 7.73 9.7L10.34 8.58L10.36 8.46Q10.9 6.23 13.14 6.76Q14.26 7.03 14.68 7.73Q15.05 8.33 14.89 9.27L16.46 10.95L19.36 11.85Q20.5 12.21 20.15 13.36Q19.97 13.93 19.59 14.13Q19.21 14.32 18.64 14.15L15.44 13.15Q15.14 13.05 14.92 12.82ZM16.2 3.9C16.2 5.45 14.95 6.7 13.4 6.7C11.85 6.7 10.6 5.45 10.6 3.9C10.6 2.35 11.85 1.1 13.4 1.1C14.95 1.1 16.2 2.35 16.2 3.9Z"/>',
+    vDancing:'<path d="M9.28 18.42H14.72C14.41 20.09 13.93 21.45 13.35 22.29C12.91 22.36 12.46 22.4 12 22.4C11.54 22.4 11.09 22.36 10.65 22.29C10.07 21.45 9.59 20.09 9.28 18.42ZM9.28 9.98C9.59 8.31 10.07 6.95 10.65 6.11C11.09 6.04 11.54 6 12 6C12.46 6 12.91 6.04 13.35 6.11C13.93 6.95 14.41 8.31 14.72 9.98ZM15.07 13.58H8.93C8.95 12.76 9.01 11.97 9.1 11.22H14.9C14.99 11.97 15.05 12.76 15.07 13.58ZM8.93 14.82H15.07C15.05 15.64 14.99 16.43 14.9 17.18H9.1C9.01 16.43 8.95 15.64 8.93 14.82ZM20.84 1.97 21.45 3.95 23.43 4.56Q23.54 4.6 23.59 4.68Q23.63 4.75 23.59 4.87Q23.55 5 23.43 5.04L21.45 5.65L20.84 7.63Q20.8 7.74 20.72 7.79Q20.65 7.83 20.53 7.79Q20.4 7.75 20.36 7.63L19.75 5.65L17.77 5.04Q17.66 5 17.61 4.92Q17.57 4.85 17.61 4.73Q17.65 4.6 17.77 4.56L19.75 3.95L20.36 1.97Q20.4 1.86 20.48 1.81Q20.55 1.77 20.67 1.81Q20.8 1.85 20.84 1.97ZM4.36 17.18C4.07 16.44 3.88 15.65 3.82 14.82H7.69C7.71 15.64 7.79 16.43 7.92 17.18ZM16.31 14.82H20.18C20.12 15.65 19.93 16.44 19.64 17.18H16.08C16.21 16.43 16.29 15.64 16.31 14.82ZM3.82 13.58C3.88 12.75 4.07 11.96 4.36 11.22H7.92C7.79 11.97 7.71 12.76 7.69 13.58ZM20.18 13.58H16.31C16.29 12.76 16.21 11.97 16.08 11.22H19.64C19.93 11.96 20.12 12.75 20.18 13.58ZM8.18 9.98H4.97C6.06 8.16 7.85 6.79 9.97 6.25C9.21 7.1 8.58 8.4 8.18 9.98ZM9.97 22.15C7.85 21.61 6.06 20.24 4.97 18.42H8.18C8.58 20 9.21 21.3 9.97 22.15ZM15.82 18.42H19.03C17.94 20.24 16.15 21.61 14.03 22.15C14.79 21.3 15.42 20 15.82 18.42ZM19.03 9.98H15.82C15.42 8.4 14.79 7.1 14.03 6.25C16.15 6.79 17.94 8.16 19.03 9.98ZM12 1.2C12.55 1.2 13 1.65 13 2.2V4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4V2.2C11 1.65 11.45 1.2 12 1.2Z"/>',
+    vDrinks:'<path d="M17.2 6.8C17.2 7.78 16.73 8.65 16 9.2C16.13 9.51 16.2 9.85 16.2 10.2V10.63C16.67 10.36 17.22 10.2 17.8 10.2H18.4C20.17 10.2 21.6 11.63 21.6 13.4V15.6C21.6 17.37 20.17 18.8 18.4 18.8H17.8C17.22 18.8 16.67 18.64 16.2 18.37V19.2C16.2 20.64 15.04 21.8 13.6 21.8H6C4.56 21.8 3.4 20.64 3.4 19.2V10.2C3.4 9.82 3.48 9.45 3.63 9.12C2.88 8.54 2.4 7.63 2.4 6.6C2.4 4.83 3.83 3.4 5.6 3.4C5.98 3.4 6.35 3.47 6.69 3.59C7.24 2.3 8.51 1.4 10 1.4C11.6 1.4 12.96 2.45 13.43 3.9C13.67 3.83 13.93 3.8 14.2 3.8C15.86 3.8 17.2 5.14 17.2 6.8ZM16.2 12.5V16.5H17.8C18.57 16.5 19.2 15.87 19.2 15.1V13.9C19.2 13.13 18.57 12.5 17.8 12.5ZM7.05 12.4C6.58 12.4 6.2 12.78 6.2 13.25V17.75C6.2 18.22 6.58 18.6 7.05 18.6C7.52 18.6 7.9 18.22 7.9 17.75V13.25C7.9 12.78 7.52 12.4 7.05 12.4ZM12.55 12.4C12.08 12.4 11.7 12.78 11.7 13.25V17.75C11.7 18.22 12.08 18.6 12.55 18.6C13.02 18.6 13.4 18.22 13.4 17.75V13.25C13.4 12.78 13.02 12.4 12.55 12.4Z"/>',
+    staying:'<path d="M4.4 14.15Q4.44 14.11 4.49 14.07L12 7.2L19.51 14.07Q19.55 14.11 19.6 14.15V20.2Q19.6 21.8 18 21.8H6Q4.4 21.8 4.4 20.2ZM1.65 10.97 11.05 2.37Q12 1.5 12.95 2.37L22.35 10.97Q23.38 11.91 22.43 12.95Q21.96 13.46 21.47 13.48Q20.97 13.51 20.45 13.03L12 5.3L3.55 13.03Q2.51 13.98 1.57 12.95Q1.09 12.43 1.12 11.93Q1.14 11.44 1.65 10.97ZM12 13.69C11.33 12.7 10.45 12.3 9.93 12.3C8.89 12.3 8.3 13.22 8.3 14.21C8.3 16 10.52 17.65 12 18.9C13.48 17.65 15.7 16 15.7 14.21C15.7 13.22 15.11 12.3 14.07 12.3C13.55 12.3 12.67 12.7 12 13.69Z"/>',
+    incog:'<path d="M12 11.2C14 9.4 17 8.8 20.4 9.6C21.4 9.9 21.9 10.8 21.7 12C21 16.8 18.4 19.8 15.6 19.6C13.8 19.4 13.2 17.6 12 17.6C10.8 17.6 10.2 19.4 8.4 19.6C5.6 19.8 3 16.8 2.3 12C2.1 10.8 2.6 9.9 3.6 9.6C7 8.8 10 9.4 12 11.2ZM16.04 8.21C14.74 4.77 16.58 1.78 21.4 1.2C22.23 4.2 20.99 6.92 18.81 8.21Q18.08 8.12 17.38 8.12L19.47 4.69Q19.61 4.45 19.57 4.26Q19.52 4.07 19.29 3.93Q18.82 3.64 18.53 4.11L16.05 8.2Q16.04 8.21 16.04 8.21ZM13.86 14.44C14.06 15.39 15.36 15.91 16.76 15.61C18.17 15.31 19.14 14.3 18.94 13.36C18.74 12.41 17.44 11.89 16.04 12.19C14.63 12.49 13.66 13.5 13.86 14.44ZM10.14 14.44C10.34 13.5 9.37 12.49 7.96 12.19C6.56 11.89 5.26 12.41 5.06 13.36C4.86 14.3 5.83 15.31 7.24 15.61C8.64 15.91 9.94 15.39 10.14 14.44Z"/>',
+    viewed:'<path d="M1.69 11.56Q6.2 4.8 12 4.8Q17.8 4.8 22.31 11.56Q22.61 12 22.31 12.44Q17.8 19.2 12 19.2Q6.2 19.2 1.69 12.44Q1.39 12 1.69 11.56ZM16.9 12C16.9 9.29 14.71 7.1 12 7.1C9.29 7.1 7.1 9.29 7.1 12C7.1 14.71 9.29 16.9 12 16.9C14.71 16.9 16.9 14.71 16.9 12ZM15.3 12C15.3 13.82 13.82 15.3 12 15.3C10.18 15.3 8.7 13.82 8.7 12C8.7 10.18 10.18 8.7 12 8.7C13.82 8.7 15.3 10.18 15.3 12ZM14.35 10.7C14.35 10.12 13.88 9.65 13.3 9.65C12.72 9.65 12.25 10.12 12.25 10.7C12.25 11.28 12.72 11.75 13.3 11.75C13.88 11.75 14.35 11.28 14.35 10.7Z"/>',
+    planning:'<path d="M5.6 4.25V4.7C5.6 5.92 6.58 6.9 7.8 6.9C9.02 6.9 10 5.92 10 4.7V4.2H14V4.7C14 5.92 14.98 6.9 16.2 6.9C17.42 6.9 18.4 5.92 18.4 4.7V4.25C19.99 4.54 21.2 5.93 21.2 7.6V18C21.2 19.88 19.68 21.4 17.8 21.4H6.2C4.32 21.4 2.8 19.88 2.8 18V7.6C2.8 5.93 4.01 4.54 5.6 4.25ZM6.5 9.4C5.67 9.4 5 10.07 5 10.9V17.7C5 18.53 5.67 19.2 6.5 19.2H17.5C18.33 19.2 19 18.53 19 17.7V10.9C19 10.07 18.33 9.4 17.5 9.4ZM12.44 11.32 13.23 12.8 14.89 13.1Q15.13 13.14 15.23 13.29Q15.33 13.43 15.29 13.68Q15.26 13.83 15.16 13.94L14 15.15L14.22 16.81Q14.29 17.31 13.8 17.38Q13.65 17.4 13.51 17.33L12 16.6L10.49 17.33Q10.26 17.44 10.1 17.38Q9.93 17.32 9.82 17.1Q9.75 16.96 9.78 16.81L10 15.15L8.84 13.94Q8.49 13.58 8.86 13.23Q8.96 13.13 9.11 13.1L10.77 12.8L11.56 11.32Q11.8 10.88 12.24 11.12Q12.37 11.19 12.44 11.32ZM16.2 1.8C16.75 1.8 17.2 2.25 17.2 2.8V4.8C17.2 5.35 16.75 5.8 16.2 5.8C15.65 5.8 15.2 5.35 15.2 4.8V2.8C15.2 2.25 15.65 1.8 16.2 1.8ZM7.8 1.8C8.35 1.8 8.8 2.25 8.8 2.8V4.8C8.8 5.35 8.35 5.8 7.8 5.8C7.25 5.8 6.8 5.35 6.8 4.8V2.8C6.8 2.25 7.25 1.8 7.8 1.8Z"/>',
+    here:'<path d="M5.4 8.2C5.4 4.55 8.35 1.6 12 1.6C15.65 1.6 18.6 4.55 18.6 8.2C18.6 12.8 15.2 16.4 12.9 17.9Q12.45 18.4 12 18.4Q11.55 18.4 11.1 17.9C8.8 16.4 5.4 12.8 5.4 8.2ZM20.63 20.4 20.13 20.77Q20.08 20.81 20.02 20.84L19.43 21.19Q19.39 21.21 19.34 21.23L18.67 21.55Q18.63 21.57 18.59 21.58L17.85 21.86Q17.81 21.88 17.77 21.89L16.97 22.13Q16.93 22.14 16.9 22.15L16.04 22.35Q16.01 22.36 15.98 22.36L15.07 22.52Q15.04 22.53 15.01 22.53L14.07 22.65Q14.04 22.65 14.02 22.65L13.06 22.72Q13.03 22.73 13 22.73L12.03 22.75Q12 22.75 11.97 22.75L11 22.73Q10.97 22.73 10.94 22.72L9.98 22.65Q9.96 22.65 9.93 22.65L8.99 22.53Q8.96 22.53 8.93 22.52L8.02 22.36Q7.99 22.36 7.96 22.35L7.1 22.15Q7.07 22.14 7.03 22.13L6.23 21.89Q6.19 21.88 6.15 21.86L5.41 21.58Q5.37 21.57 5.33 21.55L4.66 21.23Q4.61 21.21 4.57 21.19L3.98 20.84Q3.92 20.81 3.87 20.77L3.37 20.4Q2.45 19.72 3.13 18.8Q3.47 18.33 3.87 18.27Q4.27 18.21 4.74 18.55L5.19 18.89L5.68 19.17L6.26 19.45L6.93 19.7L7.66 19.92L8.46 20.1L9.3 20.25L10.18 20.36L11.08 20.43L12 20.45L12.92 20.43L13.82 20.36L14.7 20.25L15.54 20.1L16.34 19.92L17.07 19.7L17.74 19.45L18.32 19.17L18.81 18.89L19.26 18.55Q20.19 17.87 20.87 18.8Q21.55 19.72 20.63 20.4ZM14.6 8.2C14.6 6.76 13.44 5.6 12 5.6C10.56 5.6 9.4 6.76 9.4 8.2C9.4 9.64 10.56 10.8 12 10.8C13.44 10.8 14.6 9.64 14.6 8.2Z"/>',
+    sun:'<path d="M16.9 12C16.9 14.71 14.71 16.9 12 16.9C9.29 16.9 7.1 14.71 7.1 12C7.1 9.29 9.29 7.1 12 7.1C14.71 7.1 16.9 9.29 16.9 12ZM13.2 20V21.6Q13.2 22.8 12 22.8Q10.8 22.8 10.8 21.6V20Q10.8 18.8 12 18.8Q13.2 18.8 13.2 20ZM20 10.8H21.6Q22.8 10.8 22.8 12Q22.8 13.2 21.6 13.2H20Q18.8 13.2 18.8 12Q18.8 10.8 20 10.8ZM4 13.2H2.4Q1.2 13.2 1.2 12Q1.2 10.8 2.4 10.8H4Q5.2 10.8 5.2 12Q5.2 13.2 4 13.2ZM5.49 7.19 4.36 6.06Q3.94 5.64 3.94 5.21Q3.94 4.79 4.36 4.36Q4.79 3.94 5.21 3.94Q5.64 3.94 6.06 4.36L7.19 5.49Q8.04 6.34 7.19 7.19Q6.34 8.04 5.49 7.19ZM10.8 4V2.4Q10.8 1.2 12 1.2Q13.2 1.2 13.2 2.4V4Q13.2 5.2 12 5.2Q10.8 5.2 10.8 4ZM7.19 18.51 6.06 19.64Q5.21 20.49 4.36 19.64Q3.94 19.21 3.94 18.79Q3.94 18.36 4.36 17.94L5.49 16.81Q6.34 15.96 7.19 16.81Q7.62 17.23 7.62 17.66Q7.62 18.08 7.19 18.51ZM16.81 5.49 17.94 4.36Q18.36 3.94 18.79 3.94Q19.21 3.94 19.64 4.36Q20.49 5.21 19.64 6.06L18.51 7.19Q18.08 7.62 17.66 7.62Q17.23 7.62 16.81 7.19Q15.96 6.34 16.81 5.49ZM18.51 16.81 19.64 17.94Q20.49 18.79 19.64 19.64Q18.79 20.49 17.94 19.64L16.81 18.51Q15.96 17.66 16.81 16.81Q17.66 15.96 18.51 16.81Z"/>',
+    online:'<path d="M17.2 12C17.2 14.87 14.87 17.2 12 17.2C9.13 17.2 6.8 14.87 6.8 12C6.8 9.13 9.13 6.8 12 6.8C14.87 6.8 17.2 9.13 17.2 12ZM20.14 4.76 20.78 5.54Q20.82 5.59 20.86 5.65L21.4 6.49Q21.44 6.55 21.47 6.61L21.93 7.51Q21.96 7.57 21.98 7.63L22.34 8.57Q22.37 8.63 22.39 8.7L22.65 9.67Q22.66 9.73 22.67 9.8L22.83 10.79Q22.84 10.86 22.85 10.93L22.9 11.93Q22.9 12 22.9 12.07L22.85 13.07Q22.84 13.14 22.83 13.21L22.67 14.2Q22.66 14.27 22.65 14.33L22.39 15.3Q22.37 15.37 22.34 15.43L21.98 16.37Q21.96 16.43 21.93 16.49L21.47 17.39Q21.44 17.45 21.4 17.51L20.86 18.35Q20.82 18.41 20.78 18.46L20.14 19.24Q19.33 20.25 18.32 19.43Q17.31 18.62 18.12 17.61L18.71 16.88L19.19 16.15L19.58 15.38L19.89 14.56L20.12 13.73L20.25 12.87L20.3 12L20.25 11.13L20.12 10.27L19.89 9.44L19.58 8.62L19.19 7.85L18.71 7.12L18.12 6.39Q17.31 5.38 18.32 4.57Q18.82 4.16 19.28 4.21Q19.74 4.25 20.14 4.76ZM3.86 19.24 3.22 18.46Q3.18 18.41 3.14 18.35L2.6 17.51Q2.56 17.45 2.53 17.39L2.07 16.49Q2.04 16.43 2.02 16.37L1.66 15.43Q1.63 15.37 1.61 15.3L1.35 14.33Q1.34 14.27 1.33 14.2L1.17 13.21Q1.16 13.14 1.15 13.07L1.1 12.07Q1.1 12 1.1 11.93L1.15 10.93Q1.16 10.86 1.17 10.79L1.33 9.8Q1.34 9.73 1.35 9.67L1.61 8.7Q1.63 8.63 1.66 8.57L2.02 7.63Q2.04 7.57 2.07 7.51L2.53 6.61Q2.56 6.55 2.6 6.49L3.14 5.65Q3.18 5.59 3.22 5.54L3.86 4.76Q4.26 4.25 4.72 4.21Q5.18 4.16 5.68 4.57Q6.69 5.38 5.88 6.39L5.29 7.12L4.81 7.85L4.42 8.62L4.11 9.44L3.88 10.27L3.75 11.13L3.7 12L3.75 12.87L3.88 13.73L4.11 14.56L4.42 15.38L4.81 16.15L5.29 16.88L5.88 17.61Q6.29 18.11 6.24 18.57Q6.19 19.02 5.68 19.43Q4.67 20.25 3.86 19.24Z"/>',
+    nearby:'<rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="8" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/><rect x="13" y="13" width="8" height="8" rx="1.6"/>',
+    map:'<path d="M2.6 5.6 7.9 3v15.6l-5.3 2.6zM9.4 3l5.2 2.6v15.6l-5.2-2.6zM16.1 5.6 21.4 3v15.6l-5.3 2.6z"/>',
+    plans:'<path fill-rule="evenodd" d="M6 3h12a3.4 3.4 0 0 1 3.4 3.4v11.2A3.4 3.4 0 0 1 18 21H6a3.4 3.4 0 0 1-3.4-3.4V6.4A3.4 3.4 0 0 1 6 3zM4.4 8.6v8.8A1.8 1.8 0 0 0 6.2 19.2h11.6a1.8 1.8 0 0 0 1.8-1.8V8.6z"/><g><circle cx="8" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="16" cy="12" r="1.15"/><circle cx="8" cy="15.9" r="1.15"/><circle cx="12" cy="15.9" r="1.15"/><circle cx="16" cy="15.9" r="1.15"/></g>',
+    inbox:'<path fill-rule="evenodd" d="M12 3.2c5.6 0 10 3.6 10 8.1s-4.4 8.1-10 8.1c-1 0-2-.1-2.9-.3-1.3 1-3.2 1.8-5.3 1.9.9-1.1 1.3-2.3 1.3-3.5C3.2 16 2 13.8 2 11.3c0-4.5 4.4-8.1 10-8.1zM7.5 10a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm4.5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm4.5 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/>',
+    me:'<circle cx="12" cy="7.3" r="4.5"/><path d="M12 13.6c5 0 8.6 2.7 8.6 5.9 0 1-.7 1.7-1.8 1.7H5.2c-1.1 0-1.8-.7-1.8-1.7 0-3.2 3.6-5.9 8.6-5.9z"/>',
+    eye:S1+'<path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12z"/></g><circle cx="12" cy="12" r="3.2"/>',
+    eyeoff:S1+'<path d="M2 12s3.7-6.5 10-6.5S22 12 22 12s-3.7 6.5-10 6.5S2 12 2 12z"/><path d="M4 3l16 18"/></g><circle cx="12" cy="12" r="3.2"/>',
+    lines:S1+'<path d="M3 6h18M6 12h12M9.5 18h5"/></g>',
+    plus:S1+'<path stroke-width="3" d="M12 5v14M5 12h14"/></g>',
+    chev:S1+'<path d="M9 5l7 7-7 7"/></g>',
+    left:S1+'<path stroke-width="2.6" d="M15 4l-8 8 8 8"/></g>',
+    x:S1+'<path stroke-width="2.6" d="M5 5l14 14M19 5L5 19"/></g>',
+    dots:'<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>',
+    bubble:'<path d="M6 3.5h12A3.5 3.5 0 0 1 21.5 7v7a3.5 3.5 0 0 1-3.5 3.5h-7L6.5 21.5v-4H6A3.5 3.5 0 0 1 2.5 14V7A3.5 3.5 0 0 1 6 3.5z"/>',
+    martini:'<path d="M7 2h10l.9 6.1a5.9 5.9 0 0 1-4.8 6.7V20H16a1 1 0 0 1 0 2H8a1 1 0 0 1 0-2h2.9v-5.2a5.9 5.9 0 0 1-4.8-6.7z"/>',
+    dance:'<path d="M9 4.5 20 2.5v13.7a3.3 3.3 0 1 1-2-3V7.2L11 8.5v9.7a3.3 3.3 0 1 1-2-3z"/>',
+    tree:'<path d="M12 2l6.5 8.5h-3L20 17h-6.7v5h-2.6v-5H4l4.5-6.5h-3z"/>',
+    walk:'<circle cx="13" cy="3.8" r="2"/>'+S1+'<path d="M12.5 8.5l-1.5 6 3.5 3L15.5 22M11 14.5L7.5 21M12.5 8.5L8 10l-1 3.5M12.5 8.5l2.5 3.3 3 .7"/></g>',
+    check:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm5 6.6-1.5-1.5-5 5.7-2.3-2.2-1.4 1.5 3.8 3.7z"/>',
+    heart:'<path d="M12 21S2.5 15 2.5 8.7A5 5 0 0 1 12 6.5a5 5 0 0 1 9.5 2.2C21.5 15 12 21 12 21z"/>',
+    flame:'<path fill-rule="evenodd" d="M13 1.8c.6 4 6.5 6.5 6.5 12.7A7.5 7.5 0 0 1 12 22a7.5 7.5 0 0 1-7.5-7.5c0-3 1.5-4.8 2.7-6.3.4 1.3 1 2 1.9 2.3C9 7 10 4 13 1.8zM12.2 12c-.3 2-2.7 2.6-2.7 5a2.5 2.5 0 0 0 5 0c0-2-1.5-3-2.3-5z"/>',
+    smile:S1+'<circle cx="12" cy="12" r="9"/><path d="M8 14.2c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2"/></g><circle cx="9" cy="9.8" r="1.3"/><circle cx="15" cy="9.8" r="1.3"/>',
+    eyes:'<path fill-rule="evenodd" d="M7 4c2.6 0 4.5 3.5 4.5 8S9.6 20 7 20s-4.5-3.5-4.5-8S4.4 4 7 4zm1.3 6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zM17 4c2.6 0 4.5 3.5 4.5 8s-1.9 8-4.5 8-4.5-3.5-4.5-8S14.4 4 17 4zm1.3 6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z"/>',
+    pencil:'<path d="M4 16.5 15.5 5l3.5 3.5L7.5 20 3 21zM17 3.5 18.5 2 22 5.5 20.5 7z"/>',
+    pics:'<path fill-rule="evenodd" d="M8 7h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3zm-1 10.5 3.5-3.7 2.5 2.6 3.5-4 3.5 4V10a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1z"/><path d="M3.5 15.5A2.5 2.5 0 0 1 2 13V7a4 4 0 0 1 4-4h9a2.5 2.5 0 0 1 2.4 1.8H6.5a3 3 0 0 0-3 3z"/>',
+    gear:'<path fill-rule="evenodd" d="M10 2h4l.6 2.8 1.7.7 2.4-1.6 2.8 2.8-1.6 2.4.7 1.7 2.4.6v3.8l-2.6.7-.7 1.7 1.6 2.4-2.8 2.8-2.4-1.6-1.7.7L14 22h-4l-.6-2.8-1.7-.7-2.4 1.6-2.8-2.8 1.6-2.4-.7-1.7L1 12.6V10l2.4-.9.7-1.7L2.5 5l2.8-2.8 2.4 1.6 1.7-.7zM12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4z"/>',
+    people:'<circle cx="8" cy="8" r="3.7"/><circle cx="16.8" cy="9" r="3"/><path d="M8 13c4 0 6.8 2.2 6.8 5 0 1-.5 1.5-1.5 1.5H2.7c-1 0-1.5-.5-1.5-1.5 0-2.8 2.8-5 6.8-5zM16.8 13.3c3.3 0 5.8 1.9 5.8 4.3 0 .9-.5 1.4-1.3 1.4h-4.8c.4-2.2-.5-4-2-5.2.7-.3 1.5-.5 2.3-.5z"/>',
+    pin:'<path fill-rule="evenodd" d="M19.6 9.6C19.6 11.24 19.08 12.81 18.11 14.11C18.1 14.11 18.11 14.11 18.11 14.11L18.05 14.2L12.56 21.64C12.28 22.02 11.72 22.02 11.44 21.64L5.95 14.2L5.89 14.11C5.89 14.11 5.9 14.11 5.89 14.11C4.92 12.81 4.4 11.24 4.4 9.6C4.4 5.4 7.8 2 12 2C16.2 2 19.6 5.4 19.6 9.6ZM14.95 6.78L10.99 10.91L9.24 9.16C8.88 8.81 8.32 8.81 7.96 9.16C7.61 9.52 7.61 10.08 7.96 10.44L10.36 12.84C10.72 13.19 11.3 13.19 11.65 12.82L16.25 8.02C16.59 7.66 16.58 7.09 16.22 6.75C15.86 6.41 15.29 6.42 14.95 6.78Z"/>',
+    moon:'<path d="M18.67 17.43Q16.31 22 10.8 22Q7.07 22 4.44 19.36Q1.8 16.73 1.8 13Q1.8 9.42 4.25 6.82Q6.19 4.77 8.83 4.21Q9.32 4.1 9.43 4.59Q9.47 4.82 9.33 5Q7.8 6.96 7.8 9.6Q7.8 12.75 10.03 14.97Q12.25 17.2 15.4 17.2Q16.79 17.2 18.05 16.73Q18.52 16.55 18.69 17.02Q18.77 17.23 18.67 17.43ZM18.53 3.53 19.4 6 21.87 6.87Q22.03 6.93 22.09 7.04Q22.14 7.15 22.08 7.32Q22.02 7.47 21.87 7.53L19.4 8.4L18.53 10.87Q18.47 11.03 18.36 11.09Q18.25 11.14 18.08 11.08Q17.93 11.02 17.87 10.87L17 8.4L14.53 7.53Q14.2 7.41 14.32 7.08Q14.38 6.93 14.53 6.87L17 6L17.87 3.53Q17.93 3.37 18.04 3.31Q18.15 3.26 18.32 3.32Q18.47 3.38 18.53 3.53Z"/>',
+    couples:'<path d="M11.2 12.23V16.6C11.2 17.04 11.56 17.4 12 17.4C12.44 17.4 12.8 17.04 12.8 16.6V12.23C14.59 10.93 16.69 10.4 17.99 10.4C20.99 10.4 22.7 12.05 22.7 13.82C22.7 17.01 16.28 19.96 12 22.2C7.72 19.96 1.3 17.01 1.3 13.82C1.3 12.05 3.01 10.4 6.01 10.4C7.31 10.4 9.41 10.93 11.2 12.23ZM10.45 5.5C10.45 7.57 8.77 9.25 6.7 9.25C4.63 9.25 2.95 7.57 2.95 5.5C2.95 3.43 4.63 1.75 6.7 1.75C8.77 1.75 10.45 3.43 10.45 5.5ZM21.05 5.5C21.05 7.57 19.37 9.25 17.3 9.25C15.23 9.25 13.55 7.57 13.55 5.5C13.55 3.43 15.23 1.75 17.3 1.75C19.37 1.75 21.05 3.43 21.05 5.5Z"/>',
+    star:'<path d="M13.14 4.16 15.02 8.82 20.04 9.17C21.15 9.25 21.6 10.63 20.75 11.34L16.89 14.58L18.12 19.46C18.38 20.53 17.21 21.39 16.27 20.8L12 18.14L7.73 20.8C6.79 21.39 5.62 20.53 5.88 19.46L7.11 14.58L3.25 11.34C2.4 10.63 2.85 9.25 3.96 9.17L8.98 8.82L10.86 4.16C11.27 3.13 12.73 3.13 13.14 4.16Z"/>',
+    block:'<path fill-rule="evenodd" d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12ZM4.4 12C4.4 16.2 7.8 19.6 12 19.6C13.67 19.6 15.21 19.06 16.45 18.15L5.85 7.55C4.94 8.79 4.4 10.33 4.4 12ZM7.55 5.85L18.15 16.45C19.06 15.21 19.6 13.67 19.6 12C19.6 7.8 16.2 4.4 12 4.4C10.33 4.4 8.79 4.94 7.55 5.85Z"/>',
+    report:'<path fill-rule="evenodd" d="M6 3L6 21.4C6 21.95 5.55 22.4 5 22.4C4.45 22.4 4 21.95 4 21.4L4 3C4 2.45 4.45 2 5 2C5.55 2 6 2.45 6 3ZM13 4.6L12.98 4.59C14.82 5.76 17.08 5.97 19.18 5.17C19.77 4.95 20.4 5.39 20.4 6.02L20.4 13.26C20.4 13.6 20.21 13.92 19.9 14.07C17.61 15.19 15.05 15.1 12.98 13.79C10.9 12.4 9.04 11.99 7.16 12.54C6.58 12.72 6 12.28 6 11.68L6 4.38C6 4.02 6.22 3.69 6.57 3.55C8.68 2.7 10.73 3.09 13 4.6Z"/>',
+    verified:'<path d="M21.69 9.15C21.69 10.06 21.43 10.9 20.99 11.62C21 11.75 21 11.87 21 12C21 12.13 21 12.25 20.99 12.38C21.43 13.1 21.69 13.94 21.69 14.85C21.69 17.47 19.56 19.6 16.94 19.6C16.9 19.6 16.86 19.6 16.82 19.6C16.61 19.73 16.39 19.86 16.17 19.98C15.36 21.45 13.8 22.45 12 22.45C10.2 22.45 8.64 21.45 7.83 19.98C7.61 19.86 7.39 19.73 7.18 19.6C7.14 19.6 7.1 19.6 7.06 19.6C4.44 19.6 2.31 17.47 2.31 14.85C2.31 13.94 2.57 13.1 3.01 12.38C3 12.25 3 12.13 3 12C3 11.87 3 11.75 3.01 11.62C2.57 10.9 2.31 10.06 2.31 9.15C2.31 6.53 4.44 4.4 7.06 4.4C7.1 4.4 7.14 4.4 7.18 4.4C7.39 4.27 7.61 4.14 7.83 4.02C8.64 2.55 10.2 1.55 12 1.55C13.8 1.55 15.36 2.55 16.17 4.02C16.39 4.14 16.61 4.27 16.82 4.4C16.86 4.4 16.9 4.4 16.94 4.4C19.56 4.4 21.69 6.53 21.69 9.15ZM8.32 11.37Q7.36 10.41 6.41 11.37Q5.45 12.32 6.41 13.28L9.54 16.41Q10.5 17.37 11.45 16.41Q11.47 16.39 11.49 16.37L17.65 9.67Q18.56 8.68 17.57 7.77Q17.07 7.31 16.59 7.33Q16.12 7.35 15.66 7.85L10.46 13.51Z"/>',
+    peck:'<path fill-rule="evenodd" d="M84.19 75.72L86.71 83.31C87.28 85.04 86.35 86.91 84.62 87.48C82.89 88.06 81.02 87.12 80.45 85.39L77.92 77.8C77.35 76.07 78.29 74.2 80.02 73.63C81.74 73.05 83.61 73.99 84.19 75.72ZM53.75 15.08C57.51 16.76 59.48 20.78 58.7 24.65C59.91 24.52 61.17 24.7 62.36 25.23C65.99 26.86 67.62 31.11 66.00 34.74C65.29 36.32 64.09 37.52 62.66 38.24L62.73 38.54L62.09 38.49C61.49 38.73 60.85 38.89 60.21 38.96C61.5 42.1 62.12 45.51 61.96 48.97L74.04 64.28C74.8 65.23 74.11 66.63 72.89 66.61L53.47 66.32C52.14 67.45 50.68 68.43 49.14 69.23C49.77 71.23 49.55 73.92 48.38 76.55C46.43 80.91 42.6 83.44 39.82 82.19C37.03 80.95 36.35 76.41 38.3 72.05C38.31 72.03 38.31 72.02 38.32 72.00C34.95 72.05 31.5 71.38 28.21 69.91C16.11 64.51 10.68 50.32 16.09 38.21C19.03 31.62 24.58 27.01 30.99 25.07C30.13 23.24 30.05 21.07 30.94 19.09C32.56 15.46 36.82 13.83 40.45 15.45C41.64 15.98 42.61 16.8 43.32 17.79C45.69 14.62 50.00 13.41 53.75 15.08ZM88.74 68.55L96.26 71.29C97.97 71.92 98.85 73.81 98.23 75.52C97.6 77.23 95.71 78.12 94.00 77.49L86.48 74.75C84.77 74.12 83.89 72.23 84.51 70.52C85.14 68.8 87.03 67.92 88.74 68.55ZM95.52 57.61C96.48 59.16 95.99 61.19 94.44 62.15L87.62 66.33C86.06 67.28 84.03 66.79 83.08 65.24C82.12 63.69 82.61 61.65 84.17 60.7L90.99 56.52C92.54 55.57 94.57 56.05 95.52 57.61ZM39.17 45.37C37.77 48.52 39.18 52.21 42.33 53.61C45.47 55.02 49.16 53.61 50.57 50.46C51.97 47.31 50.56 43.62 47.42 42.22C44.27 40.81 40.58 42.22 39.17 45.37Z"/>'
   };
-  // sched: where each one is at 6 PM, 7, 8, 9, 10, 11, 12 AM, 1, 2. L Neon Lantern, S Saltline, P Back Porch, F Copper Fox, W Lakeside Walk, - not out.
+  function ic(k,c){return '<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 '+(k==='peck'?'100 100':'24 24')+'" aria-hidden="true">'+ICON[k]+'</svg>'}
+  var SEAL='<svg class="i seal" viewBox="0 0 24 24" role="img" aria-label="verified">'+ICON.verified+'</svg>';
+  var ONL=ic('online','onl');
+  var VIBES={Drinks:'vDrinks',Dancing:'vDancing','Out and about':'vOut',Watching:'vWatching',Gaming:'vGaming',Cooking:'vCooking',Chilling:'vChilling',Hosting:'vHosting'};
+  var OUTV=['Drinks','Dancing','Out and about'],INV=['Watching','Gaming','Cooking','Chilling','Hosting'];
+  var LOOKS=['Chat','Dates','Friends','Networking','Relationship','Right now'];
+  var REACT=['heart','flame','smile','eyes'],RNAME={heart:'Heart',flame:'Fire',smile:'Smile',eyes:'Eyes'};
+
+  // here: he checked in and chose to be shown. plan: a visit he shared by name.
   var PEOPLE=[
-    {id:'luis',n:'Luis',a:'33',d:'Under 1 mi',on:1,v:1,tag:'Out',look:'Dates, Friends',sched:'-LLLLLLSS',story:{kind:'photo',t:'Rooftop is quiet. Get here.',ago:'35m'}},
-    {id:'jude',n:'Jude',a:'29',d:'Under 1 mi',on:1,v:0,tag:'',look:'Chat, Friends',sched:'--PPFLLSS'},
-    {id:'omar',n:'Omar',a:'36',d:'1 mi',on:1,v:1,tag:'Hosting',look:'Friends',sched:'--FLLLS--',story:{kind:'text',t:'Game night at mine. Come hungry.',ago:'2h',c:['#32ecf6','#1a5cff']}},
-    {id:'miles',n:'Miles',a:'47',d:'1 mi',on:0,v:1,f:1,tag:'',look:'Friends, Relationship',sched:'WFFLLLSS-'},
-    {id:'andre',n:'Andre',a:'31',d:'1 mi',on:1,v:1,f:1,tag:'Planning',look:'Dates, Friends',sched:'-WFFSSSSS',story:{kind:'photo',t:'Trail was worth it. Drinks now?',ago:'1h'}},
-    {id:'dre',n:'Dre',a:'34',d:'2 mi',on:1,v:1,vis:1,tag:'Out',look:'Chat, Dates',sched:'---LLSSSS'},
-    {id:'eli',n:'Eli',a:'38',d:'2 mi',on:0,v:0,tag:'',look:'Friends',sched:'WWPP--LL-'},
-    {id:'reggie',n:'Reggie',a:'44',d:'3 mi',on:1,v:1,f:1,tag:'',look:'Friends, Relationship',sched:'PPFFLL---'},
-    {id:'sam',n:'Sam',a:'48',d:'4 mi',on:0,v:0,tag:'',look:'Friends',sched:'PPPPFF---'},
-    // these three arrive while you watch
-    {id:'nico',n:'Nico',a:'32',d:'Under 1 mi',on:1,v:0,tag:'Gaming',look:'Friends',sched:'---FSSSL-',late:1,story:{kind:'text',t:'Co-op night at Back Porch.',ago:'just now',c:['#ffb020','#f3174e']}},
-    {id:'finnhugo',n:'Finn & Hugo',a:'36 and 39',d:'Under 1 mi',on:1,v:1,couple:1,w:2,tag:'',look:'Friends, Dates',sched:'----FFLL-',late:1},
-    {id:'jon',n:'Jon',a:'35',d:'1 mi',on:1,v:0,vis:1,tag:'',look:'Friends',sched:'-PPPP----',late:1}
+    {id:'luis',n:'Luis',a:'33',d:'Under 1 mi',on:1,v:1,vibe:'Drinks',look:'Dates, Friends',here:'L',rx:{flame:3},story:{kind:'photo',t:'Rooftop is quiet. Get here.',ago:'35m'}},
+    {id:'jude',n:'Jude',a:'29',d:'Under 1 mi',on:1,v:0,look:'Chat, Friends',here:'F'},
+    {id:'omar',n:'Omar',a:'36',d:'1 mi',on:1,v:1,vibe:'Hosting',look:'Friends',rx:{smile:2},story:{kind:'text',t:'Game night at mine. Come hungry.',ago:'2h',c:['#32ecf6','#1a5cff']}},
+    {id:'miles',n:'Miles',a:'47',d:'1 mi',on:0,v:1,look:'Friends, Relationship',plan:['S',T1]},
+    {id:'andre',n:'Andre',a:'31',d:'1 mi',on:1,v:1,look:'Dates, Friends',plan:['S',T1],rx:{heart:4},story:{kind:'photo',t:'Trail was worth it. Drinks now?',ago:'1h'}},
+    {id:'dre',n:'Dre',a:'34',d:'2 mi',on:1,v:1,vibe:'Out and about',look:'Chat, Right now'},
+    {id:'eli',n:'Eli',a:'38',d:'2 mi',on:0,v:0,look:'Friends',tom:'P'},
+    {id:'reggie',n:'Reggie',a:'44',d:'3 mi',on:1,v:1,look:'Friends, Relationship',here:'L'},
+    {id:'sam',n:'Sam',a:'48',d:'4 mi',on:0,v:0,look:'Friends',plan:['S',T2]},
+    // these three turn up while you watch
+    {id:'nico',n:'Nico',a:'32',d:'Under 1 mi',on:1,v:0,vibe:'Gaming',look:'Friends',here:'P',late:1,story:{kind:'text',t:'Co-op night at Back Porch.',ago:'just now',c:['#ffb020','#f3174e']}},
+    {id:'finnhugo',n:'Finn & Hugo',a:'36 / 39',d:'Under 1 mi',on:1,v:1,couple:1,w:2,vibe:'Dancing',look:'Friends, Dates',here:'F',late:1},
+    {id:'jon',n:'Jon',a:'35',d:'1 mi',on:1,v:0,look:'Friends',here:'P',late:1}
   ];
   var byId={};PEOPLE.forEach(function(p){byId[p.id]=p});
   var PLACES=[
-    {id:'L',name:'Neon Lantern',vibe:'Drinks',x:63,y:27},
-    {id:'S',name:'Saltline',vibe:'Dancing',x:30,y:60},
-    {id:'P',name:'Back Porch',vibe:'Gaming and couch night',x:72,y:66},
-    {id:'F',name:'Copper Fox',vibe:'Drinks on a patio',x:24,y:20},
-    {id:'W',name:'Lakeside Walk',vibe:'Out and about',x:50,y:86}
+    {id:'L',name:'Neon Lantern',kind:'Bar',ic:'martini',d:'1 mi',x:33,y:15},
+    {id:'S',name:'Saltline',kind:'Club',ic:'dance',d:'1 mi',x:62,y:43},
+    {id:'P',name:'Back Porch',kind:'Bar',ic:'martini',d:'Under 1 mi',x:25,y:56},
+    {id:'F',name:'Copper Fox',kind:'Bar',ic:'martini',d:'2 mi',x:76,y:21},
+    {id:'W',name:'Lakeside Walk',kind:'Park',ic:'tree',d:'1 mi',x:74,y:63}
   ];
   var placeById={};PLACES.forEach(function(p){placeById[p.id]=p});
-  var SKY=[['#3b2447',.34],['#2f2142',.30],['#241d3a',.26],['#1a1a30',.22],['#141a2a',.18],['#101826',.15],['#0e151f',.12],['#0c131b',.10],['#0B1014',.08]];
-  var label=function(h){var x=h%24;return (x%12||12)+' '+(x>=12?'PM':'AM')};
-  var photo=function(p,cls,alt,lazy){return '<img class="'+(cls||'')+'" src="'+IMG[p.id]+'" width="336" height="379" alt="'+(alt||'')+'" decoding="async"'+(lazy?' loading="lazy"':'')+'>'};
-  var avatar=function(p,s){return '<span class="av" style="width:'+(s||48)+'px;height:'+(s||48)+'px">'+'<img src="'+IMG[p.id]+'" alt="" decoding="async" loading="lazy"></span>'};
+  function photo(p,lazy){return '<img src="'+IMG[p.id]+'" width="336" height="379" alt="" decoding="async"'+(lazy?' loading="lazy"':'')+'>'}
+  function avatar(p){return '<span class="av"><img src="'+IMG[p.id]+'" alt="" decoding="async"></span>'}
 
   var threads={
     miles:{unread:1,time:'14m',script:['Friday works. Neon Lantern at 9?','Perfect. First round is on me.'],msgs:[
@@ -505,37 +695,50 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
       {w:'me',t:'Ha, small world. How is your week?'},
       {w:'them',blur:1}
     ]},
-    dre:{unread:0,time:'1h',script:['Landing at 9. Where is good tonight?','Saltline it is. See you there.'],msgs:[{w:'them',t:'Visiting for the weekend. Where should I go tonight?'}]},
+    dre:{unread:0,time:'1h',script:['Saltline it is. See you there.'],msgs:[{w:'them',t:'Where should I go '+DAY+'?'}]},
     jude:{unread:0,time:'Tue',script:['Coffee Saturday?','Great. I know a spot.'],msgs:[{w:'them',t:'Thanks for the peck. Coffee sometime?'}]}
   };
-  var S={tab:'nearby',filter:'all',pecked:{},got:{},out:true,vibe:'Drinks',going:false,sel:'L',chat:null,sheet:null,story:null,priv:false,incog:false,hour:21,touched:false,mapSeen:false,shown:{},evt:0,sIdx:0};
+  var S={tab:'nearby',by:'day',day:'',f:{},look:[],pecked:{},fav:{miles:1,andre:1,reggie:1},got:[],saw:['sam'],out:null,mine:null,places:false,browse:false,sel:null,
+    chat:null,sheet:null,place:null,ask:'',plans:false,when:'now',pick:false,filters:false,eye:false,menu:null,confirm:false,story:null,
+    rx:{},blocked:{},incog:false,hide:false,shown:{},evt:0};
   PEOPLE.forEach(function(p){if(!p.late)S.shown[p.id]=1});
 
-  var TABS=[
-    ['nearby','Nearby','<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'],
-    ['map','Map','<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'],
-    ['tonight','Tonight','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
-    ['inbox','Chats','<path d="M4 5h16v11H9.5L4 20z"/>'],
-    ['me','Me','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']
-  ];
+  var TABS=[['nearby','Nearby'],['map','Map'],['tonight','Plans'],['inbox','Chats'],['me','Me']];
   var LEAD={
-    nearby:'Nearby: everyone close, nearest first, with no cap. New faces show up as they arrive.',
-    map:'Map: guys there now or headed there. Watch the night move, or drag it yourself.',
-    tonight:'Tonight: say you\u2019re out and see who else is. It shows on your profile until 6 AM.',
-    inbox:'Chats: messages are free and don\u2019t run out. Photos arrive blurred.',
-    me:'Me: your profile, your vibe and every safety tool, free.'
+    nearby:'Nearby: the guys around you, closest first, with no cap. Like one? Peck him.',
+    map:'Map: see which spots have guys there now or headed there. Walk in like you own it.',
+    tonight:'Plans: say what you\u2019re up to and see who else is out. Like his plan? Tap Going too. Your status clears at 6 AM.',
+    inbox:'Chats: say it. Messages are free and don\u2019t run out. Photos arrive blurred until you tap, unless you turn that off.',
+    me:'Me: look good, say what you want, stay in control. Every safety tool is free.'
   };
 
-  var screen=$('#screen'),app=$('#app'),noteEl=$('#note');
+  var screen=$('#screen'),app=$('#app'),noteEl=$('#note'),toastEl=$('#toast');
   var firstPaint=true;
 
-  // ---- notification + burst
+  // ---- who, where, when
+  function live(p){return S.shown[p.id]&&!S.blocked[p.id]}
+  function busy(){return S.sheet||S.story||S.chat||S.place||S.plans||S.filters||S.eye||S.menu}
+  function out(p){return !!(p.here||p.plan||p.vibe)}
+  function dist(p){return p.d==='Under 1 mi'?0:parseInt(p.d,10)}
+  function name(id){return placeById[id].name}
+  function spot(p){return p.here?name(p.here):p.plan?name(p.plan[0])+', '+p.plan[1]:''}
+  function sum(a){return a.reduce(function(n,p){return n+(p.w||1)},0)}
+  function guys(n){return n+(n===1?' guy':' guys')}
+  function at(id){var h=PEOPLE.filter(function(p){return live(p)&&p.here===id}),g=PEOPLE.filter(function(p){return live(p)&&p.plan&&p.plan[0]===id}),m=S.mine&&S.mine.at===id?S.mine:null;
+    return {h:h,g:g,m:m,nh:sum(h)+(m&&m.k==='here'?1:0),ng:sum(g)+(m&&m.k==='plan'&&m.shared?1:0)}}
+  function counts(a){return [a.nh?a.nh+' here now':'',a.ng?a.ng+' headed there':''].filter(Boolean).join(', ')}
+  function isGoing(p){return S.mine&&S.mine.k==='plan'&&p.plan&&S.mine.at===p.plan[0]}
+  function audience(){var m=S.mine;return S.incog?'Incognito hides your name and face.':!m.shared?'Only you see this':m.show?'Others see you':'Others see a number'}
+  function mineLine(){var m=S.mine;return m.k==='here'?'You\u2019re at '+name(m.at):'Your plan: '+name(m.at)+', '+m.t}
+
+  // ---- notification, toast, burst
   function notify(p,title,sub){
-    if(S.tab==='map'||S.sheet||S.story||S.chat)return;
+    if(S.tab==='map'||busy()||S.blocked[p.id])return;
     noteEl.innerHTML='<img src="'+IMG[p.id]+'" alt=""><div><b>'+esc(title)+'</b><span>'+esc(sub)+'</span></div>';
     noteEl.dataset.person=p.id;noteEl.classList.add('in');
-    clearTimeout(notify.t);notify.t=setTimeout(function(){noteEl.classList.remove('in')},3200);
+    clearTimeout(notify.t);notify.t=setTimeout(function(){noteEl.classList.remove('in')},2600);
   }
+  function toast(t){toastEl.textContent=t;toastEl.classList.add('on2');clearTimeout(toast.t);toast.t=setTimeout(function(){toastEl.classList.remove('on2')},2200)}
   function burst(x,y){
     if(reduce)return;
     var b=document.createElement('div');b.className='burst';b.style.left=x+'px';b.style.top=y+'px';
@@ -543,265 +746,389 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     app.appendChild(b);setTimeout(function(){b.remove()},1000);
   }
   function burstAt(el){var a=app.getBoundingClientRect(),r=el.getBoundingClientRect();burst(r.left-a.left+r.width/2,r.top-a.top+r.height/2)}
-  noteEl.addEventListener('click',function(){var id=noteEl.dataset.person;if(id){noteEl.classList.remove('in');S.touched=true;S.tab='nearby';S.sheet=id;S.chat=null;S.story=null;render()}});
+  noteEl.addEventListener('click',function(){var id=noteEl.dataset.person;if(id&&!S.blocked[id]){noteEl.classList.remove('in');shut();S.tab='nearby';S.sheet=id;render()}});
 
   // ---- tabs
   var tabs=$('#tabs');
   tabs.innerHTML=TABS.map(function(t){
-    return '<button role="tab" data-tab="'+t[0]+'" aria-selected="false">'+(t[0]==='inbox'?'<span class="badge" id="badge"></span>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true">'+t[2]+'</svg>'+t[1]+'</button>';
+    return '<button role="tab" data-tab="'+t[0]+'" aria-selected="false">'+ic(t[0]==='tonight'?'plans':t[0])+(t[0]==='inbox'?'<span class="badge" id="badge"></span>':'')+t[1]+'</button>';
   }).join('');
-  tabs.addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;S.touched=true;S.tab=b.dataset.tab;S.chat=null;S.sheet=null;S.story=null;render();});
+  function shut(){S.chat=S.sheet=S.place=S.story=S.menu=null;S.plans=S.filters=S.eye=S.confirm=S.pick=S.browse=false;S.ask=''}
+  tabs.addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;shut();S.tab=b.dataset.tab;noteEl.classList.remove('in');render();screen.scrollTop=0});
 
-  // ---- screens
+  // ---- pieces
+  function head(t,extra){return '<div class="hd"><h2 class="title">'+t+'</h2>'+(extra||'')+'<button class="round" data-eye aria-pressed="'+S.incog+'" aria-label="Who sees you">'+ic(S.incog?'incog':'eye')+'</button></div>'}
+  function face(p,extra){return '<span class="rf'+(p.story?' st':'')+'"><img src="'+IMG[p.id]+'" alt="" decoding="async">'+(extra||(p.on?ONL:''))+'</span>'}
+  function vibe(v){return '<span class="vp">'+ic(VIBES[v])+'<span>'+v+'</span></span>'}
+  function gt(p){var g=isGoing(p);if(S.mine&&S.mine.k==='here'&&S.mine.at===(p.here||(p.plan&&p.plan[0])))return '';return p.here||p.plan?'<button class="gt" data-too="'+p.id+'">'+ic(g?'check':'walk')+(g?'You\u2019re going':'Going too')+'</button>':''}
+
   function tileHTML(p,i,extra){
-    return '<button class="tile'+(p.story?' story':'')+(p.couple?' couple':'')+(extra||'')+'" data-person="'+p.id+'" style="--i:'+i+'" aria-label="'+p.n+', '+p.a+', '+p.d+(p.story?', has a story':'')+'">'+
-      photo(p,'',null,i>=6)+(p.tag?'<span class="tag">'+p.tag+'</span>':'')+
-      '<span class="cap"><b>'+(p.on?'<i class="on"></i>':'')+p.n+' '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</b>'+p.d+'</span></button>';
+    return '<button class="tile'+(out(p)?' lit':'')+(extra||'')+'" data-person="'+p.id+'" style="--i:'+i+'" aria-label="'+p.n+', '+p.a+', '+p.d+(spot(p)?', '+(p.here?'at ':'planning ')+spot(p):'')+'">'+
+      photo(p,i>=9)+(p.couple?'<span class="duo">'+ic('couples')+'</span>':'')+(p.vibe&&OUTV.indexOf(p.vibe)>=0&&spot(p)?'<span class="mt">'+ic('cocktail')+'</span>':p.vibe&&INV.indexOf(p.vibe)>=0&&!spot(p)?'<span class="mt">'+ic('staying')+'</span>':'')+
+      '<span class="cap">'+(spot(p)?'<span class="vp at">'+ic(p.here?'here':'planning')+'<span>'+(p.here?'At ':'Planning: ')+spot(p)+'</span></span>':p.vibe?vibe(p.vibe):'')+
+      '<b>'+(p.on?ONL:'')+'<span>'+esc(p.n)+(p.couple?'':' <span>'+p.a+'</span>')+'</span>'+(p.v?SEAL:'')+'</b>'+(p.couple?p.a+' \u00b7 ':'')+p.d+'</span></button>';
   }
-  function dist(p){return p.d==='Under 1 mi'?0:parseInt(p.d,10)}
+  function matches(){
+    var l=PEOPLE.filter(function(p){return live(p)&&(!S.f.online||p.on)&&(!S.f.out||out(p))&&(!S.f.ver||p.v)&&(!S.f.fav||S.fav[p.id])&&(!S.look.length||S.look.some(function(k){return p.look.split(', ').indexOf(k)>=0}))});
+    return l.sort(function(a,b){return (b.just?1:0)-(a.just?1:0)||dist(a)-dist(b)});
+  }
   function nearby(){
-    var list=PEOPLE.filter(function(p){return S.shown[p.id]&&(S.filter==='all'||(S.filter==='vis'&&p.vis)||(S.filter==='fav'&&p.f))});
-    list.sort(function(a,b){return (b.just?1:0)-(a.just?1:0)||dist(a)-dist(b)});
-    return '<h2 class="title">Nearby</h2>'+
-     '<div class="chips">'+[['all','Everyone'],['vis','Visitors'],['fav','Favorites']].map(function(f){return '<button class="chip" data-filter="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
-     '<div class="grid'+(firstPaint?'':' still')+'" id="grid">'+list.map(function(p,i){return tileHTML(p,firstPaint?i:0,p.just?' arrive':'')}).join('')+'</div>'+
-     '<p class="hint">Rings mean a story. Demo people are made up and the photos are AI-made.</p>';
+    var list=matches(),row=PEOPLE.filter(function(p){return live(p)&&(p.story||p.here)}).sort(function(a,b){return (b.story?1:0)-(a.story?1:0)});
+    return head('Nearby')+'<div class="eyb">'+DAYC+'</div>'+
+     '<div class="srow hs" data-keep="s"><button class="sface" data-off="Stories are off in the demo"><span class="rf"><span class="y">Y</span><span class="pls">'+ic('plus')+'</span></span>Your story</button>'+
+       row.map(function(p){return '<button class="sface" '+(p.story?'data-story':'data-person')+'="'+p.id+'">'+face(p)+esc(p.n)+(p.here?'<small>'+name(p.here)+' now</small>':'')+'</button>'}).join('')+'</div>'+
+     '<div class="chips hs" data-keep="c"><button class="pill" data-filters aria-pressed="'+!!S.look.length+'">'+ic('lines')+'Filters</button><span class="bar1"></span>'+
+       [['online','Online now','online'],['out','Out '+DAY,NIGHT?'moon':'sun'],['ver','Verified','verified'],['fav','Favorites','star']].map(function(f){return '<button class="pill" data-f="'+f[0]+'" aria-pressed="'+!!S.f[f[0]]+'">'+ic(f[2])+f[1]+'</button>'}).join('')+'</div>'+
+     (list.length?'<div class="grid'+(firstPaint?'':' still')+'" id="grid">'+list.map(function(p,i){return tileHTML(p,firstPaint?i:0,p.just?' arrive'+(p.just>1?' done':''):'')}).join('')+'</div>':'<div class="none">No one here matches all of that.<br><button class="lk" data-reset>Reset filters</button></div>')+
+     '<p class="hint tail">Rings mean a story. Demo people are made up and the photos are AI-made.</p>';
   }
-  function tonight(){
-    var out=PEOPLE.filter(function(p){return S.shown[p.id]&&p.tag});
-    return '<h2 class="title">Tonight</h2>'+
-     '<div class="card"><div class="row"><b style="font-size:19px">I\u2019m out tonight</b><button class="sw" role="switch" aria-checked="'+S.out+'" aria-label="I\u2019m out tonight" data-out></button></div>'+
-     '<p class="sub2">Shows on your profile until 6 AM.</p>'+
-     (S.out?'<div class="vibes">'+['Drinks','Dancing','Out and about','Couch night','Gaming','Hosting'].map(function(v){return '<button class="chip" data-vibe="'+v+'" aria-pressed="'+(S.vibe===v)+'">'+v+'</button>'}).join('')+'</div>':'')+'</div>'+
-     '<div class="lbl">Guys out tonight nearby</div><div class="hrow">'+out.map(function(p,i){return tileHTML(p,i)}).join('')+'</div>'+
-     '<div class="lbl">Here now</div><button class="link" data-gotab="map">Check in at a place</button><button class="link" data-gotab="map">Plan a visit</button>';
+
+  function reacts(p){var mine=S.rx[p.id];return REACT.map(function(k){var n=((p.rx||{})[k]||0)+(mine===k?1:0);return '<button data-rx="'+p.id+':'+k+'" aria-pressed="'+(mine===k)+'" aria-label="'+RNAME[k]+(n?', '+n:'')+'">'+ic(k)+'</button>'}).join('')+(function(){var n=REACT.reduce(function(a,k){return a+((p.rx||{})[k]||0)+(mine===k?1:0)},0);return n?'<b class="n">'+n+'</b>':''})()}
+  function planCard(p){
+    var words=p.story&&p.story.kind==='text'?p.story.t:'',later=S.day&&p.tom,at1=later||p.here||(p.plan&&p.plan[0]);
+    return '<div class="card pc"><button class="rf'+(p.story?' st':'')+'" '+(p.story?'data-story':'data-person')+'="'+p.id+'" aria-label="'+esc(p.n)+(p.story?', story':', profile')+'"><img src="'+IMG[p.id]+'" alt=""></button>'+
+      '<div><button class="who1" data-person="'+p.id+'"><b>'+esc(p.n)+(p.couple?'':', '+p.a)+'</b>'+(p.v?' '+SEAL:'')+'<span class="ln">'+(p.couple?p.a+' \u00b7 ':'')+p.d+(p.vibe&&!later?' '+vibe(p.vibe):'')+'</span></button>'+
+      (words&&!later?'<div class="wd">'+esc(words)+'</div>':'')+
+      (at1?'<button class="pl" data-place="'+at1+'">'+ic(p.here&&!later?'here':'planning')+'<span>'+(later?name(at1)+', '+TOMW:p.here?'Here now: '+name(p.here):spot(p))+'</span>'+ic('chev')+'</button>':'')+(later?'':gt(p))+'</div>'+
+      '<button class="dots" data-menu="'+p.id+'" aria-label="Options for '+esc(p.n)+'">'+ic('dots')+'</button>'+
+      '<div class="rx">'+reacts(p)+'<button class="rep" data-msg="'+p.id+'" aria-label="Reply to '+esc(p.n)+' privately">'+ic('bubble')+'Reply</button></div></div>';
   }
+  // Plans by place: who's headed there, soonest first. The ones there now are on the place's own page.
+  function byPlace(){
+    return PLACES.map(function(p){
+      var slots=[];
+      [T1,T2,TOMW].forEach(function(t,i){var l=PEOPLE.filter(function(q){return live(q)&&(i<2?q.plan&&q.plan[0]===p.id&&q.plan[1]===t:TOM&&q.tom===p.id)});if(l.length)slots.push([t,l,i])});
+      return {p:p,s:slots};
+    }).filter(function(x){return x.s.length}).sort(function(a,b){return a.s[0][2]-b.s[0][2]}).map(function(x){
+      var all=x.s.reduce(function(a,y){return a.concat(y[1])},[]);
+      return '<button class="card bp" data-place="'+x.p.id+'"><span class="bh"><i>'+ic(x.p.ic)+'</i><span><b>'+x.p.name+'</b><span class="meta">'+x.p.d+'</span></span>'+ic('chev','chev')+'</span>'+
+        x.s.slice(0,2).map(function(y){var n=y[1].map(function(q){return esc(q.n)});return '<span class="sl"><b>'+y[0]+'</b> '+(n.length<3?n.join(' and '):n[0]+' and '+(n.length-1)+' more')+'</span>'}).join('')+
+        '<span class="bf">'+all.slice(0,5).map(function(q){return '<img src="'+IMG[q.id]+'" alt="">'}).join('')+'</span></button>';
+    }).join('');
+  }
+  function hot(){return PLACES.map(function(p){return [p,sum(at(p.id).g)]}).filter(function(x){return x[1]>=3}).sort(function(a,b){return b[1]-a[1]})[0]}
+  function mineCard(){
+    var t=S.mine?mineLine():S.out?(OUTV.indexOf(S.out)>=0?'Going out':'Staying in')+' \u00b7 '+S.out:'';
+    return '<button class="card mine" data-plans><span class="lead1">'+ic(S.out?VIBES[S.out]:'cocktail')+'</span><span><b>'+(S.mine?t:'My plans')+'</b><span class="s">'+(S.mine?audience()+(S.out?' \u00b7 '+S.out:''):t||'Say what you\u2019re up to '+DAY)+'</span></span>'+ic('chev','chev')+'</button>';
+  }
+  function plansTab(){
+    var h=hot(),eli=byId.eli;
+    var l=PEOPLE.filter(function(p){return live(p)&&out(p)}).sort(function(a,b){return b.v-a.v||dist(a)-dist(b)});
+    return head('Plans')+
+     mineCard()+
+     (h?'<button class="card heat" data-place="'+h[0].id+'"><b>'+ic('flame')+'Heating up</b><p>'+guys(h[1])+' plan to go to '+h[0].name+'.</p><span class="lk">See the place</span></button>':'')+
+     '<div class="seg by"><button data-by="day" aria-pressed="'+(S.by==='day')+'">By day</button><button data-by="place" aria-pressed="'+(S.by==='place')+'">By place</button></div>'+
+     (S.by==='place'?byPlace():
+       (TOM&&live(eli)?'<div class="days"><button class="pill" data-day="" aria-pressed="'+!S.day+'">'+DAYC+'</button><button class="pill" data-day="1" aria-pressed="'+!!S.day+'">Tomorrow</button></div>':'')+
+       (S.day&&TOM&&live(eli)?planCard(eli):'<div class="eyb">Happening '+DAY+'</div>'+l.map(planCard).join('')+
+       '<p class="hint tail" style="margin:0 2px 18px">Nearest first, verified at the top. A ring means a story.</p>'));
+  }
+
+  // A made-up city, always the same one.
+  var STREETS=(function(){
+    var s='',i,a;
+    for(i=0;i<19;i++){a=i*21-6;s+='<path d="M'+a+' 0L'+(a+(i%4-1.5)*7)+' 640"/>'}
+    for(i=0;i<31;i++){a=i*21+4;s+='<path d="M0 '+a+'L390 '+(a+(i%5-2)*5)+'"/>'}
+    return '<svg viewBox="0 0 390 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="390" height="640" fill="#1c2938"/><g stroke="#2c3d50" stroke-width="1.5" fill="none">'+s+'</g>'+
+      '<g fill="#1f4a47"><rect x="196" y="28" width="62" height="38" rx="6"/><rect x="24" y="214" width="50" height="60" rx="6"/><rect x="150" y="468" width="78" height="44" rx="6"/></g>'+
+      '<g fill="#17284f"><path d="M316 372c30-14 64 4 60 34s-38 44-66 30-24-52 6-64z"/><path d="M96 176c18-10 44-2 42 18s-28 26-44 16-14-26 2-34z"/><ellipse cx="54" cy="452" rx="30" ry="20"/></g>'+
+      '<g stroke="#43566b" fill="none" stroke-linecap="round"><path stroke-width="7" d="M186-10c-8 120 26 190 12 300S150 520 168 660"/><path stroke-width="5" d="M-10 330C90 300 260 344 400 296"/><path stroke-width="4" d="M-10 118 400 152M300-10c-14 200 6 420-8 660"/></g></svg>';
+  })();
+  function kindIcon(p,a){return p.id==='S'||a.ng>=3?'flame':p.ic}
+  function group(p){
+    var a=at(p.id),all=a.h.concat(a.g),mine=a.m,max=mine?2:3,cut=all.slice(0,all.length>max+1?max:max+1),rest=sum(all)-sum(cut),empty=!all.length&&!mine,seenT={};if(mine&&mine.t)seenT[mine.t]=1;
+    return '<div class="vg'+(empty&&!S.places?' off':'')+(a.ng>=3?' hot':'')+(S.browse&&S.sel===p.id?' sel':'')+'" style="left:'+p.x+'%;top:'+p.y+'%"><div class="in">'+
+      (empty?'':'<div class="fs">'+(mine?'<button class="f me'+(mine.k==='plan'?' pn':'')+'" data-place="'+p.id+'" aria-label="You"><span class="y">Y</span>'+(mine.t?'<small>'+mine.t+'</small>':'')+'</button>':'')+
+        cut.map(function(q){var t=q.plan?q.plan[1]:'',s=t&&!seenT[t];if(t)seenT[t]=1;return '<button class="f'+(t?' pn':'')+'" data-person="'+q.id+'" aria-label="'+esc(q.n)+', '+(q.here?'here now':'headed there, '+t)+'"><img src="'+IMG[q.id]+'" alt="">'+(s?'<small>'+t.replace('Tomorrow ','')+'</small>':'')+'</button>'}).join('')+(rest?'<span class="more">+'+rest+'</span>':'')+'</div>')+
+      '<button class="vn" data-place="'+p.id+'">'+ic(a.ng>=3?'flame':p.ic)+p.name+'</button>'+(mine?'<span class="ms">'+(mine.k==='here'?'You\u2019re here':audience())+'</span>':'')+'</div></div>';
+  }
+  function busyPlaces(){return PLACES.filter(function(p){var a=at(p.id);return a.nh+a.ng>0||a.m})}
   function mapTab(){
-    return '<h2 class="title">Map</h2>'+
-     '<div class="read"><div class="time" id="time" aria-live="off"></div><div class="tally" id="tally"></div></div>'+
-     '<div class="map" id="map"><svg viewBox="0 0 360 374" preserveAspectRatio="none" aria-hidden="true"><rect width="360" height="374" fill="#0d141b"/><ellipse cx="292" cy="300" rx="80" ry="54" fill="#12303a"/><g fill="#15202a"><rect x="14" y="14" width="96" height="70" rx="8"/><rect x="130" y="14" width="88" height="70" rx="8"/><rect x="238" y="14" width="108" height="70" rx="8"/><rect x="14" y="104" width="96" height="86" rx="8"/><rect x="130" y="104" width="88" height="86" rx="8"/><rect x="238" y="104" width="108" height="86" rx="8"/><rect x="14" y="210" width="96" height="70" rx="8"/><rect x="130" y="210" width="88" height="70" rx="8"/><rect x="14" y="300" width="96" height="60" rx="8"/><rect x="130" y="300" width="88" height="60" rx="8"/></g><path d="M-10 236 L370 124" stroke="#22323f" stroke-width="7" fill="none"/></svg>'+
-       PLACES.map(function(p){return '<div class="venue zero" id="v-'+p.id+'"><span class="wave"></span><span class="core"></span><button class="vn" data-pin="'+p.id+'">'+p.name+'<span class="vc"></span></button></div>'}).join('')+
-       PEOPLE.map(function(p){return '<button class="who gone" id="w-'+p.id+'" data-who="'+p.id+'" aria-label="'+p.n+'">'+'<img src="'+IMG[p.id]+'" alt="" decoding="async"></button>'}).join('')+
-       '<button class="who you gone" id="w-you" data-pin="you" aria-label="You"><span>Y</span></button></div>'+
-     '<div class="dial"><label for="hour">Where is everyone tonight? Drag the night.</label><input id="hour" type="range" min="18" max="26" step="1" value="'+S.hour+'"><div class="ticks"><span>6 PM</span><span>10 PM</span><span>2 AM</span></div></div>'+
-     '<div class="place" id="place"></div>';
+    var b=busyPlaces();
+    return head('Map','<button class="pill" data-plans>'+ic('plans')+'My plans</button>')+
+     '<div class="map" id="map">'+STREETS+PLACES.map(group).join('')+
+     (S.browse?'<div class="mcards hs" id="mcards" data-keep="m">'+b.map(function(p){var a=at(p.id);
+        return '<button class="mcard'+(a.ng>=3?' hot':'')+'" data-place="'+p.id+'" data-card="'+p.id+'"><b>'+ic(a.ng>=3?'flame':p.ic)+p.name+'</b>'+(a.ng>=3?guys(sum(a.g))+' plan to go to '+p.name+'.<br>':'')+(counts(a)?'<span class="c">'+counts(a)+'</span><br>':'')+'<span>'+p.kind+' \u00b7 '+p.d+'</span></button>'}).join('')+'</div>':'')+
+     '<div class="mbar"><button class="pill" data-places aria-pressed="'+S.places+'">'+ic('pin')+(S.places?'Places':'Show places')+'</button><button class="pill" data-browse>'+(S.browse?ic('x')+'Close':'Browse '+b.length)+'</button></div></div>';
   }
-  function at(p,h){var c=p.sched.charAt(h-18);return c==='-'?null:c}
-  function drawMap(){
-    var h=S.hour,map=$('#map'),hr=$('#hour');if(!map||!hr)return;
-    var W=map.clientWidth,H=map.clientHeight;
-    hr.value=h;hr.style.setProperty('--p',((h-18)/8*100)+'%');hr.setAttribute('aria-valuetext',label(h));
-    $('#time').textContent=label(h);
-    var s=SKY[h-18],r=document.documentElement.style;r.setProperty('--sky-top',s[0]);r.setProperty('--sky-glow',s[1]);
-    var groups={},total=0;
-    PLACES.forEach(function(p){groups[p.id]=[]});
-    PEOPLE.forEach(function(p){if(!S.shown[p.id])return;var l=at(p,h);if(l){groups[l].push(p)}});
-    if(S.going)groups[S.sel].push({id:'you',n:'You',w:1});
-    PLACES.forEach(function(pl){
-      var g=groups[pl.id],n=g.reduce(function(a,p){return a+(p.w||1)},0);total+=n;
-      var cx=pl.x/100*W,cy=pl.y/100*H,v=$('#v-'+pl.id);
-      v.style.transform='translate('+cx+'px,'+cy+'px)';
-      v.classList.toggle('zero',!n);v.classList.toggle('hot',n>=3);v.classList.toggle('sel',pl.id===S.sel);
-      $('.vc',v).textContent=n||'';
-      var rad=24+g.length*3.6,k=g.length;v.style.setProperty('--r',rad+'px');
-      g.forEach(function(p,i){
-        var el=$('#w-'+p.id);if(!el)return;
-        var ang=(i/k)*Math.PI*2-Math.PI/2+(pl.x%7)*.3;
-        var x=cx+Math.cos(ang)*rad,y=cy+Math.sin(ang)*rad*.9;
-        x=Math.max(20,Math.min(W-20,x));y=Math.max(20,Math.min(H-34,y));
-        el.style.transform='translate('+x+'px,'+y+'px)';el.classList.remove('gone');el.style.zIndex=2+i;
-      });
-    });
-    PEOPLE.concat([{id:'you'}]).forEach(function(p){
-      var el=$('#w-'+p.id);if(!el)return;
-      var inG=PLACES.some(function(pl){return groups[pl.id].some(function(q){return q.id===p.id})});
-      if(!inG)el.classList.add('gone');
-    });
-    $('#tally').innerHTML='<b>'+total+'</b> out in this demo';
-    var pl=placeById[S.sel],g=groups[S.sel],n=g.reduce(function(a,p){return a+(p.w||1)},0);
-    $('#place').innerHTML='<h3>'+pl.name+'</h3><div class="meta">'+pl.vibe+'</div>'+
-      (g.length?'<div class="pface">'+g.map(function(p){return '<button data-who="'+p.id+'" aria-label="'+(p.n)+'">'+(p.id==='you'?'<span class="av" style="width:46px;height:46px;margin-bottom:2px;background:linear-gradient(155deg,#F3174E,#32ECF6)">Y</span>':'<img src="'+IMG[p.id]+'" alt="" loading="lazy" decoding="async">')+(p.n.split(' ')[0])+'</button>'}).join('')+'</div><div class="meta">'+n+(n===1?' guy is':' guys are')+' here or headed there</div>':'<div class="meta">Quiet at '+label(h)+'. Be the first.</div>')+
-      '<button class="btn go" data-go aria-pressed="'+S.going+'" style="min-height:46px">'+(S.going?'You\u2019re going (demo)':'I\u2019m going (demo)')+'</button>'+
-      '<p class="sub2" style="margin:0">In the beta you check in at a place, plan a visit or tap Going too.</p>';
-  }
-  function inbox(){
-    var ids=Object.keys(threads);
-    var pk=Object.keys(S.got);
-    return '<h2 class="title">Chats</h2>'+
-     '<div class="lbl" style="margin-top:0">Pecks</div>'+(pk.length?pk.map(function(id){return '<button class="thread" data-person="'+id+'"><span class="pecks" style="padding:0">'+avatar(byId[id],40)+'</span><span class="grow"><b>'+byId[id].n+'</b><span class="l">pecked you</span></span></button>'}).join(''):'<p class="sub2" style="margin:0 2px 8px">No pecks yet. Stay a minute.</p>')+
-     '<div class="lbl">Messages</div>'+ids.map(function(id){
-       var p=byId[id],t=threads[id],m=t.msgs[t.msgs.length-1];
-       return '<button class="thread" data-chat="'+id+'">'+avatar(p)+'<span class="grow"><b>'+p.n+(t.unread?'<i class="dotn"></i>':'')+'</b><span class="l">'+(m.blur?'Photo':esc(m.t))+'</span></span><time>'+t.time+'</time></button>';
+
+  function chats(){
+    var ids=Object.keys(threads).filter(function(id){return !S.blocked[id]}),got=S.got.filter(function(id){return !S.blocked[id]}),saw=S.saw.filter(function(id){return !S.blocked[id]&&got.indexOf(id)<0});
+    return head('Chats')+'<div class="eyb">New for you</div><div class="srow hs" data-keep="n">'+
+      got.map(function(id){return '<button class="sface" data-person="'+id+'" aria-label="'+byId[id].n+' pecked you">'+face(byId[id],'<span class="bd pk">'+ic('peck')+'</span>')+byId[id].n+'</button>'}).join('')+
+      saw.map(function(id){return '<button class="sface" data-person="'+id+'" aria-label="'+byId[id].n+' viewed you">'+face(byId[id],'<span class="bd">'+ic('viewed')+'</span>')+byId[id].n+'</button>'}).join('')+'</div>'+
+     '<p class="key">'+ic('peck')+' pecked you \u00b7 '+ic('viewed')+' viewed you. Free, always.</p>'+
+     '<div class="eyb">Messages</div>'+ids.map(function(id){
+       var p=byId[id],t=threads[id],m=t.msgs[t.msgs.length-1];if(!m)return '';
+       return '<button class="thread" data-chat="'+id+'">'+face(p)+'<span><b>'+esc(p.n)+(p.v?' '+SEAL:'')+'</b>'+(spot(p)?'<span class="p1">'+(p.here?'At ':'')+spot(p)+'</span>':'')+'<span class="l">'+(m.w==='me'?'You: ':'')+(m.blur?'Photo':esc(m.t))+'</span></span>'+
+         '<span class="r"><time>'+t.time+'</time>'+(t.unread?'<i class="dotn"></i>':m.w==='them'?'<span class="wait">Waiting on you</span>':'')+'</span></button>';
      }).join('')+'<p class="hint">Say hi from Nearby to start a chat.</p>';
   }
   function me(){
-    return '<h2 class="title">Me</h2>'+
-     '<div class="card"><div class="row" style="justify-content:flex-start;gap:14px"><div class="ring"><svg viewBox="0 0 64 64"><circle class="t" cx="32" cy="32" r="28"/><circle class="f" cx="32" cy="32" r="28"/></svg><b>72%</b></div><div><b style="font-size:20px">You, 30</b><div class="sub2">Photos are off in the demo</div></div></div>'+
-     '<div class="row" style="margin-top:14px"><span>Tonight\u2019s vibe</span><span style="color:var(--mist)">'+(S.out?S.vibe:'Off')+'</span></div></div>'+
-     '<div class="card"><div class="row"><b>Safety and privacy</b><button class="chip" data-priv aria-pressed="'+S.priv+'">'+(S.priv?'Hide':'Open')+'</button></div><p class="sub2">Incognito, blocking and every safety tool. Free.</p>'+
-     (S.priv?'<div class="row" style="margin-top:14px"><span>Incognito<span class="sub2" style="display:block;margin:0">'+(S.incog?'Others can\u2019t see you here now.':'Off')+'</span></span><button class="sw" role="switch" aria-checked="'+S.incog+'" aria-label="Incognito" data-incog></button></div>'+
-        '<p class="sub2" style="margin-top:12px">Your spot is rounded on your phone. Others see a rounded distance unless you share more. Block or report anyone from their profile or a chat.</p>':'')+'</div>'+
+    return head('Me')+
+     '<div class="card"><div class="meh"><span class="y">Y</span><div><b style="font-size:21px;font-stretch:120%">You, 30</b><div class="sub2">Photos are off in the demo</div></div></div>'+
+     '<button class="eyer" data-eye>'+ic(S.incog?'incog':'eye')+'<span>'+(S.incog?'Others can\u2019t see you here now.':'Guys see you on Nearby.')+'</span>'+ic('chev','chev')+'</button>'+
+     '<div class="four">'+[['pencil','Edit'],['pics','Photos'],['eye','What guys see']].map(function(b){return '<button data-off="'+b[1]+' is in the app, not the demo">'+ic(b[0])+b[1]+'</button>'}).join('')+'<button data-eye>'+ic('gear')+'Settings</button></div>'+
+     '<div class="mrow"><svg class="pring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#2A343C"/><circle cx="12" cy="12" r="9" stroke="#32ECF6" stroke-linecap="round" stroke-dasharray="40.7 56.5"/></svg>Profile 72%</div>'+
+     '<div class="mrow">'+SEAL+'Get verified<em>Free, 1 minute</em></div></div>'+
+     mineCard()+
+     '<div class="card"><b>Safety and privacy</b><p class="sub2">Incognito, blocking and every safety tool. Free.</p><p class="sub2">Your spot is rounded on your phone. Others see a rounded distance unless you share more. Block or report anyone from their profile or a chat.</p></div>'+
      '<div class="card"><b>Couples</b><p class="sub2">Two logins, one shared profile. Either of you can leave any time.</p></div>';
   }
+
+  // ---- what opens on top
+  function wrap(key,inner,label,cls){return '<div class="scrim'+old(key)+'" data-scrim="'+key+'" data-ov="'+key+'"><div class="sheet '+(cls||'')+'" role="dialog" aria-modal="true" aria-label="'+esc(label)+'" tabindex="-1"><span class="grab"></span>'+inner+'</div></div>'}
+  var was={};function old(k){return was[k]?' old':''}
   function chatView(){
-    var p=byId[S.chat],t=threads[S.chat]||(threads[S.chat]={unread:0,time:'now',script:['Sounds good.','Ha, same here.'],msgs:[]});
-    return '<div class="chat"><div class="chead"><button class="back" data-back aria-label="Back to Chats">\u2039</button>'+avatar(p,40)+'<div><b>'+p.n+'</b><div class="sub2" style="margin:0">Looking for '+p.look+'</div></div></div>'+
-     '<div class="cbody" id="cbody"><div class="safe">Meet in public the first time. Strut will never ask for money or codes.</div>'+
+    var p=byId[S.chat],t=threads[S.chat];
+    return '<div class="chat'+old('chat')+'" data-ov="chat"><div class="chead"><button class="round" data-close="chat" aria-label="Back to Chats">'+ic('left')+'</button><div class="mid"><b>'+esc(p.n)+'</b>'+(p.v?' '+SEAL:'')+'<div>Looking for '+p.look+'</div></div><button class="who2" data-menu="'+p.id+'" aria-label="Options for '+esc(p.n)+'">'+avatar(p)+ic('dots')+'</button></div>'+
+     '<div class="strip">'+(spot(p)?'<span>'+ic(NIGHT?'moon':'sun')+' '+(p.here?'At ':'')+spot(p)+'</span>'+gt(p):'<span></span>')+'</div>'+
+     '<div class="cbody" id="cbody" tabindex="0" aria-label="Messages"><div class="safe">Meet in public the first time. Strut will never ask for money or codes.</div>'+
       t.msgs.map(function(m,i){
-        if(m.blur)return '<button class="blur'+(m.open?' open':'')+'" data-blur="'+i+'" aria-label="Photo, blurred until tapped">'+photo(p,'',null)+'<span class="veil">Tap to view</span></button>'+(m.open?'<button class="rep" data-report>Report this photo</button>':'');
+        if(m.blur)return '<button class="blur'+(m.open?' open':'')+'" data-blur="'+i+'" aria-label="'+(m.open?'Photo':'Photo, blurred until tapped')+'">'+photo(p)+'<span class="veil">'+ic('eyeoff')+'Tap to view</span></button>';
         return '<div class="b '+m.w+'">'+esc(m.t)+'</div>';
       }).join('')+'</div>'+
-     '<div class="quick">'+['Drinks Friday?','How\u2019s your night?','Where are you headed?'].map(function(q){return '<button class="chip" data-quick="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'+
+     '<div class="quick hs" data-keep="q">'+['Drinks Friday?',NIGHT?'How\u2019s your night?':'How\u2019s your day?','Where are you headed?'].map(function(q){return '<button class="pill" data-quick="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'</div>'+
      '<form class="cin" id="cform"><input id="cinp" placeholder="Message" aria-label="Message" autocomplete="off"><button aria-label="Send">\u2191</button></form></div>';
   }
-  function sheetView(){
+  function profile(){
     var p=byId[S.sheet];
-    return '<div class="scrim" data-scrim><div class="sheet" id="sheet" role="dialog" aria-label="'+p.n+'"><div class="ph"><span class="grab"></span>'+photo(p,'',null)+'</div><div class="info">'+
-      '<div><h3 style="font-size:26px">'+p.n+', '+p.a+(p.v?' <span class="ver">\u2713</span>':'')+'</h3><div class="meta">'+(p.on?'<i class="on" style="margin-right:6px"></i>Online now. ':'')+p.d+(p.couple?'. Couple profile.':'')+'</div></div>'+
-      '<div class="meta">Looking for '+p.look+'.'+(p.tag?' Tonight: '+p.tag+'.':'')+'</div>'+
-      (p.story?'<button class="btn quiet" data-story="'+p.id+'">Watch story</button>':'')+
-      '<div class="two"><button class="btn quiet" data-peck="'+p.id+'">'+(S.pecked[p.id]?'Pecked':'Peck')+'</button><button class="btn" data-msg="'+p.id+'">Message</button></div></div></div></div>';
+    return wrap('sheet','<div class="tb"><button class="round" data-close="sheet" aria-label="Back">'+ic('left')+'</button><button class="round" data-menu="'+p.id+'" aria-label="Options for '+esc(p.n)+'" style="color:var(--comb-l)">'+ic('dots')+'</button></div>'+
+      '<div class="scr" data-keep="p" tabindex="0"><div class="ph" data-drag>'+photo(p)+'</div><div class="info"><h3>'+esc(p.n)+(p.couple?'':', '+p.a)+(p.v?'<span class="vf">'+SEAL+'Verified</span>':'')+'</h3>'+
+      '<div class="meta" style="margin-top:5px">'+(p.on?ONL+' Using Strut now \u00b7 ':'')+p.d+(p.couple?' \u00b7 36 and 39 \u00b7 Couple profile':'')+'</div>'+
+      (gt(p)?'<button class="wide" data-too="'+p.id+'">'+ic(isGoing(p)?'check':'walk')+(isGoing(p)?'You\u2019re going: ':'Going too: ')+spot(p)+'</button>':'')+
+      (out(p)?'<div class="card">'+(spot(p)?'<button class="pl lk" style="color:var(--neon)" data-place="'+(p.here||p.plan[0])+'">'+ic(p.here?'here':'planning')+' '+(p.here?'Here now: ':'Headed to ')+spot(p)+ic('chev')+'</button>':'')+(p.vibe?'<div class="meta">'+DAYC+' '+vibe(p.vibe)+'</div>':'')+'</div>':'')+
+      (p.story?'<button class="wide qt" data-story="'+p.id+'">Watch story</button>':'')+
+      '<div class="card"><div class="eyb" style="margin:0 0 9px">Looking for</div><div class="looks">'+p.look.split(', ').map(function(l){return '<span>'+l+'</span>'}).join('')+'</div></div></div></div>'+
+      '<div class="pbar"><button class="round" data-peck="'+p.id+'" aria-pressed="'+!!S.pecked[p.id]+'" aria-label="Peck">'+ic('peck')+'</button><button class="msg" data-msg="'+p.id+'">'+ic('bubble')+'Message</button><button class="round" data-fav="'+p.id+'" aria-pressed="'+!!S.fav[p.id]+'" aria-label="Favorite">'+ic('star')+'</button></div>',p.n,'prof');
   }
-  function storyIds(){return PEOPLE.filter(function(p){return p.story&&S.shown[p.id]}).map(function(p){return p.id})}
+  function placeSheet(){
+    var p=placeById[S.place],a=at(p.id),m=a.m,c=counts(a),b='';
+    if(S.ask==='when')b='<div class="eyb" style="margin-top:16px">When are you going?</div><button class="wide" data-here>'+ic('here')+'I\u2019m here now</button><div class="eyb" style="margin-top:14px">Later</div><div class="vibes" style="margin-top:0">'+[T1,T2].concat(TOM?[TOM]:[]).map(function(t){return '<button class="pill" data-later="'+t+'">'+t+'</button>'}).join('')+'</div>';
+    else if(S.ask==='show')b='<p class="meta" style="margin-top:12px">Others see a count. Show me adds your face.</p><div class="duo2" style="margin-top:10px"><button class="wide" data-in="count">Count me</button><button class="wide" data-in="show">Show me</button></div>';
+    else if(m)b='<div class="wide" style="cursor:default">'+ic('check')+(m.k==='here'?'You\u2019re here':'Going '+(m.t===TOM?TOM.replace('T','t'):'at '+m.t))+'</div>'+
+      (m.k==='plan'?'<div class="set"><span>Let people nearby see I\u2019m planning to go</span><button class="sw" role="switch" aria-checked="'+!!m.shared+'" aria-label="Let people nearby see I\u2019m planning to go" data-share></button></div>'+
+        (m.shared?'<div class="set"><span>Show me</span><button class="sw" role="switch" aria-checked="'+!!m.show+'" aria-label="Show me" data-show></button></div>':''):'')+
+      '<p class="sub2">'+ic('eye')+' '+audience()+'</p>'+
+      (m.k==='plan'?'<button class="wide qt" data-ask="when">Change the time</button>':'')+'<button class="wide rd" data-cancel>'+(m.k==='here'?'Check out':'Cancel my plan')+'</button>';
+    else b='<button class="wide pk" data-ask="when">I\u2019m going</button>';
+    function faces(l,cls,you){return '<div class="pface">'+(you?'<button class="'+cls+'" data-off="That\u2019s you"><span class="y">Y</span>You</button>':'')+l.map(function(q){return '<button class="'+cls+'" data-person="'+q.id+'"><img src="'+IMG[q.id]+'" alt="">'+esc(q.n.split(' ')[0])+(q.plan?'<br><span class="meta" style="font-size:12px">'+q.plan[1]+'</span>':'')+'</button>'}).join('')+'</div>'}
+    return wrap('place','<div class="shd" data-drag>'+p.name+'<button class="dn" data-close="place">Done</button></div><div class="scr" data-keep="v" tabindex="0"><div class="kind"><span class="kd">'+ic(p.ic)+p.kind+'</span>'+(a.nh>=5?'<span class="kd bz">'+ic('flame')+'Busy</span>':'')+p.d+'</div>'+
+      '<h3 class="big">'+(c||'Quiet right now. Be the first.')+'</h3>'+b+
+      (a.h.length||(m&&m.k==='here')?'<div class="eyb" style="margin-top:20px">Here now</div>'+faces(a.h,'',m&&m.k==='here'):'')+(a.g.length||(m&&m.k==='plan')?'<div class="eyb" style="margin-top:16px">Headed there</div>'+faces(a.g,'pn',m&&m.k==='plan'):'')+
+      '<p class="sub2" style="margin-top:12px">In the beta you check in at a place, plan a visit or tap Going too.</p></div>',p.name);
+  }
+  function plansSheet(){
+    var side=S.side||(S.out?(OUTV.indexOf(S.out)>=0?'out':'in'):'');
+    return wrap('plans','<div class="shd" data-drag>My plans<button class="dn" data-close="plans">Done</button></div><div class="scr" data-keep="y" tabindex="0"><div class="card"><div class="duo2">'+
+      '<button class="wide" data-side="out" aria-pressed="'+(side==='out')+'">'+ic('cocktail')+'Going out</button><button class="wide" data-side="in" aria-pressed="'+(side==='in')+'">'+ic('staying')+'Staying in</button></div>'+
+      (side?'<div class="vibes">'+(side==='out'?OUTV:INV).map(function(v){return '<button class="pill" data-vibe="'+v+'" aria-pressed="'+(S.out===v)+'">'+ic(VIBES[v])+v+'</button>'}).join('')+'</div>':'')+
+      '<p class="sub2" style="margin-top:10px">Shows on your profile until 6 AM.</p>'+(S.out?'<button class="lk" data-clear>Clear</button>':'')+'</div>'+
+      '<div class="card"><div class="eyb" style="margin-top:0">Where</div>'+
+      (S.mine?'<button class="plr" data-place="'+S.mine.at+'">'+ic(S.mine.k==='here'?'here':'planning')+mineLine()+'<span>'+audience()+'</span></button>':
+       '<div class="seg"><button data-when="now" aria-pressed="'+(S.when==='now')+'">Now</button><button data-when="later" aria-pressed="'+(S.when==='later')+'">Later</button></div>'+
+       '<button class="wide" data-pick aria-expanded="'+S.pick+'">'+ic(S.when==='now'?'pin':'plans')+(S.when==='now'?'Check in at a place':'Plan a visit')+'</button>'+
+       (S.pick?PLACES.map(function(p){return '<button class="plr" data-choose="'+p.id+'">'+ic(p.ic)+p.name+'<span>'+p.d+'</span></button>'}).join(''):''))+
+      '<p class="sub2" style="margin-top:10px">Check in asks whether to count you only or show you. A plan says who can see it, right by Save. Incognito hides your name and face.</p></div></div>','My plans');
+  }
+  function filterSheet(){
+    var n=sum(matches().map(function(){return {}}));
+    return wrap('filters','<div class="shd" data-drag>Filters<button class="dn" data-close="filters">Done</button></div><div class="scr"><div class="eyb">Looking for</div><div class="vibes" style="margin-top:0">'+LOOKS.map(function(l){return '<button class="pill" data-look="'+l+'" aria-pressed="'+(S.look.indexOf(l)>=0)+'">'+l+'</button>'}).join('')+'</div>'+
+      '<button class="wide pk" style="margin-top:20px" data-close="filters">Show '+guys(n)+'</button>'+(S.look.length?'<button class="wide qt" data-reset>Reset</button>':'')+'</div>','Filters');
+  }
+  function eyeSheet(){
+    function sw(k,t,s){return '<div class="set"><i class="stile">'+ic(k==='hide'?'hidedist':'incog')+'</i><span style="flex:1">'+t+'<small>'+s+'</small></span><button class="sw" role="switch" aria-checked="'+S[k]+'" aria-label="'+t+'" data-tog="'+k+'"></button></div>'}
+    return wrap('eye','<div class="shd" data-drag>Who sees you<button class="dn" data-close="eye">Done</button></div><div class="scr">'+
+      sw('incog','Incognito',S.incog?'Others can\u2019t see you here now.':'Off')+sw('hide','Hide my distance',S.hide?'On':'Off')+
+      '<p class="sub2" style="margin-top:12px">Your spot is rounded on your phone. Others see a rounded distance unless you share more. Block or report anyone from their profile or a chat.</p></div>','Who sees you');
+  }
+  function menuSheet(){
+    var p=byId[S.menu];
+    return wrap('menu',S.confirm?'<div class="shd" data-drag>Block '+esc(p.n)+'?</div><div class="scr"><p class="meta" style="text-align:center">You won\u2019t see each other anywhere in Strut. He isn\u2019t told.</p><button class="wide pk" data-block="'+p.id+'">'+ic('block')+'Block</button><button class="wide qt" data-close="menu">Cancel</button></div>':
+      '<div class="shd" data-drag>'+esc(p.n)+'</div><div class="scr"><button class="wide qt" data-report>'+ic('report')+'Report</button><button class="wide rd" data-confirm>'+ic('block')+'Block</button><button class="wide qt" data-close="menu">Cancel</button></div>','Options for '+p.n);
+  }
+  function storyIds(){return PEOPLE.filter(function(p){return p.story&&live(p)}).map(function(p){return p.id})}
   function storyView(){
-    var ids=storyIds(),id=ids[S.sIdx]||ids[0],p=byId[id],st=p.story;
-    var bars=ids.map(function(_,i){return '<div class="prog '+(i<S.sIdx?'done':i===S.sIdx?'run':'')+'"><i></i></div>'}).join('');
-    return '<div class="storyv'+(st.kind==='text'?' txt':'')+'" id="storyv" style="'+(st.kind==='text'?'background:linear-gradient(155deg,'+st.c[0]+','+st.c[1]+')':'')+'">'+
-      (st.kind==='photo'?photo(p,'bg',null)+photo(p,'sph',null):'')+'<div class="shade"></div>'+
-      '<button class="tapz l" data-sprev aria-label="Previous story"></button><button class="tapz r" data-snext aria-label="Next story"></button>'+
-      '<div class="ui"><div class="segs">'+bars+'</div><div class="who" style="opacity:1;transform:none"><img src="'+IMG[p.id]+'" alt=""><span>'+p.n+' <small>'+st.ago+'</small></span><button class="x" data-closestory aria-label="Close story">\u2715</button></div>'+
-      '<div class="cap2">'+esc(st.t)+'</div>'+
-      '<form class="cin" id="sform" style="border:0;padding:8px 0 0"><input id="sinp" placeholder="Reply" aria-label="Reply" autocomplete="off"><button aria-label="Send reply">\u2191</button></form><div class="foot">Replies go to your chat. Gone in 24 hours.</div></div></div>';
+    var p=byId[S.story],st=p.story;
+    return '<div class="storyv'+old('story:'+p.id)+'" id="storyv" data-ov="story:'+p.id+'" role="dialog" aria-modal="true" aria-label="'+esc(p.n)+'\u2019s story" tabindex="-1"><div class="prog"><i></i></div>'+
+      '<div class="sw1">'+avatar(p)+'<span><b>'+esc(p.n)+(p.v?' '+SEAL:'')+'</b><small>'+st.ago+(st.ago==='just now'?'':' ago')+'</small></span><button class="dots" data-menu="'+p.id+'" aria-label="Options for '+esc(p.n)+'">'+ic('dots')+'</button><button class="dots" style="margin:0" data-close="story" aria-label="Close story">'+ic('x')+'</button></div>'+
+      (p.here?'<div><button class="vp at" style="font-size:13px;padding:6px 12px;border:0" data-place="'+p.here+'">'+ic('here')+'<span>At '+name(p.here)+'</span></button></div>':'')+
+      '<div class="sph"'+(st.kind==='text'?' style="background:linear-gradient(155deg,'+st.c[0]+','+st.c[1]+')"':'')+'>'+(st.kind==='photo'?photo(p):'<p>'+esc(st.t)+'</p>')+'<button class="tapz l" data-go="-1" aria-label="Previous story"></button><button class="tapz r" data-go="1" aria-label="Next story"></button></div>'+
+      (st.kind==='photo'?'<div class="cap2">'+esc(st.t)+'</div>':'')+
+      '<div class="rx">'+REACT.map(function(k){return '<button data-srx="'+k+'" aria-pressed="'+(S.rx['s'+p.id]===k)+'" aria-label="'+RNAME[k]+'">'+ic(k)+'</button>'}).join('')+'</div>'+
+      '<form class="cin" id="sform"><input id="sinp" placeholder="Reply privately" aria-label="Reply privately" autocomplete="off"><button aria-label="Send reply">\u2191</button></form><div class="foot">Replies go to your chat. Gone in 24 hours.</div></div>';
   }
 
+  // ---- draw it
   function render(){
-    var keep=screen.scrollTop;
-    screen.innerHTML=({nearby:nearby,map:mapTab,tonight:tonight,inbox:inbox,me:me})[S.tab]();
+    var keep=screen.scrollTop,pos={},ae=document.activeElement,sig=null,typed=null;
+    $$('[data-keep]',app).forEach(function(n){pos[n.dataset.keep]=[n.scrollLeft,n.scrollTop]});
+    if(ae&&app.contains(ae)&&ae!==document.body){
+      var at0=ae.id?null:Array.prototype.filter.call(ae.attributes,function(x){return x.name.indexOf('data-')===0&&x.name!=='data-keep'})[0];
+      sig=ae.id?'#'+ae.id:at0?'['+at0.name+'="'+at0.value.replace(/"/g,'\\"')+'"]':null;if('value' in ae&&ae.tagName==='INPUT')typed=ae.value;
+    }
+    screen.classList.toggle('full',S.tab==='map');
+    screen.innerHTML=({nearby:nearby,map:mapTab,tonight:plansTab,inbox:chats,me:me})[S.tab]();
     firstPaint=false;
     $$('#tabs [data-tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===S.tab)});
-    var unread=Object.keys(threads).reduce(function(a,k){return a+threads[k].unread},0);
+    var unread=Object.keys(threads).reduce(function(a,k){return a+(S.blocked[k]?0:threads[k].unread)},0);
     var bd=$('#badge');bd.textContent=unread||'';bd.style.display=unread?'grid':'none';
-    $('#tablead').textContent=LEAD[S.tab];
-    if(S.tab==='map')startMap();
-    $$('#app > .chat, #app > .scrim, #app > .storyv').forEach(function(n){n.remove()});
-    var ov=S.story?storyView():S.chat?chatView():S.sheet?sheetView():'';
-    if(ov)app.insertAdjacentHTML('beforeend',ov);
+    if($('#tablead').textContent!==LEAD[S.tab])$('#tablead').textContent=LEAD[S.tab];
+    $$('#app > [data-ov]').forEach(function(n){n.remove()});
+    var ov=(S.chat?chatView():'')+(S.plans?plansSheet():'')+(S.filters?filterSheet():'')+(S.eye?eyeSheet():'')+(S.story?storyView():'');
+    // A profile opened from a place sits over it, and a place opened from a profile sits over that.
+    ov+=S.top==='place'?(S.sheet?profile():'')+(S.place?placeSheet():''):(S.place?placeSheet():'')+(S.sheet?profile():'');
+    ov+=S.menu?menuSheet():'';
+    app.insertAdjacentHTML('beforeend',ov);
+    var now=$$('#app > [data-ov]'),next={},fresh=null;
+    now.forEach(function(n,i){n.style.zIndex=10+i;next[n.dataset.ov.replace(/^chat$/,'chat')]=1;if(!was[n.dataset.ov])fresh=n;n.inert=i<now.length-1});
+    was=next;screen.inert=tabs.inert=now.length>0;
+    $$('[data-keep]',app).forEach(function(n){var q=pos[n.dataset.keep];if(q){n.scrollLeft=q[0];n.scrollTop=q[1]}});
     if(S.chat){var cb=$('#cbody');cb.scrollTop=cb.scrollHeight}
-    if(S.sheet)wireSheet();
-    if(S.story&&!reduce){var run=$('.prog.run i');if(run)run.addEventListener('animationend',function(){nextStory(1)})}
     screen.scrollTop=keep;
+    $$('.sheet').forEach(wireDrag);
+    if(S.story){var bar=$('#storyv .prog i');bar.addEventListener('animationend',function(){nextStory(1)});if(S.menu)$('#storyv').classList.add('paused')}
+    if(fresh&&!first){var f=$('.sheet',fresh)||(fresh.id==='storyv'?fresh:$('.round',fresh));if(f)f.focus({preventScroll:true})}
+    else if(sig){var back=$(sig,now.length?now[now.length-1]:app);if(back){back.focus({preventScroll:true});if(typed!==null)back.value=typed}}
+    first=false;watchTail();
   }
-  function nextStory(d){var n=storyIds().length;S.sIdx+=d;if(S.sIdx>=n||S.sIdx<0){S.story=null;S.sIdx=0}render()}
+  var first=true;
+  // The small note at the end of a list shows only once it's clear of the tab bar, never cut off behind it.
+  var tailIO=null;
+  function watchTail(){
+    var t=$$('.tail',screen);if(tailIO)tailIO.disconnect();
+    if(!('IntersectionObserver' in window)){t.forEach(function(n){n.classList.add('seen')});return}
+    tailIO=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('seen',e.isIntersecting)})},{root:screen,rootMargin:'0px 0px -'+(tabs.offsetHeight+14)+'px 0px',threshold:.98});
+    t.forEach(function(n){tailIO.observe(n)});
+  }
+  function nextStory(d){var ids=storyIds(),i=ids.indexOf(S.story)+d;S.story=ids[i]||null;render()}
+  function close(k){
+    if(k==='menu'){S.menu=null;S.confirm=false}else if(k==='place'){S.place=null;S.ask=''}else if(k==='plans'){S.plans=S.pick=false;S.side=''}
+    else if(k==='filters'||k==='eye')S[k]=false;else S[k]=null;
+    if(k==='sheet'||k==='place')S.top='';
+    render();
+  }
 
-  // drag the sheet down to close
-  function wireSheet(){
-    var sh=$('#sheet'),y0=null,dy=0;
-    sh.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;y0=e.clientY;sh.classList.add('drag');try{sh.setPointerCapture(e.pointerId)}catch(_){}});
-    sh.addEventListener('pointermove',function(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)'});
-    function end(){if(y0===null)return;y0=null;sh.classList.remove('drag');if(dy>90){S.sheet=null;render()}else{sh.style.transition='transform .35s '+getComputedStyle(document.documentElement).getPropertyValue('--spring');sh.style.transform='none'}dy=0}
-    sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
+  // drag a sheet down by its top to close it
+  function wireDrag(sh){
+    var h=$('[data-drag]',sh),y0=null,dy=0;if(!h)return;
+    h.addEventListener('pointerdown',function(e){if(e.target.closest('button'))return;var sc=h.closest('.scr');if(sc&&sc.scrollTop>4)return;y0=e.clientY;sh.classList.add('drag');try{h.setPointerCapture(e.pointerId)}catch(_){}});
+    h.addEventListener('pointermove',function(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.animation='none';sh.style.transform='translateY('+dy+'px)'});
+    function end(){if(y0===null)return;y0=null;sh.classList.remove('drag');if(dy>90)close(sh.parentNode.dataset.ov);else{sh.style.transition='transform .35s';sh.style.transform='none'}dy=0}
+    h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
   }
 
   // ---- chat: scripted replies with a typing dots moment
+  function thread(id){return threads[id]||(threads[id]={unread:0,time:'now',script:['Sounds good.','Ha, same here.'],msgs:[]})}
   function send(id,t){
-    var th=threads[id]||(threads[id]={unread:0,time:'now',script:['Sounds good.','Ha, same here.'],msgs:[]});
-    th.msgs.push({w:'me',t:t});th.time='now';
+    var th=thread(id);th.msgs.push({w:'me',t:t});th.time='now';
     if(S.chat!==id)return;
     render();
-    if(!th.script||!th.script.length)return;
-    var cb=$('#cbody');if(!cb)return;
-    var tp=document.createElement('div');tp.className='typing';tp.innerHTML='<i></i><i></i><i></i>';
-    setTimeout(function(){if(S.chat!==id)return;cb.appendChild(tp);cb.scrollTop=cb.scrollHeight},500);
-    setTimeout(function(){
-      var line=th.script.shift();if(!line)return;
-      th.msgs.push({w:'them',t:line});
-      if(S.chat===id){render()}
-    },reduce?600:1900);
+    if(!th.script.length)return;
+    setTimeout(function(){var cb=$('#cbody');if(S.chat!==id||!cb)return;var tp=document.createElement('div');tp.className='typing';tp.innerHTML='<i></i><i></i><i></i>';cb.appendChild(tp);cb.scrollTop=cb.scrollHeight},500);
+    setTimeout(function(){var line=th.script.shift();if(!line)return;th.msgs.push({w:'them',t:line});if(S.chat===id||S.tab==='inbox')render()},reduce?600:1900);
   }
 
-  // ---- clicks
+  // ---- taps
+  var ACT={
+    person:function(v){if(S.place)S.top='sheet';S.sheet=v;S.story=null},
+    place:function(v){if(S.sheet)S.top='place';S.place=v;S.ask='';S.story=null;S.plans=false},
+    story:function(v){S.sheet=null;S.story=v},
+    go:function(v){nextStory(+v);return 1},
+    close:function(v){close(v);return 1},
+    scrim:function(v,el,e){if(e.target===el)close(v);return 1},
+    eye:function(){S.eye=true},plans:function(){S.plans=true},filters:function(){S.filters=true},
+    by:function(v){S.by=v},day:function(v){S.day=v},
+    f:function(v){S.f[v]=!S.f[v]},
+    look:function(v){var i=S.look.indexOf(v);if(i<0)S.look.push(v);else S.look.splice(i,1)},
+    reset:function(){S.look=[];S.f={}},
+    off:function(v){toast(v);return 1},
+    places:function(){S.places=!S.places},
+    browse:function(){S.browse=!S.browse;S.sel=S.browse?busyPlaces()[0].id:null},
+    too:function(v,el){var p=byId[v];if(p.plan&&!S.mine){S.mine={k:'plan',at:p.plan[0],t:p.plan[1]};burstAt(el);toast(name(p.plan[0])+', '+p.plan[1]+'. Only you see this plan.')}else{if(S.sheet)S.top='place';S.place=p.here||p.plan[0];S.ask=''}},
+    ask:function(v){S.ask=v},
+    here:function(){S.ask='show'},
+    later:function(v){var m=S.mine;S.mine={k:'plan',at:S.place,t:v,shared:m&&m.k==='plan'&&m.shared,show:m&&m.k==='plan'&&m.show};S.ask=''},
+    'in':function(v){S.mine={k:'here',at:S.place,shared:1,show:v==='show'};S.ask=''},
+    share:function(){S.mine.shared=!S.mine.shared;if(!S.mine.shared)S.mine.show=false},
+    show:function(){S.mine.show=!S.mine.show},
+    cancel:function(){S.mine=null},
+    side:function(v){S.side=v;if(S.out&&(v==='out'?OUTV:INV).indexOf(S.out)<0)S.out=null},
+    vibe:function(v){S.out=S.out===v?null:v},
+    clear:function(){S.out=null;S.side=''},
+    when:function(v){S.when=v},
+    pick:function(){S.pick=!S.pick},
+    choose:function(v){S.plans=false;S.pick=false;S.place=v;S.ask=S.when==='now'?'show':'when'},
+    rx:function(v){var a=v.split(':');S.rx[a[0]]=S.rx[a[0]]===a[1]?null:a[1]},
+    srx:function(v,el){var k='s'+S.story;S.rx[k]=S.rx[k]===v?null:v;$$('[data-srx]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.srx===S.rx[k])});if(S.rx[k])burstAt(el);return 1},
+    menu:function(v){S.menu=v},confirm:function(){S.confirm=true},
+    report:function(){S.menu=null;toast('Nothing was sent. This is the demo.')},
+    block:function(v){S.blocked[v]=1;S.menu=S.sheet=S.chat=S.story=null;S.confirm=false;toast(byId[v].n+' is blocked')},
+    chat:function(v){S.chat=v;threads[v].unread=0},
+    msg:function(v){shut();S.tab='inbox';S.chat=v;thread(v).unread=0},
+    blur:function(v){threads[S.chat].msgs[+v].open=true},
+    quick:function(v){send(S.chat,v);return 1},
+    peck:function(v,el){S.pecked[v]=!S.pecked[v];if(S.pecked[v])burstAt(el)},
+    fav:function(v){S.fav[v]=!S.fav[v]},
+    tog:function(v){S[v]=!S[v]}
+  };
+  var SEL=Object.keys(ACT).map(function(k){return '[data-'+k+']'}).join(',');
   app.addEventListener('click',function(e){
-    var el=e.target.closest('[data-filter],[data-person],[data-vibe],[data-out],[data-pin],[data-who],[data-go],[data-gotab],[data-chat],[data-back],[data-blur],[data-quick],[data-scrim],[data-peck],[data-msg],[data-story],[data-closestory],[data-snext],[data-sprev],[data-priv],[data-incog],[data-report]');
-    if(!el)return;S.touched=true;var d=el.dataset;
-    if('pin' in d){S.mapTouched=true;if(d.pin!=='you'){S.sel=d.pin;drawMap()}return}
-    if('who' in d){S.mapTouched=true;S.sheet=d.who;render();return}
-    if('go' in d){S.mapTouched=true;S.going=!S.going;if(S.going)burstAt(el);drawMap();return}
-    if('filter' in d){S.filter=d.filter}
-    else if('person' in d){S.sheet=d.person}
-    else if('gotab' in d){S.tab=d.gotab}
-    else if('vibe' in d){S.vibe=d.vibe}
-    else if('out' in d){S.out=!S.out}
-    else if('chat' in d){S.chat=d.chat;threads[d.chat].unread=0}
-    else if('back' in d){S.chat=null}
-    else if('blur' in d){threads[S.chat].msgs[+d.blur].open=true}
-    else if('report' in d){return}
-    else if('quick' in d){send(S.chat,d.quick);return}
-    else if('scrim' in d){if(e.target!==el)return;S.sheet=null}
-    else if('peck' in d){S.pecked[d.peck]=!S.pecked[d.peck];if(S.pecked[d.peck])burstAt(el)}
-    else if('msg' in d){S.sheet=null;S.tab='inbox';S.chat=d.msg}
-    else if('story' in d){S.sheet=null;S.story=d.story;S.sIdx=Math.max(0,storyIds().indexOf(d.story))}
-    else if('closestory' in d){S.story=null;S.sIdx=0}
-    else if('snext' in d){nextStory(1);return}
-    else if('sprev' in d){nextStory(-1);return}
-    else if('priv' in d){S.priv=!S.priv}
-    else if('incog' in d){S.incog=!S.incog}
-    render();
+    var el=e.target.closest(SEL);if(!el)return;
+    for(var k in ACT)if(k in el.dataset){noteEl.classList.remove('in');if(!ACT[k](el.dataset[k],el,e))render();return}
   });
-  app.addEventListener('input',function(e){if(e.target.id==='hour'){S.mapTouched=true;S.hour=+e.target.value;drawMap()}});
   app.addEventListener('submit',function(e){
     e.preventDefault();
-    if(e.target.id==='cform'){var i=$('#cinp'),v=i.value.trim();if(!v)return;send(S.chat,v)}
-    if(e.target.id==='sform'){var j=$('#sinp'),w=j.value.trim();if(!w)return;var ids=storyIds(),id=ids[S.sIdx];S.story=null;S.sIdx=0;S.tab='inbox';S.chat=id;send(id,w)}
+    var i=$('input',e.target),v=i.value.trim();if(!v)return;i.value='';
+    if(e.target.id==='cform')send(S.chat,v);
+    if(e.target.id==='sform'){var id=S.story;shut();S.tab='inbox';S.chat=id;send(id,v)}
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(S.story||S.sheet||S.chat)){S.story=S.sheet=S.chat=null;render()}});
-  window.addEventListener('resize',function(){if(S.tab==='map')drawMap()});
+  app.addEventListener('focusin',function(e){if(e.target.id==='sinp')$('#storyv').classList.add('paused')});
+  app.addEventListener('focusout',function(e){if(e.target.id==='sinp'&&!e.target.value&&$('#storyv'))$('#storyv').classList.remove('paused')});
+  // Swiping the cards lights up that place on the map.
+  app.addEventListener('scroll',function(e){
+    if(e.target.id!=='mcards')return;var l=$$('[data-card]',e.target),i=Math.round(e.target.scrollLeft/(l[0].offsetWidth+10)),end=e.target.scrollLeft+e.target.clientWidth>=e.target.scrollWidth-4;
+    var c=l[end?l.length-1:Math.min(i,l.length-1)];if(!c||c.dataset.card===S.sel)return;S.sel=c.dataset.card;
+    $$('.vg').forEach(function(v){v.classList.toggle('sel',$('.vn',v).dataset.place===S.sel)});
+  },true);
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=$$('#app > [data-ov]').pop();if(o)close(o.dataset.ov.split(':')[0])});
+  window.addEventListener('resize',watchTail);
 
-  // ---- the night plays while you watch
-  var mapTimer=null;
-  function startMap(){
-    drawMap();
-    clearInterval(mapTimer);
-    if(reduce||S.mapTouched)return;
-    if(!S.mapSeen){S.mapSeen=true;S.hour=18;drawMap()}
-    mapTimer=setInterval(function(){
-      if(S.mapTouched||S.tab!=='map'||!visible||S.sheet||S.story||S.chat){return}
-      S.hour=S.hour>=26?18:S.hour+1;drawMap();
-    },2300);
-  }
   var visible=true;
-  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden},{threshold:.25}).observe(app)}
-  document.addEventListener('visibilitychange',function(){if(document.hidden)visible=false});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting},{threshold:.25}).observe(app)}
 
   var EVENTS=[
-    function(){var p=byId.dre;S.got.dre=1;notify(p,'Dre pecked you','Nearby, 2 mi');pulse('dre')},
-    function(){arrive('nico','Nico is nearby','Gaming tonight')},
-    function(){var p=byId.jude;p.story={kind:'text',t:'Patio is perfect tonight.',ago:'just now',c:['#ff5c7d','#7b2cff']};notify(p,'Jude posted a story','Under 1 mi');ring('jude')},
+    function(){peckedYou('dre','Nearby, 2 mi')},
+    function(){arrive('nico','Nico is nearby','Gaming '+DAY)},
+    function(){var p=byId.jude;p.story={kind:'text',t:'Patio is perfect '+DAY+'.',ago:'just now',c:['#ff5c7d','#7b2cff']};notify(p,'Jude posted a story','Under 1 mi');redraw()},
     function(){arrive('finnhugo','Finn & Hugo are nearby','A couple, under 1 mi')},
-    function(){var p=byId.eli;p.on=1;notify(p,'Eli is online','2 mi');pulse('eli')},
-    function(){var p=byId.reggie;S.got.reggie=1;notify(p,'Reggie pecked you','3 mi');pulse('reggie')},
-    function(){arrive('jon','Jon is nearby','Visiting')}
+    function(){byId.eli.on=1;notify(byId.eli,'Eli is online','2 mi');redraw();pulse('eli')},
+    function(){peckedYou('reggie','3 mi')},
+    function(){arrive('jon','Jon is nearby','1 mi')}
   ];
+  function redraw(){if(!busy())render()}
+  function peckedYou(id,s){if(S.blocked[id])return;S.got.unshift(id);notify(byId[id],byId[id].n+' pecked you',s);if(S.tab==='inbox')redraw();pulse(id)}
   function tileFor(id){return $('#grid [data-person="'+id+'"]')}
   function pulse(id){
-    if(S.tab!=='nearby'||S.sheet||S.story)return;
-    var t=tileFor(id);if(!t){return}
-    if(byId[id].on&&!$('.on',t)){render()}
-    t=tileFor(id);t.classList.remove('heart');void t.offsetWidth;t.classList.add('heart');burstAt(t);
+    if(S.tab!=='nearby'||busy())return;
+    var t=tileFor(id);if(!t)return;
+    t.classList.remove('heart');void t.offsetWidth;t.classList.add('heart');burstAt(t);
   }
-  function ring(id){if(S.tab!=='nearby'||S.sheet)return;render();var t=tileFor(id);if(t)t.classList.add('newring')}
   function arrive(id,t,s){
-    var p=byId[id];S.shown[id]=1;p.just=1;notify(p,t,s);
-    if(S.tab==='nearby'&&!S.sheet&&!S.story){var y=screen.scrollTop;render();screen.scrollTop=0}
-    setTimeout(function(){p.just=0;var el=tileFor(id);if(el){el.classList.remove('arrive')}},4200);
+    var p=byId[id];S.shown[id]=1;p.just=1;notify(p,t,s);redraw();p.just=2;
+    setTimeout(function(){p.just=0;var el=tileFor(id);if(el)el.classList.remove('arrive')},4200);
   }
-  var evTimer=null;
-  function liveTick(){
-    if(!visible||S.sheet||S.story||S.chat){return}
-    if(S.evt<EVENTS.length){EVENTS[S.evt++]()}
-  }
-  if(!reduce){setTimeout(function(){evTimer=setInterval(liveTick,3400)},3200)}
+  function liveTick(){if(visible&&!document.hidden&&!busy()&&!S.browse&&S.evt<EVENTS.length)EVENTS[S.evt++]()}
+  if(!reduce){setTimeout(function(){setInterval(liveTick,8000)},1500)}
 
   render();
+
+  // Once the page scrolls, the top bar goes solid so the name is always easy to read.
+  var topBar=$('.bar');function stuck(){topBar.classList.toggle('stuck',window.scrollY>4)}
+  window.addEventListener('scroll',stuck,{passive:true});stuck();
+
+  function stops(){$$('.phones').forEach(function(x){if(x.scrollWidth>x.clientWidth+2&&getComputedStyle(x).overflowX==='auto')x.tabIndex=0;else x.removeAttribute('tabindex')})}
+  stops();window.addEventListener('resize',stops);
 
   var st=$('#sticky'),hero=$('.hero');
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){st.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)},{threshold:0}).observe(hero)}
