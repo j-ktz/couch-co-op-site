@@ -859,7 +859,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     return head('Chats')+'<div class="eyb">New for you</div><div class="srow hs" data-keep="n">'+
       got.map(function(id){return '<button class="sface" data-person="'+id+'" aria-label="'+byId[id].n+' pecked you">'+face(byId[id],'<span class="bd pk">'+ic('peck')+'</span>')+byId[id].n+'</button>'}).join('')+
       saw.map(function(id){return '<button class="sface" data-person="'+id+'" aria-label="'+byId[id].n+' viewed you">'+face(byId[id],'<span class="bd">'+ic('viewed')+'</span>')+byId[id].n+'</button>'}).join('')+'</div>'+
-     '<p class="key">'+ic('peck')+' pecked you \u00b7 '+ic('viewed')+' viewed you. Free, always.</p>'+
+     '<p class="key">'+ic('peck')+' pecked you \u00b7 '+ic('viewed')+' viewed you. Free right now.</p>'+
      '<div class="eyb">Messages</div>'+ids.map(function(id){
        var p=byId[id],t=threads[id],m=t.msgs[t.msgs.length-1];if(!m)return '';
        return '<button class="thread" data-chat="'+id+'">'+face(p)+'<span><b>'+esc(p.n)+(p.v?' '+SEAL:'')+'</b>'+(spot(p)?'<span class="p1">'+(p.here?'At ':'')+spot(p)+'</span>':'')+'<span class="l">'+(m.w==='me'?'You: ':'')+(m.blur?'Photo':esc(m.t))+'</span></span>'+
