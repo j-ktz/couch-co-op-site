@@ -133,12 +133,14 @@ p{margin:0}
 .tile:active{transform:scale(.95)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tile.lit:after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px #32ecf6aa;pointer-events:none}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 7px 6px;background:linear-gradient(transparent,#000000d6);font-size:12px;line-height:1.3}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 5px 6px;background:linear-gradient(transparent,#000000d6);font-size:12px;line-height:1.3}
 .tile .cap b{color:#fff;font-size:13px;font-stretch:110%;display:flex;align-items:center;gap:3px;white-space:nowrap}
 .tile .cap b>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.tile .cap b .onl{width:13px;height:13px}
 .tile .cap b span span{font-weight:400}
 .tile .cap em{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vp{display:inline-flex;align-items:center;gap:4px;max-width:100%;border-radius:99px;padding:2px 7px;font-size:11px;font-weight:700;background:var(--neon);color:#06242a;vertical-align:middle}
+.tile .vp{padding:2px 6px 2px 5px;gap:3px}
+@media (max-width:350px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{aspect-ratio:3/3.3}}
 .vp.at{background:#0b1014cc;color:var(--bone);box-shadow:inset 0 0 0 1px #32ecf688}
 .vp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile .duo,.tile .mt{position:absolute;top:6px;display:grid;place-items:center;height:24px;border-radius:99px;font-size:14px}
@@ -445,7 +447,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
-  <a class="brand disp" href="#main"><img alt="" src="/strut/img/icon.png" width="34" height="34">Strut</a>
+  <a class="brand disp" href="#main"><img alt="" src="/strut/img/icon.png" width="34" height="34"><svg class="word" viewBox="-1.0 -66.1 249.4 68.5" width="80" height="22" role="img" aria-label="Strut"><path fill="#F3EEE6" d="M6.4 -37.1Q6.4 -42.6 9.5 -46.7Q12.5 -50.8 18.1 -53.0Q23.6 -55.3 31.1 -55.3Q38.1 -55.3 43.5 -53.0Q48.9 -50.7 52.0 -46.6Q55.1 -42.5 55.3 -37.1L38.0 -37.1Q37.9 -38.7 37.0 -40.0Q36.1 -41.2 34.5 -41.9Q32.9 -42.6 30.8 -42.6Q29.0 -42.6 27.6 -42.1Q26.2 -41.7 25.5 -40.8Q24.8 -39.9 24.8 -38.8Q24.8 -37.3 26.1 -36.4Q27.4 -35.4 31.3 -34.1L37.4 -32.0Q45.1 -29.4 48.4 -26.0Q51.6 -22.6 51.6 -17.2Q51.6 -11.6 48.5 -7.4Q45.3 -3.2 39.6 -0.9Q33.9 1.4 26.1 1.4Q18.3 1.4 12.5 -0.9Q6.7 -3.2 3.4 -7.5Q0.2 -11.7 -0.0 -17.5L18.2 -17.5Q18.4 -14.8 20.6 -13.1Q22.9 -11.4 26.6 -11.4Q28.5 -11.4 29.8 -11.8Q31.1 -12.2 31.8 -13.0Q32.5 -13.8 32.5 -14.9Q32.5 -16.4 31.1 -17.3Q29.7 -18.3 26.1 -19.5L21.2 -21.2Q13.7 -23.8 10.1 -27.7Q6.4 -31.5 6.4 -37.1ZM77.9 0.8Q68.9 0.8 64.0 -2.3Q59.0 -5.3 59.0 -11.3Q59.0 -12.4 59.1 -13.9Q59.2 -15.5 59.6 -17.3L63.9 -38.1L55.9 -38.1L59.0 -52.3L67.0 -52.3L69.7 -65.1L89.1 -65.1L86.3 -52.3L96.9 -52.3L93.8 -38.1L83.3 -38.1L79.2 -18.9Q79.1 -18.6 79.1 -17.9Q79.0 -17.2 79.0 -16.8Q79.0 -14.7 80.5 -13.8Q81.9 -12.9 85.2 -12.9Q86.3 -12.9 87.0 -12.9Q87.6 -12.9 88.1 -13.0Q88.5 -13.1 88.8 -13.2L85.8 0.1Q84.8 0.4 82.5 0.6Q80.2 0.8 77.9 0.8ZM88.4 0.0L100.0 -53.9L118.9 -53.9L117.3 -46.1L117.7 -46.1Q119.6 -49.9 123.0 -52.3Q126.4 -54.7 130.7 -54.7Q133.0 -54.7 134.8 -54.3Q136.6 -54.0 138.2 -53.3L134.5 -36.5Q132.7 -37.4 130.7 -38.0Q128.8 -38.5 126.4 -38.5Q123.2 -38.5 120.7 -37.3Q118.1 -36.1 116.3 -33.7Q114.6 -31.2 113.8 -27.5L107.8 0.0ZM193.9 -53.9L182.4 0.0L163.6 0.0L165.5 -8.8L165.1 -8.8Q163.5 -5.6 160.9 -3.3Q158.3 -1.0 155.1 0.2Q151.8 1.4 148.0 1.4Q142.9 1.4 139.1 -0.6Q135.3 -2.5 133.2 -6.1Q131.1 -9.7 131.1 -14.5Q131.1 -16.2 131.3 -18.0Q131.5 -19.8 131.8 -21.3L138.7 -53.9L158.1 -53.9L151.8 -24.5Q151.7 -23.8 151.6 -23.1Q151.5 -22.4 151.5 -21.6Q151.5 -18.2 153.4 -16.3Q155.3 -14.4 158.8 -14.4Q161.1 -14.4 162.9 -15.4Q164.8 -16.5 166.0 -18.4Q167.3 -20.4 167.9 -23.1L174.4 -53.9ZM213.5 0.8Q204.6 0.8 199.6 -2.3Q194.6 -5.3 194.6 -11.3Q194.6 -12.4 194.7 -13.9Q194.8 -15.5 195.2 -17.3L199.5 -38.1L191.5 -38.1L194.6 -52.3L202.6 -52.3L205.3 -65.1L224.7 -65.1L221.9 -52.3L232.5 -52.3L229.5 -38.1L219.0 -38.1L214.9 -18.9Q214.8 -18.6 214.7 -17.9Q214.6 -17.2 214.6 -16.8Q214.6 -14.7 216.1 -13.8Q217.5 -12.9 220.9 -12.9Q221.9 -12.9 222.6 -12.9Q223.3 -12.9 223.7 -13.0Q224.1 -13.1 224.4 -13.2L221.5 0.1Q220.4 0.4 218.1 0.6Q215.8 0.8 213.5 0.8Z"/><path fill="#F3174E" d="M237.2 0.7Q233.0 0.7 230.0 -2.3Q227.0 -5.3 227.0 -9.5Q227.0 -13.7 230.0 -16.7Q233.0 -19.6 237.2 -19.6Q241.4 -19.6 244.3 -16.7Q247.3 -13.7 247.3 -9.5Q247.3 -5.3 244.3 -2.3Q241.4 0.7 237.2 0.7Z"/></svg></a>
   <a class="btn sm" href="/strut/join/">Get the beta</a>
 </header>
 
@@ -498,7 +500,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
       <figure class="phone" data-slot="safety"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/strut/img/142/safety.webp" width="804" height="1748" loading="lazy" decoding="async" alt="Strut settings, Safety: App lock with Face ID, App icon, Unsend messages and tips for meeting up. Every safety tool is free, always."><span class="cam"></span><span class="glare"></span></span></figure>
     </div>
     <div class="promises">
-      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.32 16.53 16.53 21.32Q16.06 21.79 15.39 21.79H8.61Q7.94 21.79 7.47 21.32L2.68 16.53Q2.21 16.06 2.21 15.39V8.61Q2.21 7.94 2.68 7.47L7.47 2.68Q7.94 2.21 8.61 2.21H15.39Q16.06 2.21 16.53 2.68L21.32 7.47Q21.79 7.94 21.79 8.61V15.39Q21.79 16.06 21.32 16.53ZM9.52 7.68Q8.6 6.76 7.68 7.68Q6.76 8.6 7.68 9.52L10.16 12L7.68 14.48Q6.76 15.4 7.68 16.32Q8.14 16.78 8.6 16.78Q9.06 16.78 9.52 16.32L12 13.84L14.48 16.32Q15.4 17.24 16.32 16.32Q17.24 15.4 16.32 14.48L13.84 12L16.32 9.52Q16.78 9.06 16.78 8.6Q16.78 8.14 16.32 7.68Q15.4 6.76 14.48 7.68L12 10.16Z"/></svg><h3>No ads. Ever.</h3><p>Not for free accounts, not for anyone. Nothing pops up asking you to upgrade.</p></div>
+      <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.32 16.53 16.53 21.32Q16.06 21.79 15.39 21.79H8.61Q7.94 21.79 7.47 21.32L2.68 16.53Q2.21 16.06 2.21 15.39V8.61Q2.21 7.94 2.68 7.47L7.47 2.68Q7.94 2.21 8.61 2.21H15.39Q16.06 2.21 16.53 2.68L21.32 7.47Q21.79 7.94 21.79 8.61V15.39Q21.79 16.06 21.32 16.53ZM9.52 7.68Q8.6 6.76 7.68 7.68Q6.76 8.6 7.68 9.52L10.16 12L7.68 14.48Q6.76 15.4 7.68 16.32Q8.14 16.78 8.6 16.78Q9.06 16.78 9.52 16.32L12 13.84L14.48 16.32Q15.4 17.24 16.32 16.32Q17.24 15.4 16.32 14.48L13.84 12L16.32 9.52Q16.78 9.06 16.78 8.6Q16.78 8.14 16.32 7.68Q15.4 6.76 14.48 7.68L12 10.16Z"/></svg><h3>No ads.</h3><p>There are none in Strut right now, and nothing pops up asking you to upgrade.</p></div>
       <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 9C14.7 7.51 13.49 6.3 12 6.3C11.34 6.3 10.73 6.54 10.26 6.94L7.07 3.75C8.36 2.54 10.09 1.8 12 1.8C15.98 1.8 19.2 5.02 19.2 9C19.2 10.89 18.53 12.61 17.57 14.25L14.06 10.74C14.46 10.27 14.7 9.66 14.7 9ZM4.14 2.66 21.34 19.86Q22.08 20.6 21.34 21.34Q20.6 22.08 19.86 21.34L2.66 4.14Q1.92 3.4 2.66 2.66Q3.4 1.92 4.14 2.66ZM4.8 9C4.8 8.72 4.82 8.44 4.85 8.17L14.87 18.19C14.17 19.16 13.48 20.12 12.9 21.1Q12.45 21.6 12 21.6Q11.55 21.6 11.1 21.1C8.8 17.2 4.8 13.6 4.8 9Z"/></svg><h3>You choose what you share</h3><p>Your spot is rounded on your phone before it's sent, and others see a rounded distance unless you share more.</p></div>
       <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.6 16.8C22.6 19.78 20.18 22.2 17.2 22.2C14.22 22.2 11.8 19.78 11.8 16.8C11.8 13.82 14.22 11.4 17.2 11.4C20.18 11.4 22.6 13.82 22.6 16.8ZM14.3 6.7C14.3 9.3 12.2 11.4 9.6 11.4C7 11.4 4.9 9.3 4.9 6.7C4.9 4.1 7 2 9.6 2C12.2 2 14.3 4.1 14.3 6.7ZM11.12 13.54C10.6 14.51 10.3 15.62 10.3 16.8C10.3 18.47 10.89 20.01 11.88 21.2H1.6C1.71 16.87 5.25 13.4 9.6 13.4C10.12 13.4 10.62 13.45 11.12 13.54ZM14.29 15.24C14.04 15.7 13.9 16.23 13.9 16.8C13.9 18.62 15.38 20.1 17.2 20.1C17.77 20.1 18.3 19.96 18.76 19.71ZM20.5 16.8C20.5 14.98 19.02 13.5 17.2 13.5C16.63 13.5 16.1 13.64 15.64 13.89L20.11 18.36C20.36 17.9 20.5 17.37 20.5 16.8Z"/></svg><h3>Not feeling it? Block him.</h3><p>Blocking is free. Block or report anyone from their profile or a chat. There's no limit on how many.</p></div>
       <div class="pr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.43 1.95Q15.51 4.33 19.98 4.75Q20.61 4.81 20.62 5.43Q20.87 17.59 12.33 22.22Q12 22.4 11.67 22.22Q3.13 17.59 3.38 5.43Q3.39 4.81 4.02 4.75Q8.49 4.33 11.57 1.95Q12 1.62 12.43 1.95ZM14.3 10.2C14.3 8.93 13.27 7.9 12 7.9C10.73 7.9 9.7 8.93 9.7 10.2C9.7 10.99 10.1 11.69 10.72 12.11L10.18 15.33Q10.17 15.37 10.17 15.4Q10.17 15.8 10.57 15.8H13.43Q13.46 15.8 13.49 15.79Q13.89 15.73 13.82 15.33L13.28 12.11C13.9 11.69 14.3 10.99 14.3 10.2Z"/></svg><h3>Your data isn't for sale</h3><p>We never sell it, and there is no ad software in the app. We count which features get used, without your name, and you can turn that off.</p></div>
@@ -527,7 +529,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   <section id="free" class="split">
     <span id="pricing"></span>
     <h2>Nobody should pay to say hi.</h2>
-    <p class="lead">Messages, everyone nearby, who viewed you, the basic filters, incognito, Plans and blocking are free now and stay free. Strut VIP isn't on sale yet, and nothing you need to stay safe or meet someone will ever be part of it.</p>
+    <p class="lead">Messages, everyone nearby, who viewed you, the basic filters, incognito and Plans are free right now. Blocking and every safety tool stay free, always. Strut VIP isn't on sale yet.</p>
     <div class="phones side" tabindex="0" role="group" aria-label="The Strut app">
       <figure class="phone" data-slot="plans" hidden></figure>
       <figure class="phone" data-slot="story"><span class="keys" aria-hidden="true"></span><span class="key1" aria-hidden="true"></span><span class="glass"><img src="/strut/img/142/story.webp" width="804" height="1748" loading="lazy" decoding="async" alt="A story in Strut: Marco, verified, smiling in his car, At Saltline, with quick replies and a box to reply privately."><span class="cam"></span><span class="glare"></span></span></figure>
@@ -679,7 +681,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   ];
   var byId={};PEOPLE.forEach(function(p){byId[p.id]=p});
   var PLACES=[
-    {id:'L',name:'Neon Lantern',kind:'Bar',ic:'martini',d:'1 mi',x:33,y:15},
+    {id:'L',name:'Lantern',kind:'Bar',ic:'martini',d:'1 mi',x:33,y:15},
     {id:'S',name:'Saltline',kind:'Club',ic:'dance',d:'1 mi',x:62,y:43},
     {id:'P',name:'Back Porch',kind:'Bar',ic:'martini',d:'Under 1 mi',x:25,y:56},
     {id:'F',name:'Copper Fox',kind:'Bar',ic:'martini',d:'2 mi',x:76,y:21},
@@ -690,8 +692,8 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   function avatar(p){return '<span class="av"><img src="'+IMG[p.id]+'" alt="" decoding="async"></span>'}
 
   var threads={
-    miles:{unread:1,time:'14m',script:['Friday works. Neon Lantern at 9?','Perfect. First round is on me.'],msgs:[
-      {w:'them',t:'Saw you checked in at Neon Lantern. Drinks Friday?'},
+    miles:{unread:1,time:'14m',script:['Friday works. Lantern at 9?','Perfect. First round is on me.'],msgs:[
+      {w:'them',t:'Saw you checked in at Lantern. Drinks Friday?'},
       {w:'me',t:'Ha, small world. How is your week?'},
       {w:'them',blur:1}
     ]},
@@ -765,7 +767,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
   function tileHTML(p,i,extra){
     return '<button class="tile'+(out(p)?' lit':'')+(extra||'')+'" data-person="'+p.id+'" style="--i:'+i+'" aria-label="'+p.n+', '+p.a+', '+p.d+(spot(p)?', '+(p.here?'at ':'planning ')+spot(p):'')+'">'+
       photo(p,i>=9)+(p.couple?'<span class="duo">'+ic('couples')+'</span>':'')+(p.vibe&&OUTV.indexOf(p.vibe)>=0&&spot(p)?'<span class="mt">'+ic('cocktail')+'</span>':p.vibe&&INV.indexOf(p.vibe)>=0&&!spot(p)?'<span class="mt">'+ic('staying')+'</span>':'')+
-      '<span class="cap">'+(spot(p)?'<span class="vp at">'+ic(p.here?'here':'planning')+'<span>'+(p.here?'At ':'Planning: ')+spot(p)+'</span></span>':p.vibe?vibe(p.vibe):'')+
+      '<span class="cap">'+(spot(p)?'<span class="vp at">'+ic(p.here?'here':'planning')+'<span>'+(p.here?name(p.here):p.plan[1])+'</span></span>':p.vibe?vibe(p.vibe):'')+
       '<b>'+(p.on?ONL:'')+'<span>'+esc(p.n)+(p.couple?'':' <span>'+p.a+'</span>')+'</span>'+(p.v?SEAL:'')+'</b>'+(p.couple?p.a+' \u00b7 ':'')+p.d+'</span></button>';
   }
   function matches(){
@@ -990,9 +992,14 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     if(S.story){var bar=$('#storyv .prog i');bar.addEventListener('animationend',function(){nextStory(1)});if(S.menu)$('#storyv').classList.add('paused')}
     if(fresh&&!first){var f=$('.sheet',fresh)||(fresh.id==='storyv'?fresh:$('.round',fresh));if(f)f.focus({preventScroll:true})}
     else if(sig){var back=$(sig,now.length?now[now.length-1]:app);if(back){back.focus({preventScroll:true});if(typed!==null)back.value=typed}}
-    first=false;watchTail();
+    first=false;fitTiles();watchTail();
   }
   var first=true;
+  // Each tile's two lines shrink just enough to show whole, whatever the phone, font or text size.
+  function fitTiles(){$$('.tile .vp,.tile .cap b').forEach(function(l){
+    var t=l.lastElementChild.matches('svg')?$('span',l):l.lastElementChild,f;l.style.fontSize='';
+    for(var i=0;i<6&&t.scrollWidth>t.clientWidth;i++){f=parseFloat(getComputedStyle(l).fontSize);l.style.fontSize=Math.max(7,f*Math.max(.8,Math.min(.97,t.clientWidth/t.scrollWidth)))+'px'}
+  })}
   // The small note at the end of a list shows only once it's clear of the tab bar, never cut off behind it.
   var tailIO=null;
   function watchTail(){
@@ -1092,7 +1099,7 @@ footer a{color:var(--bone)}footer p+p{margin-top:10px}
     $$('.vg').forEach(function(v){v.classList.toggle('sel',$('.vn',v).dataset.place===S.sel)});
   },true);
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var o=$$('#app > [data-ov]').pop();if(o)close(o.dataset.ov.split(':')[0])});
-  window.addEventListener('resize',watchTail);
+  window.addEventListener('resize',function(){fitTiles();watchTail()});
 
   var visible=true;
   if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting},{threshold:.25}).observe(app)}
