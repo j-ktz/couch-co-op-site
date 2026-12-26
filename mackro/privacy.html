@@ -30,7 +30,7 @@
   <h1 id="dh1">Privacy Policy</h1>
 </div></header>
 <div class="doc"><div class="wrap"><article class="prose"><!--cc:content-->
-<p class="updated">Last updated: December 23, 2026 (Mackro 2.x)</p>
+<p class="updated">Last updated: December 26, 2026 (Mackro 2.x)</p>
 
     <p>Mackro ("the App") is built to respect your privacy. This policy explains what data the App uses, what leaves your device, and who handles it. It's written in plain English on purpose.</p>
 
@@ -39,7 +39,7 @@
       <li>No accounts. Mackro never asks for your name, email, or password.</li>
       <li>Your food log lives on your device and in your own iCloud. We can't see it.</li>
       <li>If you use AI logging (Mackro Pro), what you submit (a meal description, a photo with any note you add, or a recipe's ingredients) is sent to Anthropic's Claude API to estimate macros.</li>
-      <li>Food search and barcode lookups go straight from your device to two public food databases, USDA FoodData Central and Open Food Facts.</li>
+      <li>Food search and barcode lookups use two public food databases, USDA FoodData Central and Open Food Facts. USDA lookups go through our own server.</li>
       <li>We use anonymous product analytics (PostHog) to understand app usage, such as how often the upgrade screen is opened. It never includes your food, health, or weight data.</li>
       <li>Subscriptions are handled by Apple, with RevenueCat checking subscription status.</li>
       <li>No advertising, no ad tracking, no data sales.</li>
@@ -80,13 +80,13 @@
     <p>Voice is converted to text by Apple's Speech framework. Depending on your device and iOS settings, Apple may use its servers for transcription (see <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's privacy policy</a>). Only the resulting text, never audio, is sent for analysis.</p>
 
     <h2>Food search, barcodes and recipe links</h2>
-    <p>These work without an account and go straight from your device to the service, not through us:</p>
+    <p>These work without an account. Except for USDA lookups, they go straight from your device to the service, not through us:</p>
     <ul>
-      <li><strong>USDA FoodData Central</strong> (a US government food database) receives the words you search for, or the barcode number you scan.</li>
+      <li><strong>USDA FoodData Central</strong> (a US government food database): the words you search for, or the barcode number you scan, go to our server (a Cloudflare Worker), which asks USDA for the foods. USDA sees our server, not your device. Our server uses your IP address only to limit how many searches can be made: it keeps a count under a scrambled form of the address for about an hour. It keeps USDA's answers for up to 30 days so repeat searches are fast. Each answer is saved under a scrambled form of the search, with nothing about who searched. No ID is sent. If our server can't answer, and in Mackro 2.7.3 and earlier, the App asks USDA directly, and USDA then sees your device's IP address.</li>
       <li><strong>Open Food Facts</strong> (a public food database) receives the barcode number you scan.</li>
       <li><strong>Recipe websites:</strong> when you paste a recipe link, your device loads that page to read the recipe, as a web browser would.</li>
     </ul>
-    <p>Like any website, each of these services sees your device's IP address. Your food log, targets and Health data are never sent to them. Their own privacy policies apply.</p>
+    <p>Like any website, Open Food Facts and recipe websites see your device's IP address. Your food log, targets and Health data are never sent to them. Their own privacy policies apply.</p>
 
     <h2>Subscriptions (RevenueCat)</h2>
     <p>Purchases are made through Apple and are subject to Apple's terms. To know whether you have Mackro Pro, the App uses <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCat</a>, which receives an anonymous app-user ID, your purchase and subscription history from Apple, and basic device and app information (such as OS version, app version, and country/storefront). It isn't linked to your name or email.</p>
