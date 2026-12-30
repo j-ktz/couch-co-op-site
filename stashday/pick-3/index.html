@@ -40,10 +40,10 @@ a{color:inherit}
 
 .top{position:sticky;top:12px;z-index:30;display:flex;justify-content:center;padding:16px 16px 0;pointer-events:none}
 .bar{pointer-events:auto;display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:rgba(238,248,243,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 14px 34px -20px rgba(11,26,74,.55)}
-.bar a,.bar span{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:.92rem;padding:5px 15px;border-radius:99px}
+.bar a{display:flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;text-decoration:none;font-weight:700;font-size:.92rem;padding:5px 15px;border-radius:99px}
 .bar a:first-child{padding-left:7px}
 .bar img{width:30px;height:30px;border-radius:8px}
-.bar span{background:var(--g1)}
+.bar .c{background:var(--g1)}
 
 main{position:relative}
 .sky{position:absolute;inset:-120px 0 auto;height:1000px;overflow:hidden;pointer-events:none;background:radial-gradient(32% 34% at 6% 62%,rgba(255,181,71,.24),transparent 70%),radial-gradient(30% 32% at 92% 16%,rgba(124,140,255,.24),transparent 70%),radial-gradient(38% 40% at 60% 60%,rgba(52,199,154,.24),transparent 70%)}
@@ -150,7 +150,7 @@ footer p{margin:0 0 6px;max-width:70ch}
 </head>
 <body>
 <a class="skip" href="#plan">Skip to the calculator</a>
-<header class="top"><nav class="bar" aria-label="Stashday"><a href="/stashday/"><img src="/stashday/img/icon.png" alt="" width="30" height="30">Stashday</a><span>Coming soon</span></nav></header>
+<header class="top"><nav class="bar" aria-label="Stashday"><a href="/stashday/"><img src="/stashday/img/icon.png" alt="" width="30" height="30">Stashday</a><a class="c" href="https://apps.apple.com/app/id6820572606">Get the app</a></nav></header>
 <main>
 <div class="sky" aria-hidden="true"></div>
 <div class="wrap">
@@ -188,7 +188,7 @@ footer p{margin:0 0 6px;max-width:70ch}
     </section>
   </div>
 </div>
-<section class="cta"><div class="wrap"><img src="/stashday/img/icon.png" alt="" width="96" height="96"><div><h2>Stashday does this every payday.</h2><p>Coming soon to iPhone.</p></div><a href="/stashday/">See the app</a></div></section>
+<section class="cta"><div class="wrap"><img src="/stashday/img/icon.png" alt="" width="96" height="96"><div><h2>Stashday does this every payday.</h2><p>Free for up to 3 funds.</p></div><a href="https://apps.apple.com/app/id6820572606">Get it on the App Store</a></div></section>
 <section class="more"><div class="wrap">
   <div><h3>How the math works</h3><p>Each cost is divided by the paydays left before you need the money, then the three are added up. A payday on the day it's due counts. Each amount rounds up to the next cent, so you don't end up short.</p></div>
   <div><h3>If the number is too high</h3><p>Try a later date for the fun one first. More paydays means less from each. The bill with a fixed due date is the one to keep.</p></div>

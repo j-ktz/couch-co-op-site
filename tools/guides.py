@@ -50,8 +50,10 @@ header.g a{{color:{ink};text-decoration:none;font-weight:700;display:flex;gap:10
 </body></html>"""
 
 
-def cta(slug, app, line, soon=True):
+def cta(slug, app, line, soon=True, appid=None):
     act = '<span class="lp-soon" style="padding:8px 14px;font-size:14px">Coming soon to the App Store</span>' if soon else f'<a href="/{slug}/">See {e(app)}</a>'
+    if appid:
+        act = f'<a href="https://apps.apple.com/app/id{appid}">Get {e(app)} on the App Store</a>'
     return f'<div class="cta"><img src="/{slug}/img/icon.png" alt=""><div><b>{e(app)}</b><p style="margin:4px 0 8px;font-size:16px">{e(line)}</p>{act}</div></div>'
 
 
@@ -116,7 +118,7 @@ sd_body = f"""
 <p>Paid every two weeks, you get 26 paychecks in most years (27 in some). Since a year has 12 months, two months bring a third paycheck. That extra check is a good moment to catch up on a fund that started late, or to get ahead on next year's big bill.</p>
 <h2>When a bill is close and the fund is behind</h2>
 <p>A bill due soon with few paychecks left needs a bigger amount per payday. You can either accept a higher number for a few paydays, or move that bill to next year's plan and cover this one from savings. Starting early is what keeps each payday's number small.</p>
-{cta("stashday", "Stashday", "Does this math for you: add your bills once and see one number to set aside each payday. No bank login.")}
+{cta("stashday", "Stashday", "Does this math for you: add your bills once and see one number to set aside each payday. No bank login.", appid="6820572606")}
 """
 sd_faq = [("How much should I put in a sinking fund each paycheck?", "Divide the bill's amount by the number of paychecks left before it's due, then add up all your funds. That total is what to set aside each payday."),
           ("How many paychecks do biweekly earners get a year?", "26 in most years, and 27 in some, depending on how the paydays fall. That means two months a year usually bring a third paycheck."),

@@ -82,7 +82,7 @@ C["mackro"] = dict(
       ("Tracker refugees", "Done with ads, upsells and homework. Mackro does the basics free and keeps out of the way.")],
  priv=("Your food log stays yours.", ["No account and no ads. Your log lives on your iPhone and in your own iCloud, where we can't see it.",
        "AI logging (Pro) sends only the meal description or photo you submit (and the short note you add to a photo), to estimate the macros. Apple Health data, including glucose, never leaves your phone."]),
- plans=[("Free", "$0", "forever, no ads", ["Barcode scanning and food search", "Calories, macros, fiber and water", "Quick Log and Quick Add by calories", "Edit or re-log anything", "Streaks, check-ins and 27 badges", "7-day trends"], False),
+ plans=[("Free", "$0", "forever, no ads", ["Barcode scanning and food search", "Calories, macros, fiber and water", "Quick Log and Quick Add by calories", "Edit or re-log anything", "Streaks, check-ins and 80+ badges", "7-day trends"], False),
         ("Mackro Pro", "$39.99/yr", "or $5.99/month. 7 days free first.", ["Describe a meal or snap a photo", "Fix it and Plan ahead", "Glucose after meals (CGM via Apple Health)", "30 and 90-day trends, full history", "Weekly targets that follow your weight trend", "Training and rest day targets", "Apple Health sync and meal templates"], True)],
  fine="Subscriptions renew automatically unless canceled at least 24 hours before the end of the period, and are managed in Settings, then your name, then Subscriptions. Prices shown in US dollars.",
  faq=[("Is Mackro free?", "Yes. Barcode scanning, food search, calories, macros, water, streaks and 7-day trends are free, with no ads. Mackro Pro is optional."),
@@ -97,7 +97,7 @@ C["mackro"] = dict(
 )
 
 C["stashday"] = dict(
- name="Stashday", category="FinanceApplication", sub="Sinking fund planner", live=False, os="iOS",
+ name="Stashday", category="FinanceApplication", sub="Sinking fund planner", live=True, appid="6820572606", os="iOS",
  title="Stashday: Sinking Fund Planner for Every Paycheck",
  desc="Stashday turns car registration, holidays, insurance and the vet into one number: how much to set aside this paycheck. No bank login. Free for 3 funds.",
  og_title="Stashday: every bill covered, one paycheck at a time",

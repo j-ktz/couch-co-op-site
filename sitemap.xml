@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://couchcoopstudios.com/</loc><lastmod>2026-12-19</lastmod><priority>1.0</priority></url>
+<url><loc>https://couchcoopstudios.com/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
 <url><loc>https://couchcoopstudios.com/combcheck/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
 <url><loc>https://couchcoopstudios.com/combcheck/privacy.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/combcheck/support.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
@@ -12,7 +12,7 @@
 <url><loc>https://couchcoopstudios.com/goodeggclub/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
 <url><loc>https://couchcoopstudios.com/goodeggclub/privacy.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/goodeggclub/support.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-<url><loc>https://couchcoopstudios.com/mackro/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
+<url><loc>https://couchcoopstudios.com/mackro/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
 <url><loc>https://couchcoopstudios.com/mackro/privacy.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/mackro/support.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/mvn/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
@@ -24,10 +24,10 @@
 <url><loc>https://couchcoopstudios.com/sitout/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
 <url><loc>https://couchcoopstudios.com/sitout/privacy.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/sitout/support.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/privacy.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/support.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/terms.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/privacy.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/support.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/terms.html</loc><lastmod>2026-12-30</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/statecount/</loc><lastmod>2026-12-19</lastmod><priority>0.9</priority></url>
 <url><loc>https://couchcoopstudios.com/statecount/privacy.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
 <url><loc>https://couchcoopstudios.com/statecount/support.html</loc><lastmod>2026-12-19</lastmod><priority>0.4</priority></url>
@@ -55,10 +55,10 @@
 <url><loc>https://couchcoopstudios.com/sitout/how-to/pickleball-round-robin-12-players.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://couchcoopstudios.com/sitout/how-to/pickleball-round-robin-16-players.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://couchcoopstudios.com/sitout/how-to/pickleball-round-robin-scoring.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/pick-3/</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/guide/3-paycheck-months-2027.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/guide/sinking-fund-vs-emergency-fund.html</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
-<url><loc>https://couchcoopstudios.com/stashday/guide/sinking-funds-biweekly-paycheck.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/pick-3/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/guide/3-paycheck-months-2027.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/guide/sinking-fund-vs-emergency-fund.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+<url><loc>https://couchcoopstudios.com/stashday/guide/sinking-funds-biweekly-paycheck.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
 <url><loc>https://couchcoopstudios.com/statecount/guide/how-the-183-day-rule-counts-a-day.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://couchcoopstudios.com/statecount/guide/records-that-prove-where-you-were.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
 <url><loc>https://couchcoopstudios.com/statecount/guide/schengen-90-180-rule-how-to-count-days.html</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>

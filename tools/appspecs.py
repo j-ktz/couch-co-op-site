@@ -199,12 +199,12 @@ MACKRO_MEET = ('<section class="sec alt" id="mack"><div class="wrap center"><h2>
  + "".join(f'<figure><img src="img/3d/{f}.webp" alt="" width="640" height="640" loading="lazy"><figcaption>{t}</figcaption></figure>' for f, t in MACKS)
  + "</div></div></section>")
 
-MACKRO_FILM = ('<section class="sec" id="new"><div class="wrap center"><h2>New in Mackro 2.2.</h2>'
- '<p class="sub">Star your favorite way to log, see what fits what you have left, and keep an eye on fiber. Mack has more to say, too.</p>'
+MACKRO_FILM = ('<section class="sec" id="new"><div class="wrap center"><h2>New in Mackro 2.7.4.</h2>'
+ '<p class="sub">Finding food is easier. More than 6,900 foods are built in and work offline, with popular restaurant chain items included. Those restaurant numbers are from 2018 or earlier and are marked as older.</p>'
  '<div class="film">'
  '<video class="film-h" controls playsinline preload="none" poster="video/mackro-16x9.jpg" width="1920" height="1080" aria-label="Mackro 2.2 video"><source src="video/mackro-16x9.mp4" type="video/mp4"></video>'
  '<video class="film-v" controls playsinline preload="none" poster="video/mackro-9x16.jpg" width="720" height="1280" aria-label="Mackro 2.2 video"><source src="video/mackro-9x16.mp4" type="video/mp4"></video>'
- '</div></div></section>')
+ '</div><p class="fine" style="margin:18px auto 0">The video shows version 2.2.</p></div></section>')
 
 MACKRO = dict(
  name="Mackro", live=True, appid="6771991453",
@@ -228,7 +228,7 @@ MACKRO = dict(
   ])),
   ("raw", MACKRO_MEET),
   ("stories", dict(items=[dict(h="See the trend, not the noise.", p=["One heavy dinner isn't a bad week. Mackro shows what your last 30 days actually look like."],
-   bullets=['Calories, macros and water, every day <span class="tag">Free</span>', 'Streaks, daily check-ins and 27 badges from Mack <span class="tag">Free</span>', 'Fiber and net carbs, with an optional goal <span class="tag">Free</span>', '7-day trends <span class="tag">Free</span>',
+   bullets=['Calories, macros and water, every day <span class="tag">Free</span>', 'Streaks, daily check-ins and 80+ badges from Mack <span class="tag">Free</span>', 'Fiber and net carbs, with an optional goal <span class="tag">Free</span>', '7-day trends <span class="tag">Free</span>',
             '30 and 90-day trends, full history <span class="tag">Pro</span>', 'Weekly targets that follow your weight trend <span class="tag">Pro</span>', 'Training day and rest day targets <span class="tag">Pro</span>',
             'Apple Health sync <span class="tag">Pro</span>', 'Glucose after meals, from your CGM via Apple Health. Informational only <span class="tag">Pro</span>', 'Meal templates and smart re-logs <span class="tag">Pro</span>', 'Plan ahead, then tap Ate it <span class="tag">Pro</span>', 'Fix it: say half the rice and Mack re-estimates <span class="tag">Pro</span>'],
    screens=["trends.jpg", "training.jpg"], two=True, alt="Trends: 30 days of calories, macro averages and consistency")])),
@@ -292,10 +292,10 @@ STASH_SCENE = '''<section class="scene" id="scene" aria-label="How a payday work
 </section>'''
 
 STASHDAY = dict(
- name="Stashday", live=False,
+ name="Stashday", live=True, appid="6820572606",
  bg="#EEF8F3", bg2="#DFF2E9", a="#34C79A", ink=NAVY, a2="#FFB547", a3="#7C8CFF", band="#0E3B2E",
  nav=[("How it works", "#scene"), ("Pricing", "#pricing")],
- status="Coming soon",
+ status="Free on the App Store",
  h1=["Payday has", "one number."],
  hero_extra='<span class="big" id="big" aria-label="299 dollars and 36 cents">$299.36</span>',
  lede="Set that aside and car registration, holidays, insurance and the vet are covered. Stashday does the math every payday.",
@@ -322,7 +322,7 @@ STASHDAY = dict(
   ("faq", dict(items=faq("stashday"), after='<p class="fine" style="margin:26px auto 0">Guide: <a href="guide/sinking-funds-biweekly-paycheck.html">How to plan sinking funds on a biweekly paycheck</a></p>')),
   ("more", C["stashday"]["more"]),
  ],
- finale=("One number, every payday.", "Coming soon to the App Store. Free for up to 3 funds."),
+ finale=("One number, every payday.", "Free for up to 3 funds."),
  links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Terms", "terms.html"), ("Savings goal calculator", "pick-3/"), ("Sinking funds guide", "guide/sinking-funds-biweekly-paycheck.html")],
  legal=["Stashday does the arithmetic for the bills you enter. It is not financial advice."],
 )

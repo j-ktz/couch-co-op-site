@@ -11,6 +11,7 @@ Contact: support@couchcoopstudios.com
 - [TankLog](https://couchcoopstudios.com/tanklog/): A free, offline journal for planted tank and shrimp keepers. Log water tests, watch the trends and know when your CO₂ drifts. App Store: https://apps.apple.com/app/id6762062161
 - [Combcheck](https://couchcoopstudios.com/combcheck/): A hive log for backyard beekeepers. Walk your yard one hive at a time and see what to check next. App Store: https://apps.apple.com/app/id6841700944
 - [Good Egg Club](https://couchcoopstudios.com/goodeggclub/): An egg and flock log for backyard chickens. Tap the carton to count, keep a page for every hen and see who is laying. App Store: https://apps.apple.com/app/id6841160565
+- [Stashday](https://couchcoopstudios.com/stashday/): Tells you exactly what to set aside each payday so the irregular bills stop being a surprise. App Store: https://apps.apple.com/app/id6820572606
 - [Tabbed](https://couchcoopstudios.com/tabbed/): Exam prep for journeyman electricians and plumbers. Every answer cites the code section. App Store: https://apps.apple.com/app/id6820643299
 - [Statecount](https://couchcoopstudios.com/statecount/): For snowbirds, remote workers and second-home owners who need to know, and be able to show, how many days they spent where. Your location never leaves your phone. App Store: https://apps.apple.com/app/id6821782363
 - [Pocketarr](https://couchcoopstudios.com/pocketarr/): For people who run their own media server. Your Sonarr, Radarr, Lidarr and Plex servers on your Lock Screen and Home Screen. No account. Pay once. App Store: https://apps.apple.com/app/id6821764126
@@ -18,6 +19,5 @@ Contact: support@couchcoopstudios.com
 
 ## Coming soon (not yet available to download)
 
-- [Stashday](https://couchcoopstudios.com/stashday/): Tells you exactly what to set aside each payday so the irregular bills stop being a surprise.
 - [Fantasy Queens](https://couchcoopstudios.com/fantasyqueens/): Fantasy leagues for your Drag Race watch party. Pick your queens, vote on the rules, see who leads after every episode.
 - [Sitout](https://couchcoopstudios.com/sitout/): Runs a pickleball round robin from one phone. Fair sit-outs, rotating partners, standings at the end of the night.

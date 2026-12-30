@@ -43,7 +43,7 @@ APPS = [
       points=["Count eggs from the app, a widget, your watch or Siri", "A page for every hen, and a weekly farm report", "Free for up to six hens, one purchase for more. No account, no ads."],
       screens=[("today.jpg", "Good Egg Club home with a farmyard and an egg carton (example data)"), ("flock.jpg", "A list of hens with their breed, egg color and egg count"),
                ("report.jpg", "The farm report with this week, last week and the star layer"), ("money.jpg", "The Money screen with what a dozen eggs cost this month")]),
- dict(slug="stashday", name="Stashday", g="#34C79A", ink=NAVY, live=False,
+ dict(slug="stashday", appid="6820572606", name="Stashday", g="#34C79A", ink=NAVY, live=True,
       fan="home/fund.jpg", devices=[("pad", "home/ipad-home.webp", "Stashday on iPad: the payday number beside a bill"), ("reg", "home/fund.webp", "A fund with its progress ring on iPhone")],
       line="Tells you exactly what to set aside each payday so the irregular bills stop being a surprise.",
       free='''
