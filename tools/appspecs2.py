@@ -305,7 +305,7 @@ FANTASYQUEENS = dict(
   ("more", C["fantasyqueens"]["more"]),
  ],
  finale=("Start your house.", "Coming soon to the App Store. Free to play."),
- links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Terms", "terms.html"), ("Queen photos", "photos.html")],
+ links=[("Support", "support.html"), ("Privacy", "privacy.html"), ("Terms", "terms.html"), ("Queen photos", "photos.html"), ("Premiere night", "premiere/")],
  legal=["Fantasy Queens is an unofficial fan app. It isn't affiliated with, endorsed by or sponsored by any television network, production company or performer."],
 )
 
