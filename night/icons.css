@@ -1,0 +1,34 @@
+/* Made by the icon script: one picture, one icon after another. */
+.i-host { --at: 0.0000%; }
+.i-join { --at: 3.2258%; }
+.i-scan { --at: 6.4516%; }
+.i-pick { --at: 9.6774%; }
+.i-next { --at: 12.9032%; }
+.i-rate { --at: 16.1290%; }
+.i-guess { --at: 19.3548%; }
+.i-order { --at: 22.5806%; }
+.i-winner { --at: 25.8065%; }
+.i-tv { --at: 29.0323%; }
+.i-tvon { --at: 32.2581%; }
+.i-link { --at: 35.4839%; }
+.i-search { --at: 38.7097%; }
+.i-lock { --at: 41.9355%; }
+.i-skip { --at: 45.1613%; }
+.i-people { --at: 48.3871%; }
+.i-person { --at: 51.6129%; }
+.i-check { --at: 54.8387%; }
+.i-edit { --at: 58.0645%; }
+.i-close { --at: 61.2903%; }
+.i-more { --at: 64.5161%; }
+.i-up { --at: 67.7419%; }
+.i-down { --at: 70.9677%; }
+.i-wait { --at: 74.1935%; }
+.i-paste { --at: 77.4194%; }
+.i-theme { --at: 80.6452%; }
+.i-leave { --at: 83.8710%; }
+.i-banger { --at: 87.0968%; }
+.i-iconic { --at: 90.3226%; }
+.i-louder { --at: 93.5484%; }
+.i-cursed { --at: 96.7742%; }
+.i-sing { --at: 100.0000%; }
+.icon { display: inline-block; flex: none; width: 1.4em; height: 1.4em; background: currentColor; -webkit-mask: url(icons.svg) var(--at) 0 / 3200% 100%; mask: url(icons.svg) var(--at) 0 / 3200% 100%; }
