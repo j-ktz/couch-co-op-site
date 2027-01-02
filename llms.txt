@@ -17,6 +17,13 @@ Contact: support@couchcoopstudios.com
 - [Pocketarr](https://couchcoopstudios.com/pocketarr/): For people who run their own media server. Your Sonarr, Radarr, Lidarr and Plex servers on your Lock Screen and Home Screen. No account. Pay once. App Store: https://apps.apple.com/app/id6821764126
 - [Terrabook](https://couchcoopstudios.com/terrabook/): A simple care log for people who keep snakes, geckos, bearded dragons and other reptiles. Log a feeding in one tap and see who is due today. No ads, no account. App Store: https://apps.apple.com/app/id6828543982
 
+## Free electrician exam guides
+
+- [Texas journeyman electrician exam](https://couchcoopstudios.com/tabbed/guide/texas-journeyman-electrician-exam.html)
+- [Colorado journeyman electrician exam](https://couchcoopstudios.com/tabbed/guide/colorado-journeyman-electrician-exam.html)
+- [Michigan journeyman electrician exam](https://couchcoopstudios.com/tabbed/guide/michigan-journeyman-electrician-exam.html)
+- [How to find answers fast in an open-book electrical exam](https://couchcoopstudios.com/tabbed/guide/find-answers-fast-open-book-electrical-exam.html)
+
 ## Coming soon (not yet available to download)
 
 - [Fantasy Queens](https://couchcoopstudios.com/fantasyqueens/): Fantasy leagues for your Drag Race watch party. Pick your queens, vote on the rules, see who leads after every episode.

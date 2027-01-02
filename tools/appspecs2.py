@@ -225,7 +225,7 @@ TABBED = dict(
   ("raw", TABBED_PRICING),
   ("who", dict(items=C["tabbed"]["who"])),
   ("band", dict(h="Pay once. Study anywhere.", bg="#0B1F44", sub="No account and nothing to renew. Questions, drills and exams all work offline, on the job site or in the truck.", nos=["No account", "No ads", "No subscription", "No data collected"])),
-  ("faq", dict(items=faq("tabbed"), after='<p class="fine" style="margin:26px auto 0">Guide: <a href="guide/find-answers-fast-open-book-electrical-exam.html">How to find answers fast in an open-book electrical exam</a></p>')),
+  ("faq", dict(items=faq("tabbed"), after='<p class="fine" style="margin:26px auto 0">Free electrician exam guides: <a href="guide/texas-journeyman-electrician-exam.html">Texas</a>, <a href="guide/colorado-journeyman-electrician-exam.html">Colorado</a>, <a href="guide/michigan-journeyman-electrician-exam.html">Michigan</a> and <a href="guide/find-answers-fast-open-book-electrical-exam.html">how to find answers fast</a></p>')),
   ("more", C["tabbed"]["more"]),
  ],
  finale=("Know where it lives.", "Electrician or plumber, free to start, pay once for your Exam Pass."),

@@ -149,7 +149,8 @@ tb_body = f"""
 tb_faq = [("Are journeyman electrician exams open book?", "Many are, but not all, and the rules on tabs and notes vary. Check your state's candidate handbook."),
           ("What should I tab in the NEC?", "Most people tab the articles they use most (definitions, branch circuits and load calculations, services, overcurrent protection, grounding and bonding, wiring methods and conductors, motors, transformers) plus the Chapter 9 tables and Annex C."),
           ("How do I get faster at looking things up?", "Practice with a timer, start from the index with the most specific word in the question, and skip anything that runs long.")]
-write("tabbed", "find-answers-fast-open-book-electrical-exam.html", page("tabbed", "find-answers-fast-open-book-electrical-exam.html", "Tabbed",
+# Replaced Jan 2, 2027 by hand-checked pages; do not regenerate.
+if False: write("tabbed", "find-answers-fast-open-book-electrical-exam.html", page("tabbed", "find-answers-fast-open-book-electrical-exam.html", "Tabbed",
       ("#ECE6D6", "#14181F", "#59616d", "#F6F4EE", "#D8D0BB", "#0064D2"),
       "How to Find Answers Fast in an Open-Book Electrical Exam", "Tab your code book before exam day, start from the index, and practice lookups against a clock. A practical guide for journeyman electrician candidates.",
       "How to find answers fast in an open-book electrical exam",
