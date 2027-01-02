@@ -128,7 +128,7 @@ ELECTRICIAN = dict(
  opts=["18 ft", "15 ft", "12 ft", "10 ft"], ok="c", sec="230.24(B)(2)", find="index under Clearances, overhead service conductors.",
  good="Correct. Twelve feet over a driveway, in {t}.", bad="Not quite. It's 12 ft. 10 ft is the tempting pick, but that lower clearance doesn't apply over a driveway.",
  answers_p="Every explanation names the NEC section it came from, so you learn where the answer lives instead of memorizing a letter.",
- find_p="The exam is open book. Timed lookup drills train your own tabbed code book, so the index feels like muscle memory.",
+ find_p="The exam is open book. Timed lookup drills help you find things fast in your own book or the one the test center hands you, so the index feels like muscle memory.",
  calc_p="The full working is shown on every problem. Answers come from tested code, never typed by hand.",
  calc=[("Given", "3-phase, 127 A, 300 ft run"), ("Formula", "VD = 1.732 × K × I × L ÷ CM"), ("Plug in", "1.732 × 12.9 × 127 × 300 ÷ 83,690"), ("Volts", "VD ≈ 10.2 V"), ("Percent", "10.2 ÷ 480 ≈ 2.1%")],
  exam_p="Timed full-length practice in your state's format. Flag what you're unsure about, review, then submit, just like test day.",
